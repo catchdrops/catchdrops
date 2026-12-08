@@ -1,0 +1,51 @@
+{
+ "site_name": "catchdrops",
+ "site_url": "https://catchdrops.xyz",
+ "domain": "catchdrops.xyz",
+ "x_handle": "catchdrops",
+ "posts": {
+  "per_day": 4,
+  "slots_utc": [
+   "07:30",
+   "11:30",
+   "16:30",
+   "19:30"
+  ],
+  "fiche_cooldown_days": 14,
+  "tierlist_weekday": 0,
+  "digest_weekday": 6,
+  "tz": "UTC",
+  "link": "url"
+ },
+ "db": {
+  "min_tvl_musd": 3
+ },
+ "radar": {
+  "min_sources": 2,
+  "days": 7
+ },
+ "sources": [
+  "thelearningpill",
+  "DidiTrading",
+  "crypto_linn",
+  "GoWatchoor",
+  "phtevenstrong",
+  "Usoppu",
+  "airdrops_io",
+  "atoms_res",
+  "mztacat",
+  "aixbt_agent",
+  "JoestarCrypto",
+  "CryptoMage_YT",
+  "PowerPasheur",
+  "Crypto_Pranjal",
+  "rusk0f",
+  "asedd72",
+  "MingoAirdrop",
+  "its_airdrop"
+ ],
+ "news": {
+  "max_per_project": 5,
+  "days": 30
+ }
+}

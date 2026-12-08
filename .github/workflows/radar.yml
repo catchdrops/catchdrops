@@ -1,0 +1,25 @@
+name: Radar des sources X
+on:
+  schedule:
+    - cron: "5 */6 * * *"           # toutes les 6 heures
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  radar:
+    if: vars.RADAR == 'true'        # coûte des lectures API : à activer volontairement
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/radar.py
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+      - name: Enregistrer
+        run: |
+          git config user.name "mim-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if ! git diff --cached --quiet; then git commit -m "Radar : buzz des sources" && git pull --rebase && git push; fi

@@ -1,0 +1,34 @@
+name: Posts X
+on:
+  schedule:
+    - cron: "31 7,11,16,19 * * *"   # créneaux de config.json (UTC)
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: mim-posts
+jobs:
+  posts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python scripts/posts.py generate
+      - run: python scripts/posts.py publish
+        env:
+          DRY_RUN: ${{ vars.DRY_RUN || 'true' }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          GH_TOKEN: ${{ github.token }}
+      - name: Enregistrer la file
+        run: |
+          git config user.name "mim-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add queue
+          if ! git diff --cached --quiet; then git commit -m "Posts : file du jour" && git pull --rebase && git push; fi

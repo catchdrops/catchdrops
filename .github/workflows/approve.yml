@@ -1,0 +1,37 @@
+name: Valider un post
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  approve:
+    if: >-
+      !github.event.issue.pull_request &&
+      startsWith(github.event.comment.body, '/publier') &&
+      github.event.comment.author_association == 'OWNER' &&
+      contains(github.event.issue.labels.*.name, 'post-a-valider')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/posts.py approve --issue ${{ github.event.issue.number }}
+        env:
+          DRY_RUN: ${{ vars.DRY_RUN || 'true' }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+      - run: gh issue close ${{ github.event.issue.number }} --comment "Publié."
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+      - name: Enregistrer
+        run: |
+          git config user.name "mim-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add queue
+          if ! git diff --cached --quiet; then git commit -m "Posts : post validé publié" && git pull --rebase && git push; fi

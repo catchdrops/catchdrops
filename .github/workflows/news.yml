@@ -1,0 +1,33 @@
+name: Annonces des comptes officiels
+on:
+  schedule:
+    - cron: "41 */3 * * *"          # toutes les 3 heures
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write                    # pour relancer la construction du site
+concurrency:
+  group: mim-news
+jobs:
+  news:
+    if: vars.NEWS == 'true'         # coûte des lectures API : à activer volontairement
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/news.py
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+      - name: Enregistrer (déclenche la reconstruction du site)
+        run: |
+          git config user.name "mim-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/news.json data/news_state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Annonces : comptes officiels" && git pull --rebase && git push
+            gh workflow run site.yml    # un push fait par le robot ne relance pas les autres workflows
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Geist+Mono:wght@500&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#000}
+#card{position:relative;width:1200px;height:675px;overflow:hidden;background:radial-gradient(900px 500px at 85% -10%,rgba(167,139,250,.28),transparent 60%),radial-gradient(700px 420px at -10% 110%,rgba(61,255,176,.20),transparent 60%),#07080d;color:#e9edf5;font-family:Geist,Inter,system-ui,sans-serif;padding:56px 64px}
+#card::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);pointer-events:none}
+.brand{display:flex;align-items:center;gap:14px;font:500 22px "Geist Mono",monospace;color:#9aa6bd;letter-spacing:.02em}
+.brand i{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#3dffb0,#a78bfa);display:grid;place-items:center;font:400 20px Silkscreen,monospace;color:#07080d;font-style:normal}
+.brand b{color:#e9edf5;font-weight:500}
+.kick{display:inline-block;margin-top:34px;padding:6px 16px;border-radius:999px;font:500 22px "Geist Mono",monospace;letter-spacing:.06em}
+h1{font-size:76px;line-height:1.02;font-weight:800;letter-spacing:-.02em;margin-top:18px}
+.sub{font-size:30px;color:#c3cad8;margin-top:16px;line-height:1.3;max-width:900px}
+.row{display:flex;gap:40px;align-items:center}
+.logo{width:190px;height:190px;border-radius:40px;background:#0d1118 center/cover no-repeat;flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.06),0 0 60px var(--glow,rgba(61,255,176,.35))}
+.stats{display:flex;gap:18px;margin-top:34px}
+.stat{padding:16px 22px;border:1px solid rgba(255,255,255,.1);border-radius:18px;background:rgba(255,255,255,.03);min-width:200px}
+.stat span{display:block;font:500 18px "Geist Mono",monospace;color:#8d97ab;text-transform:uppercase;letter-spacing:.06em}
+.stat b{display:block;font-size:34px;margin-top:6px;font-weight:800}
+.foot{position:absolute;left:64px;right:64px;bottom:44px;display:flex;justify-content:space-between;font:500 22px "Geist Mono",monospace;color:#9aa6bd}
+.foot b{color:#3dffb0;font-weight:500}
+.big{font:400 150px/1 Silkscreen,monospace;letter-spacing:.02em;margin-top:26px}
+.tl{margin-top:30px;display:grid;gap:14px}
+.tr{display:flex;align-items:center;gap:16px}
+.tr .lab{width:72px;height:72px;border-radius:16px;display:grid;place-items:center;font:800 40px Geist,sans-serif;color:#07080d;flex:none}
+.tr .lg{width:72px;height:72px;border-radius:16px;background:#0d1118 center/cover no-repeat;box-shadow:0 0 0 2px rgba(255,255,255,.06)}
+.list{margin-top:30px;display:grid;gap:16px}
+.li{display:flex;align-items:center;gap:18px;font-size:30px}
+.li .lg{width:60px;height:60px;border-radius:14px;background:#0d1118 center/cover no-repeat;flex:none}
+.li span{color:#8d97ab;font:500 22px "Geist Mono",monospace}
+</style></head>
+<body><div id="card"></div>
+<script>
+const C = {S: "#ffc65c", A: "#3dffb0", B: "#a78bfa", C: "#646c7e", claim: "#ff5c7a"};
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const bg = (u, extra) => 'style="' + (u ? "background-image:url(" + u + ");" : "") + (extra || "") + '"';
+function render(s) {
+  const top = '<div class="brand"><i>M</i><b>' + esc(s.brand) + "</b></div>";
+  const foot = '<div class="foot"><span>' + esc(s.domain) + "</span><b>" + esc(s.cta || "") + "</b></div>";
+  let h = "";
+  if (s.type === "fiche") {
+    const col = C[s.tier] || C.B;
+    h = top + '<div class="row" style="margin-top:46px"><div class="logo" ' + bg(s.logo, "--glow:" + col + "66") + '></div><div><span class="kick" style="background:' + col + '22;color:' + col + '">' + esc(s.kicker) + "</span>"
+      + "<h1>" + esc(s.title) + '</h1><p class="sub">' + esc(s.sub) + "</p></div></div>"
+      + '<div class="stats">' + s.stats.map(x => '<div class="stat"><span>' + esc(x[0]) + "</span><b" + (x[2] ? ' style="color:' + x[2] + '"' : "") + ">" + esc(x[1]) + "</b></div>").join("") + "</div>";
+  } else if (s.type === "countdown" || s.type === "launch") {
+    const col = s.type === "launch" ? "#3dffb0" : s.urgent ? "#ff5c7a" : "#ffc65c";
+    h = top + '<div class="row" style="margin-top:40px"><div><span class="kick" style="background:' + col + '22;color:' + col + '">' + esc(s.kicker) + '</span><div class="big" style="color:' + col + '">' + esc(s.big) + "</div>"
+      + '<h1 style="font-size:58px;margin-top:22px">' + esc(s.title) + '</h1><p class="sub">' + esc(s.sub) + '</p></div><div class="logo" ' + bg(s.logo, "margin-left:auto;width:240px;height:240px;--glow:" + col + "66") + '></div></div>';
+  } else if (s.type === "tierlist") {
+    h = top + '<span class="kick" style="background:#a78bfa22;color:#a78bfa">' + esc(s.kicker) + '</span><div class="tl">'
+      + s.rows.map(r => '<div class="tr"><div class="lab" style="background:' + C[r.t] + '">' + r.t + "</div>" + r.logos.map(u => '<div class="lg" ' + bg(u) + "></div>").join("") + "</div>").join("") + "</div>";
+  } else if (s.type === "digest") {
+    h = top + '<span class="kick" style="background:#3dffb022;color:#3dffb0">' + esc(s.kicker) + '</span><div class="list">'
+      + s.items.map(i => '<div class="li"><div class="lg" ' + bg(i.logo) + "></div><b>" + esc(i.n) + "</b><span>" + esc(i.meta) + "</span></div>").join("") + "</div>";
+  }
+  document.getElementById("card").innerHTML = h + foot;
+}
+</script></body></html>

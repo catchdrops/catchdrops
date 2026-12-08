@@ -1,0 +1,58 @@
+"""Outils partagés du robot catchdrops."""
+import datetime as dt
+import json
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CONSTS = [("CATS", "cats"), ("CAT_SHORT", "cat_short"), ("RINGS", "rings"), ("FARMS", "farms"), ("EVENTS", "events"), ("TBA", "tba"),
+          ("HIST", "hist"), ("B26", "b26"), ("PRESETS", "presets"), ("SAMPLE", "sample"), ("DBROWS", "db"), ("DBNOTE", "db_notes"),
+          ("DBLINK", "db_links"), ("CURTVL", "curtvl"), ("REF", "refs"), ("META", "meta"), ("BUZZ", "buzz"),
+          ("GRULES", "guide_rules"), ("GCAT", "guide_cats"), ("CLAIMSTEPS", "guide_claim_steps"), ("CLAIMTRAPS", "guide_claim_traps"), ("GUIDES", "guides"),
+          ("TESTNETS", "testnets"), ("TNNOTE", "testnets_note"), ("XH", "x_handles"), ("NEWS", "news")]
+# Données en objet (les autres sont des listes) : valeur par défaut {} si le fichier manque.
+OBJ_DEFAULT = ("refs", "buzz", "db_notes", "db_links", "curtvl", "meta", "guides", "guide_cats", "x_handles", "news")
+
+
+def path(*p):
+    return os.path.join(ROOT, *p)
+
+
+def dumps(obj):
+    """JSON lisible et stable : une entrée par ligne pour des diffs Git propres."""
+    if isinstance(obj, list):
+        return "[\n" + ",\n".join(json.dumps(x, ensure_ascii=False) for x in obj) + "\n]\n" if obj else "[]\n"
+    if isinstance(obj, dict):
+        return "{\n" + ",\n".join(json.dumps(k, ensure_ascii=False) + ": " + json.dumps(v, ensure_ascii=False) for k, v in obj.items()) + "\n}\n" if obj else "{}\n"
+    return json.dumps(obj, ensure_ascii=False) + "\n"
+
+
+def load(name, default=None):
+    p = path("data", name + ".json")
+    if not os.path.exists(p):
+        return default
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def save(name, obj):
+    with open(path("data", name + ".json"), "w", encoding="utf-8") as f:
+        f.write(dumps(obj))
+
+
+def config():
+    with open(path("config.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def now():
+    v = os.environ.get("MIM_NOW")
+    return dt.datetime.fromisoformat(v.replace("Z", "+00:00")) if v else dt.datetime.now(dt.timezone.utc)
+
+
+def score(p):
+    """Même calcul que le site : 3·C + 2·G + 2·V + 1,5·D + 1,5·R ; sans critères = programme à réclamer."""
+    s = p.get("sub")
+    if not s:
+        return None, "claim"
+    v = round(3 * s[0] + 2 * s[1] + 2 * s[2] + 1.5 * s[3] + 1.5 * s[4] + 1e-9)
+    return v, "S" if v >= 80 else "A" if v >= 65 else "B" if v >= 50 else "C"

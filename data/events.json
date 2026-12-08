@@ -1,0 +1,9 @@
+[
+{"d": "2026-12-08T00:00:00Z", "n": "Saturn", "t": "Snapshot des Orbital Points, saison 2", "x": "Selon Cryptolaxy, relayé par Bittime", "k": "snap", "dateOnly": 1},
+{"d": "2026-12-10T00:00:00Z", "n": "Velvet Capital", "t": "Snapshot des Gems, epoch 13", "x": "Selon Cryptolaxy, relayé par Bittime", "k": "snap", "dateOnly": 1},
+{"d": "2026-12-15T00:00:00Z", "n": "Abstract", "t": "Arrêt du réseau", "x": "Retire tes fonds via le Migration Hub ou le bridge officiel avant cette date", "k": "warn", "dateOnly": 1},
+{"d": "2026-12-31T08:00:00Z", "n": "StandX", "t": "Fin du claim DUSD", "x": "Les montants non réclamés sont perdus", "p": "standx", "k": "claim"},
+{"d": "2026-12-31T23:59:00Z", "n": "Extended", "t": "Fin de la signature des conditions", "x": "Après le TGE, les XTEN sont envoyés au fil des signatures", "p": "extended", "k": "claim"},
+{"d": "2026-12-31T23:59:00Z", "n": "Variational", "t": "TGE de VAR attendu (T4 2026)", "x": "Date exacte non publiée ; le fondateur vise toujours la fin de l'année", "p": "variational", "k": "tge", "approx": 1},
+{"d": "2027-01-22T00:00:00Z", "n": "Grass", "t": "Fin du claim du Stage 2 (USDC)", "x": "Partage de bande passante d'octobre 2024 à juin 2026", "p": "grass", "k": "claim", "dateOnly": 1}
+]
