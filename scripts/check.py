@@ -40,7 +40,10 @@ def check_data():
 
 def main():
     check_data()
-    pages = [path("dist", "index.html"), path("dist", "fr", "index.html")]
+    pages = [path("dist", "index.html")]
+    red = path("dist", "fr", "index.html")
+    if os.path.exists(red) and 'http-equiv="refresh"' not in open(red, encoding="utf-8").read():
+        sys.exit("dist/fr/index.html devrait rediriger vers l'accueil")
     for pg_path in pages:
         html = open(pg_path, encoding="utf-8").read()
         s, e = html.index("<script>\n{"), html.rindex("</script>")
@@ -52,7 +55,7 @@ def main():
             if r.returncode:
                 sys.exit("Erreur de syntaxe JS (%s) :\n%s" % (pg_path, r.stderr[-2000:]))
     if shutil.which("node"):
-        print("Syntaxe JS : OK (anglais et français)")
+        print("Syntaxe JS : OK")
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
@@ -74,7 +77,7 @@ def main():
                 b.close()
                 sys.exit("Test navigateur en échec (%s) : erreurs=%s cartes=%s/%s lignes annuaire=%s" % (pg_path, errs[:3], cards, want, rows))
         b.close()
-    print("Test navigateur : OK en anglais et en français (%d programmes, %d lignes d'annuaire affichées)" % (cards, rows))
+    print("Test navigateur : OK (%d programmes, %d lignes d'annuaire affichées)" % (cards, rows))
 
 
 if __name__ == "__main__":

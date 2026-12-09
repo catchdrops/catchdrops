@@ -815,16 +815,6 @@ html.fdrawer,html.fdrawer body{overflow:hidden}
 .xchip:hover{border-color:var(--mint);color:var(--mint)}
 .xchip .idc{width:26px;height:26px;border-radius:50%}
 
-/* v13 : langues */
-.langsw{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;margin-right:8px}
-.langsw a{display:inline-grid;place-items:center;min-width:34px;height:30px;padding:0 8px;border-radius:999px;color:var(--mute);font:600 12px "Geist Mono",monospace;text-decoration:none}
-.langsw a:hover{color:var(--ink)}
-.langsw a[aria-current]{background:rgba(255,255,255,.08);color:var(--ink)}
-.flang{display:flex;gap:14px;margin-top:10px;justify-content:center}
-.flang a{color:var(--mute);text-decoration:none;font-weight:500}
-.flang a[aria-current]{color:var(--ink)}
-.langhint{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:calc(100% - 24px);padding:10px 10px 10px 16px;border:1px solid var(--line2);border-radius:14px;background:rgba(10,12,18,.97);box-shadow:0 18px 40px rgba(0,0,0,.45);font-size:14px}
-@media(max-width:899px){.langhint{bottom:84px}.langsw{margin-right:4px}.langsw a{min-width:30px;padding:0 6px}}
 /* v15 */
 @media (pointer:coarse){.lk{min-height:40px}footer a{display:inline-block;padding:10px 2px}.hlink,.gcal{display:inline-flex;align-items:center;min-height:40px}}
 /*__MIM_LOGOS__*/
@@ -843,7 +833,7 @@ html.fdrawer,html.fdrawer body{overflow:hidden}
   <nav class="pillnav" id="pillnav" aria-label="Sections">
    <span class="thumb" aria-hidden="true"></span><a href="#farms" data-page="airdrops">Airdrops</a><a href="#annuaire" data-page="annuaire">Annuaire</a><a href="#espace" data-page="moi">Mon espace</a><a href="#guides" data-page="guide">Guide</a>
   </nav>
-  <div class="tright"><div class="langsw" id="langSw" role="group" aria-label="Langue"></div><button class="pill cta ckb" type="button" data-ck aria-label="Recherche rapide"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg><span class="kb" id="ckKb">Ctrl K</span></button></div>
+  <div class="tright"><button class="pill cta ckb" type="button" data-ck aria-label="Recherche rapide"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg><span class="kb" id="ckKb">Ctrl K</span></button></div>
  </div>
  <div class="prog" id="prog" aria-hidden="true"></div>
 </header>
@@ -1210,7 +1200,6 @@ html.fdrawer,html.fdrawer body{overflow:hidden}
  <div class="flinks"><a href="#farms" data-page="airdrops">Airdrops</a><a href="#annuaire" data-page="annuaire">Annuaire</a><a href="#espace" data-page="moi">Mon espace</a><a href="#guides" data-page="guide">Guide</a></div>
  <p>Le radar des airdrops&nbsp;: programmes de points, valorisations, levées de fonds, annuaire et archives. Chaque fiche indique la date de sa dernière vérification. Pas un conseil en investissement.</p>
  <p class="refdisc" id="refDisc" hidden>Certains liens «&nbsp;Rejoindre&nbsp;» sont des liens de parrainage&nbsp;: Catchdrops peut être rémunéré si tu t'inscris avec. Ils n'influencent ni les scores ni le classement.</p>
- <p class="flang" id="fLang" aria-label="Langue"></p>
  <p style="margin-top:8px">Logos&nbsp;: propriété de leurs projets respectifs, utilisés pour les identifier. Aucun partenariat.</p>
  <p style="margin-top:8px">Contact&nbsp;: contact@catchdrops.xyz</p>
  <div class="bigmark px" aria-hidden="true"><svg class="bmlogo" viewBox="0 0 14 14" shape-rendering="crispEdges"><path fill-rule="evenodd" fill="currentColor" d="M3 1h8v1h1v1h1v8h-1v1h-1v1h-8v-1h-1v-1h-1v-8h1v-1h1zM6 2h2v2h-2zM5 4h4v2h-4zM4 6h6v3h-6zM5 9h4v1h-4z"/></svg><span>catchdrops<span class="bmx">.xyz</span></span></div>
@@ -1231,7 +1220,6 @@ html.fdrawer,html.fdrawer body{overflow:hidden}
 </dialog>
 
 <dialog id="fiche" aria-labelledby="fTitle"></dialog>
-<div class="langhint" id="langHint" role="status" hidden></div>
 
 <script>
 {
@@ -3523,30 +3511,7 @@ function initNet() {
   window.__fxDbg = {nodes: () => NS.nodes.map(n => [n.x, n.y, n.r, n.it.id, n.it.k]), sel: () => sel && sel.it.id};
 }
 
-/* ---------- v13 : langues (anglais par défaut, français) ---------- */
-const LANGS = [["en", "English"], ["fr", "Français"]];
-const langUrl = c => (LANG === "en" ? "" : "../") + (c === "en" ? "" : c + "/") + "index.html";
-const LANGHINT_FR = '<span lang="fr">Ce site existe aussi en français.</span> <a class="btn sm pri" href="fr/index.html" hreflang="fr" lang="fr">Passer en français</a><button class="hpx" type="button" data-lhx aria-label="Fermer">×</button>';
-function initLang() {
-  const links = short => LANGS.map(l => '<a href="' + langUrl(l[0]) + '" hreflang="' + l[0] + '" lang="' + l[0] + '"' + (l[0] === LANG ? ' aria-current="true"' : "") + (short ? ' title="' + l[1] + '"' : "") + ">" + (short ? l[0].toUpperCase() : l[1]) + "</a>").join("");
-  const sw = $("#langSw"), fl = $("#fLang"), hint = $("#langHint");
-  if (sw) sw.innerHTML = links(true);
-  if (fl) fl.innerHTML = links(false);
-  document.addEventListener("click", e => {
-    const a = e.target.closest("a[hreflang]");
-    if (!a || !a.closest("#langSw, #fLang, #langHint")) return;
-    try { localStorage.setItem("mim.lang", a.getAttribute("hreflang")); } catch (er) {}
-    a.setAttribute("href", a.getAttribute("href").split("#")[0] + location.hash);
-  });
-  let pref = null;
-  try { pref = localStorage.getItem("mim.lang"); } catch (e) {}
-  const nav = String((navigator.languages && navigator.languages[0]) || navigator.language || "").slice(0, 2).toLowerCase();
-  if (hint && !pref && LANG === "en" && nav === "fr") {
-    hint.innerHTML = LANGHINT_FR;
-    hint.hidden = false;
-    hint.querySelector("[data-lhx]").addEventListener("click", () => { hint.hidden = true; try { localStorage.setItem("mim.lang", "en"); } catch (e) {} });
-  }
-}
+/* v18 : site en anglais uniquement, sélecteur de langue retiré */
 
 /* ---------- démarrage ---------- */
 $("#nFarms").textContent = FARMS.length;
@@ -3570,7 +3535,6 @@ initV9c();
 initV10();
 initV11();
 initV12();
-initLang();
 window.__baseReady = true;
 const roRadar = new ResizeObserver(() => drawRadar());
 roRadar.observe(rfig);

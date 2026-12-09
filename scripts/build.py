@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Assemble le site à partir de site/template.html, data/*.json et site/logos/*.webp.
-Le site est rédigé en français ; la version anglaise est produite avec la mémoire de traduction i18n/en.json.
-  dist/index.html     version anglaise (par défaut)
-  dist/fr/index.html  version française"""
+Le site est rédigé en français ; il est publié en anglais uniquement, traduit avec la mémoire i18n/en.json.
+  dist/index.html       le site (anglais)
+  dist/fr/index.html    redirection vers l'accueil (ancienne adresse de la version française)
+  build/source-fr.html  source française, non publiée (contrôle : python scripts/i18n.py missing)"""
 import base64
 import glob
+import html as htmllib
 import json
 import os
 import sys
@@ -13,21 +15,26 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import i18n  # noqa: E402
 from common import CONSTS, OBJ_DEFAULT, config, load, path  # noqa: E402
 
-LANGS = [("en", ""), ("fr", "fr/")]  # langue, dossier dans dist/ ; la première est la langue par défaut
-
 
 def js(obj):
     return json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
 
 
-def alternates(site_url):
-    """Balises hreflang pour les moteurs de recherche (URL absolues, d'après config.json)."""
+def canonical(site_url):
+    """Adresse de référence pour les moteurs de recherche (URL absolue, d'après config.json)."""
     if not site_url:
         return ""
-    base = site_url.rstrip("/") + "/"
-    tags = ['<link rel="alternate" hreflang="%s" href="%s%s">' % (code, base, sub) for code, sub in LANGS]
-    tags.append('<link rel="alternate" hreflang="x-default" href="%s">' % base)
-    return "\n".join(tags) + "\n"
+    return '<link rel="canonical" href="%s">\n' % htmllib.escape(site_url.rstrip("/") + "/", quote=True)
+
+
+def redirect_page(cfg):
+    """Petite page qui renvoie l'ancienne adresse /fr/ vers l'accueil."""
+    name = htmllib.escape(cfg.get("site_name", "catchdrops"))
+    return ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>%s</title>\n'
+            '<meta name="robots" content="noindex">\n%s'
+            '<meta http-equiv="refresh" content="0; url=../">\n'
+            '<script>location.replace("../" + location.hash)</script>\n'
+            '</head>\n<body><p><a href="../">%s</a></p></body>\n</html>\n') % (name, canonical(cfg.get("site_url", "")), name)
 
 
 def assemble():
@@ -47,19 +54,21 @@ def assemble():
 def main():
     cfg = config()
     fr, nlogos = assemble()
-    alt = alternates(cfg.get("site_url", ""))
-    if alt:
-        fr = fr.replace("</title>\n", "</title>\n" + alt, 1)
+    can = canonical(cfg.get("site_url", ""))
+    if can:
+        fr = fr.replace("</title>\n", "</title>\n" + can, 1)
     tm = i18n.load_tm(path("i18n", "en.json"))
-    pages = {"fr": fr, "en": i18n.tr_page(fr, tm, lang="en")}
-    for code, sub in LANGS:
-        os.makedirs(path("dist", sub), exist_ok=True)
-        open(path("dist", sub, "index.html"), "w", encoding="utf-8").write(pages[code])
+    en = i18n.tr_page(fr, tm, lang="en")
+    os.makedirs(path("dist", "fr"), exist_ok=True)
+    open(path("dist", "index.html"), "w", encoding="utf-8").write(en)
+    open(path("dist", "fr", "index.html"), "w", encoding="utf-8").write(redirect_page(cfg))
+    os.makedirs(path("build"), exist_ok=True)
+    open(path("build", "source-fr.html"), "w", encoding="utf-8").write(fr)
     dom = cfg.get("domain", "")
     if dom:
         open(path("dist", "CNAME"), "w").write(dom + "\n")
     miss = i18n.missing(fr, tm, keep=i18n.load_keep(path("i18n", "en.json")), names=i18n.data_names())
-    print("dist/index.html (en) et dist/fr/index.html :", len(pages["en"]), "caractères,", nlogos, "logos,",
+    print("dist/index.html (anglais) :", len(en), "caractères,", nlogos, "logos,",
           len(miss), "texte(s) sans traduction anglaise" + (" (python scripts/i18n.py missing)" if miss else ""))
 
 

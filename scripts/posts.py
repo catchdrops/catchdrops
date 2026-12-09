@@ -167,7 +167,7 @@ def candidates(t, cfg):
     if ranked:
         s, p, tier = max(ranked, key=lambda x: x[0])
         def build(x, p=p, s=s, tier=tier):
-            return "📌 Airdrop of the day: %s\n\n%s\n\nMIM score: %d/100 · tier %s\n%s\n\nAllocation, funding, valuation and farming plan 👇\n%s" % (
+            return "📌 Airdrop of the day: %s\n\n%s\n\nCatchdrops score: %d/100 · tier %s\n%s\n\nAllocation, funding, valuation and farming plan 👇\n%s" % (
                 en(p["n"]), x, s, tier, en(p["st"]), link(cfg, "%s/#%s" % (url, p["id"])))
         fund = "no VCs" if p.get("fund") == 0 else money(p["fund"]) if p.get("fund") else "n/a"
         out.append({"id": "fiche-%s-%s" % (p["id"], t.strftime("%Y%m%d")), "type": "fiche", "cat": "auto", "farm": p["id"], "text": fit(build, en(p["sum"])),

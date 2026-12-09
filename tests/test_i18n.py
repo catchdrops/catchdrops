@@ -15,11 +15,15 @@ assert i18n.tr_value('<button aria-label="Fermer">×</button>', tm) == '<button 
 assert i18n.tr_value(' sur X</span>', {"sur X": "on X"}) == ' on X</span>'
 # 3. La page anglaise construite ne garde pas de texte français (hors noms propres et textes gardés)
 subprocess.check_call([sys.executable, os.path.join(ROOT, "scripts", "build.py")])
-fr = open(os.path.join(ROOT, "dist", "fr", "index.html"), encoding="utf-8").read()
+fr = open(os.path.join(ROOT, "build", "source-fr.html"), encoding="utf-8").read()
 en = open(os.path.join(ROOT, "dist", "index.html"), encoding="utf-8").read()
 tm = i18n.load_tm(os.path.join(ROOT, "i18n", "en.json"))
 miss = i18n.missing(fr, tm, keep=i18n.load_keep(os.path.join(ROOT, "i18n", "en.json")), names=i18n.data_names())
 assert '<html lang="en"' in en and '<html lang="fr"' in fr
+# 4. Site publié en anglais uniquement : ni sélecteur de langue ni lien vers /fr/, et /fr/ redirige vers l'accueil
+assert 'id="langSw"' not in en and 'hreflang' not in en and 'fr/index.html' not in en
+red = open(os.path.join(ROOT, "dist", "fr", "index.html"), encoding="utf-8").read()
+assert 'http-equiv="refresh"' in red and 'url=../' in red, red
 print("textes sans traduction :", miss[:10])
 assert len(miss) <= 5, miss
 print("i18n : OK")

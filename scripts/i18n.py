@@ -351,7 +351,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("cmd", choices=["missing", "stats"])
     root = Path(__file__).resolve().parent.parent
-    ap.add_argument("--page", default=str(root / "dist" / "fr" / "index.html"))
+    ap.add_argument("--page", default=str(root / "build" / "source-fr.html"))
     ap.add_argument("--tm", default=str(root / "i18n" / "en.json"))
     a = ap.parse_args()
     page = Path(a.page).read_text(encoding="utf-8")

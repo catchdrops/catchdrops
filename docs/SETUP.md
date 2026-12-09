@@ -1,6 +1,6 @@
 # catchdrops : le site et le compte X qui se mettent à jour tout seuls
 
-Ce dossier contient le site catchdrops, en anglais par défaut (`dist/index.html`) et en français (`dist/fr/index.html`), et quatre robots qui tournent gratuitement sur GitHub :
+Ce dossier contient le site catchdrops, publié en anglais (`dist/index.html`), et quatre robots qui tournent gratuitement sur GitHub :
 
 | Robot | Quand | Ce qu'il fait |
 |---|---|---|
@@ -64,17 +64,15 @@ La clé est l'identifiant du programme (`extended`, `nado`…), d'un testnet (`f
 
 Dès qu'un lien est renseigné, il est utilisé partout où le site envoie vers le projet : clic sur son nœud dans l'animation (nouvel onglet), bouton « Open » des cartes à la une, encadré et lien « Sign up with the referral link » de la fiche, bouton « Join » des testnets, lien « ↗ referral » dans l'annuaire. Chaque lien porte la mention « referral » et `rel="sponsored"` ; la mention de rémunération apparaît sous l'animation et dans le pied de page. Sans lien, le nœud ouvre simplement la fiche.
 
-### Langues
+### Langue
 
-Le site est rédigé en français dans `data/` et `site/template.html` ; la version anglaise, servie par défaut, est produite à la construction avec `i18n/en.json` (texte français exact → traduction). Un texte absent de la mémoire reste en français sur la version anglaise : `python scripts/build.py` affiche combien il en manque, et `python scripts/i18n.py missing` les liste. Ajoute la traduction dans `i18n/en.json`, ou le texte dans la liste `__keep__` s'il doit rester identique (nom propre). Un visiteur dont le navigateur est en français voit un bandeau qui propose la version française ; son choix est mémorisé.
-
-Pour ajouter une langue : copie `i18n/en.json` en `i18n/es.json`, traduis les valeurs, puis ajoute `("es", "es/")` à `LANGS` dans `scripts/build.py` et `["es", "Español"]` à `LANGS` dans le site.
+Le site est rédigé en français dans `data/` et `site/template.html`, mais il est publié en anglais uniquement : la traduction se fait à la construction avec `i18n/en.json` (texte français exact → traduction anglaise). Un texte absent de la mémoire resterait en français sur le site : `python scripts/build.py` affiche combien il en manque, et `python scripts/i18n.py missing` les liste. Ajoute la traduction dans `i18n/en.json`, ou le texte dans la liste `__keep__` s'il doit rester identique (nom propre). L'ancienne adresse `/fr/` redirige vers l'accueil.
 
 ## Commandes locales
 
 ```bash
 python scripts/update_data.py          # chiffres DefiLlama
-python scripts/build.py                # construit dist/index.html (anglais) et dist/fr/index.html
+python scripts/build.py                # construit dist/index.html (le site, en anglais)
 python scripts/i18n.py missing         # textes français sans traduction anglaise
 python scripts/news.py                 # annonces des comptes officiels (X_BEARER_TOKEN)
 python scripts/check.py                # garde-fou
