@@ -4,16 +4,29 @@ Le site est rédigé en français ; il est publié en anglais uniquement, tradui
   dist/index.html       le site (anglais)
   dist/fr/index.html    redirection vers l'accueil (ancienne adresse de la version française)
   build/source-fr.html  source française, non publiée (contrôle : python scripts/i18n.py missing)"""
+import argparse
 import base64
 import glob
 import html as htmllib
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import i18n  # noqa: E402
-from common import CONSTS, OBJ_DEFAULT, config, load, path  # noqa: E402
+from common import CONSTS, LOGO_ALIASES, OBJ_DEFAULT, config, load, path  # noqa: E402
+
+
+PRO_RE = re.compile(r"<!--PRO:START-->.*?<!--PRO:END-->|/\*PRO:START\*/.*?/\*PRO:END\*/", re.S)
+
+
+def strip_pro(html):
+    """Retire la section Pro (abonnement pas encore ouvert) : elle n'existe que dans l'aperçu privé (--preview)."""
+    assert html.count("PRO:START") == html.count("PRO:END"), "balises PRO déséquilibrées"
+    out = PRO_RE.sub("", html)
+    assert "PRO:START" not in out and "PRO:END" not in out
+    return out
 
 
 def js(obj):
@@ -46,14 +59,20 @@ def assemble():
         k = os.path.basename(f)[:-5]
         keys.append(k)
         css.append(".lg-%s{background-image:url(data:image/webp;base64,%s)}" % (k, base64.b64encode(open(f, "rb").read()).decode()))
-    data += "const LOGOK = new Set(%s);\nconst LOGOAL = {ecosysteme: \"hyperliquid\"};\n" % json.dumps(keys)
+    data += "const LOGOK = new Set(%s);\nconst LOGOAL = %s;\n" % (json.dumps(keys), json.dumps(LOGO_ALIASES))
     html = tpl.replace("/*__MIM_LOGOS__*/\n", "\n".join(css) + "\n").replace("/*__MIM_DATA__*/\n", data)
     return html, len(keys)
 
 
 def main():
+    ap = argparse.ArgumentParser(description="Construit dist/ à partir du template et des données.")
+    ap.add_argument("--preview", action="store_true", help="garde la section Pro, pour l'aperçu privé seulement (jamais publié)")
+    a = ap.parse_args()
     cfg = config()
     fr, nlogos = assemble()
+    pro = a.preview or cfg.get("features", {}).get("pro", False)
+    if not pro:
+        fr = strip_pro(fr)
     can = canonical(cfg.get("site_url", ""))
     if can:
         fr = fr.replace("</title>\n", "</title>\n" + can, 1)
@@ -68,7 +87,7 @@ def main():
     if dom:
         open(path("dist", "CNAME"), "w").write(dom + "\n")
     miss = i18n.missing(fr, tm, keep=i18n.load_keep(path("i18n", "en.json")), names=i18n.data_names())
-    print("dist/index.html (anglais) :", len(en), "caractères,", nlogos, "logos,",
+    print("dist/index.html (anglais%s) :" % (", avec la section Pro" if pro else ""), len(en), "caractères,", nlogos, "logos,",
           len(miss), "texte(s) sans traduction anglaise" + (" (python scripts/i18n.py missing)" if miss else ""))
 
 

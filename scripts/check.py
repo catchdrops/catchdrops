@@ -8,7 +8,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import load, path  # noqa: E402
+from common import load, missing_logos, path  # noqa: E402
 
 
 def check_data():
@@ -38,8 +38,18 @@ def check_data():
     print("Données : OK")
 
 
+def check_logos():
+    """Signale les fiches, testnets et airdrops passés sans logo (le robot les complète à son prochain passage)."""
+    miss = missing_logos()
+    if miss:
+        print("Logos manquants (%d) : %s" % (len(miss), ", ".join("%s %s → site/logos/%s.webp" % (k, n, key) for k, _, n, key in miss)))
+    else:
+        print("Logos : OK")
+
+
 def main():
     check_data()
+    check_logos()
     pages = [path("dist", "index.html")]
     red = path("dist", "fr", "index.html")
     if os.path.exists(red) and 'http-equiv="refresh"' not in open(red, encoding="utf-8").read():

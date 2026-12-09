@@ -2,7 +2,8 @@
 """Met à jour les chiffres depuis DefiLlama (API publique, gratuite) :
 - TVL des protocoles de l'annuaire et des programmes notés ;
 - détection des tokens lancés (le protocole sort de l'annuaire « sans token ») ;
-- ajout des nouveaux protocoles sans token au-dessus du seuil de TVL.
+- ajout des nouveaux protocoles sans token au-dessus du seuil de TVL ;
+- logos manquants des fiches et testnets (icône DefiLlama, sinon avatar du compte X officiel).
 Écrit data/*.json, data/changes.json (journal d'événements) et data/meta.json."""
 import argparse
 import datetime as dt
@@ -15,7 +16,7 @@ import urllib.request
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import config, load, now, path, save  # noqa: E402
+from common import config, load, logo_key, now, path, save  # noqa: E402
 
 # Catégories DefiLlama acceptées dans l'annuaire (les autres : CEX, chaînes, bridges, services… restent dehors).
 ALLOW = {"Lending", "Uncollateralized Lending", "NFT Lending", "Derivatives", "Options Vault", "Dexs", "Basis Trading", "Stablecoin Wrapper",
@@ -74,20 +75,50 @@ def nice_name(v, pid):
     return re.sub(r"\s+(V\d+|Perps?|Spot|Lend(ing)?|Vaults?|Bridge|Protocol)$", "", n) or pid
 
 
-def fetch_logo(url, key):
-    """Logo 64 px en WebP, fond du site (#0d1118). Silencieux si Pillow ou le réseau manquent."""
+def fetch_logo(url, key, size=64, sized=True):
+    """Logo carré en WebP (64 px pour l'annuaire, 96 px pour les fiches), fond du site (#0d1118).
+    Silencieux si Pillow ou le réseau manquent."""
     try:
         from PIL import Image
-        req = urllib.request.Request(url + ("&" if "?" in url else "?") + "w=128&h=128", headers=UA)
+        req = urllib.request.Request(url + (("&" if "?" in url else "?") + "w=128&h=128" if sized else ""), headers=UA)
         raw = urllib.request.urlopen(req, timeout=30).read()
         im = Image.open(io.BytesIO(raw)).convert("RGBA")
         bg = Image.new("RGBA", im.size, (13, 17, 24, 255))
         bg.alpha_composite(im)
-        bg.convert("RGB").resize((64, 64), Image.LANCZOS).save(path("site", "logos", key + ".webp"), "WEBP", quality=82, method=6)
+        side = min(im.size)
+        bg = bg.crop(((im.size[0] - side) // 2, (im.size[1] - side) // 2, (im.size[0] + side) // 2, (im.size[1] + side) // 2))
+        bg.convert("RGB").resize((size, size), Image.LANCZOS).save(path("site", "logos", key + ".webp"), "WEBP", quality=82, method=6)
         return True
     except Exception as e:  # noqa: BLE001
         print("logo indisponible pour", key, ":", e)
         return False
+
+
+def ensure_logos():
+    """Donne un logo à chaque fiche et testnet qui n'en a pas : icône DefiLlama si le projet y est suivi
+    (data/llama.json), sinon avatar du compte X officiel (data/x_handles.json) via unavatar.io."""
+    have = {f[:-5] for f in os.listdir(path("site", "logos")) if f.endswith(".webp")}
+    llama, xh = load("llama", {}), load("x_handles", {})
+    items = [(p["n"], llama.get(p["id"]), xh.get(p["id"])) for p in load("farms", [])]
+    items += [(t["n"], None, xh.get(t["id"])) for t in load("testnets", [])]
+    got = []
+    for name, slug, handle in items:
+        key = logo_key(name)
+        if key in have:
+            continue
+        srcs = []
+        if slug:
+            srcs.append(("https://icons.llamao.fi/icons/protocols/%s" % slug, True))
+        if handle:
+            srcs.append(("https://unavatar.io/x/%s?fallback=false" % handle, False))
+        for url, sized in srcs:
+            if fetch_logo(url, key, size=96, sized=sized):
+                have.add(key)
+                got.append(key)
+                break
+    if got:
+        print("Logos ajoutés :", ", ".join(got))
+    return got
 
 
 def main():
@@ -158,6 +189,8 @@ def main():
     save("curtvl", curtvl)
     save("db_launched", launched)
     save("changes", (changes + events)[-300:])
+    if not a.no_logos and not a.fixture:
+        ensure_logos()
     meta = load("meta", {})
     meta.update({"updatedAt": stamp, "mode": "auto", "db": len(db)})
     save("meta", meta)

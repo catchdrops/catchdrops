@@ -816,6 +816,19 @@ html.fdrawer,html.fdrawer body{overflow:hidden}
 .xchip:hover{border-color:var(--mint);color:var(--mint)}
 .xchip .idc{width:26px;height:26px;border-radius:50%}
 
+/*PRO:START*/
+.proflag{display:inline-block;margin:0 0 16px;padding:5px 12px;border:1px dashed var(--amber);border-radius:999px;color:var(--amber);font:600 12px "Geist Mono",monospace}
+.proh{margin:30px 0 12px;font-size:18px}
+.secg .ptag{justify-self:start;padding:2px 9px;border-radius:999px;background:rgba(61,255,176,.12);color:var(--mint);font:600 11px "Geist Mono",monospace}
+.secg .ptag.soon{background:rgba(167,139,250,.14);color:#a78bfa}
+.procmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.procmp .card{padding:20px;display:grid;gap:6px;align-content:start}
+.procmp b{font-size:16px}
+.procmp ul{margin:8px 0 14px;padding-left:18px;color:var(--mute);font-size:14px;line-height:1.7}
+.pprice{margin:0;font-size:26px;font-weight:700;color:var(--ink)}
+.prohi{border-color:rgba(61,255,176,.45)}
+.procmp .btn[disabled]{opacity:.55;cursor:not-allowed}
+/*PRO:END*/
 /* v15 */
 @media (pointer:coarse){.lk{min-height:40px}footer a{display:inline-block;padding:10px 2px}.hlink,.gcal{display:inline-flex;align-items:center;min-height:40px}}
 /*__MIM_LOGOS__*/
@@ -832,7 +845,7 @@ html.fdrawer,html.fdrawer body{overflow:hidden}
   </a>
   <button class="mbtn" id="mBtn" type="button" aria-expanded="false" aria-controls="pillnav" aria-label="Menu"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8"/></svg><span class="mlab">Menu</span></button>
   <nav class="pillnav" id="pillnav" aria-label="Sections">
-   <span class="thumb" aria-hidden="true"></span><a href="#farms" data-page="airdrops">Airdrops</a><a href="#annuaire" data-page="annuaire">Annuaire</a><a href="#espace" data-page="moi">Mon espace</a><a href="#guides" data-page="guide">Guide</a>
+   <span class="thumb" aria-hidden="true"></span><a href="#farms" data-page="airdrops">Airdrops</a><a href="#annuaire" data-page="annuaire">Annuaire</a><a href="#espace" data-page="moi">Mon espace</a><a href="#guides" data-page="guide">Guide</a><!--PRO:START--><a href="#pro" data-page="pro">Pro</a><!--PRO:END-->
   </nav>
   <div class="tright"><button class="pill cta ckb" type="button" data-ck aria-label="Recherche rapide"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg><span class="kb" id="ckKb">Ctrl K</span></button></div>
  </div>
@@ -1190,6 +1203,38 @@ html.fdrawer,html.fdrawer body{overflow:hidden}
   </div>
  </div>
 </section>
+<!--PRO:START-->
+<section id="pro" hidden>
+ <div class="wrap">
+  <p class="proflag">Aperçu interne · page non publiée</p>
+  <div class="shead"><div class="t"><span class="eyebrow">Catchdrops Pro</span><h2>Ne rate plus <span class="magic">un snapshot, un claim ou un TGE</span></h2><p>Des alertes en temps réel, ton portefeuille de points et un rapport alpha chaque semaine. Le site reste gratuit&nbsp;: les risques, les échéances et les conseils de sécurité ne seront jamais payants.</p></div></div>
+  <h3 class="proh">Ce que tu débloques</h3>
+  <div class="secg properks">
+   <div class="card"><span class="ptag">Dès le lancement</span><b>Alertes en temps réel</b><span>Sur Telegram ou par e-mail, pour les programmes que tu suis&nbsp;: snapshot dans 24&nbsp;h, claim ouvert, fin de claim, TGE, changement de règles, exploit ou pause des dépôts.</span></div>
+   <div class="card"><span class="ptag">Dès le lancement</span><b>Rapport alpha chaque lundi</b><span>Les meilleures opportunités de la semaine, ce qui a changé (scores, dates, règles), les nouveaux programmes repérés et le calendrier des 14 prochains jours.</span></div>
+   <div class="card"><span class="ptag">Dès le lancement</span><b>Radar en avant-première</b><span>Les nouveaux programmes repérés par le radar, avec notre première analyse, 48&nbsp;h avant leur publication sur le site.</span></div>
+   <div class="card"><span class="ptag">Dès le lancement</span><b>Portefeuille de points</b><span>Tes points sur plusieurs wallets, leur valeur estimée en fourchette, ton coût de revient (frais, gas, capital immobilisé) et ta rentabilité par programme, avec export CSV.</span></div>
+   <div class="card"><span class="ptag soon">Ensuite</span><b>Airdrops à réclamer</b><span>Tes adresses vérifiées sur les claims en cours, avec un rappel avant chaque date limite. En lecture seule, sans aucune signature.</span></div>
+   <div class="card"><span class="ptag soon">Ensuite</span><b>Simulateur de rentabilité</b><span>Scénarios de FDV, valeur par point, coût réel de chaque point farmé et seuil de rentabilité, programme par programme.</span></div>
+   <div class="card"><span class="ptag soon">Ensuite</span><b>Ta routine sur mesure</b><span>Ton plan de farming de la semaine, selon ton budget, ton temps disponible et ton profil de risque.</span></div>
+   <div class="card"><span class="ptag soon">Ensuite</span><b>Déblocages et dilution</b><span>Les déblocages de tokens à venir et leur poids sur l'offre, comme celui de LIT le 27&nbsp;décembre, pour anticiper la pression vendeuse.</span></div>
+   <div class="card"><span class="ptag soon">Ensuite</span><b>Communauté privée</b><span>Un groupe réservé aux abonnés pour poser tes questions et partager les stratégies qui marchent.</span></div>
+  </div>
+  <h3 class="proh">Gratuit ou Pro</h3>
+  <div class="procmp">
+   <div class="card"><b>Gratuit</b><p class="pprice">0 €</p><ul><li>Toutes les fiches, scores et risques</li><li>Échéances, calendrier et guides</li><li>Annuaire et airdrops passés</li><li>Vérification d'adresse en lecture seule</li><li>Estimateur de points</li></ul></div>
+   <div class="card prohi"><b>Pro</b><p class="pprice">Prix à définir</p><ul><li>Tout ce qui est gratuit</li><li>Alertes en temps réel</li><li>Rapport alpha chaque lundi</li><li>Radar en avant-première</li><li>Portefeuille de points et rentabilité</li></ul><button class="btn pri" type="button" disabled>Bientôt disponible</button></div>
+  </div>
+  <h3 class="proh">Nos engagements</h3>
+  <div class="secg procommit">
+   <div class="card"><b>Jamais de signature</b><span>On ne te demandera jamais de signer avec ton wallet&nbsp;: le site ne lit que des adresses publiques.</span></div>
+   <div class="card"><b>Un classement qui ne s'achète pas</b><span>Ni l'abonnement ni les parrainages ne changent les scores ou le classement.</span></div>
+   <div class="card"><b>La sécurité reste gratuite</b><span>Les risques, les échéances et les alertes d'arnaque restent visibles par tous.</span></div>
+   <div class="card"><b>Sans engagement</b><span>Résiliable à tout moment, en un clic.</span></div>
+  </div>
+ </div>
+</section>
+<!--PRO:END-->
 
 <div class="wrap">
  <div class="card glow ctab" id="ctaBlock"><p id="ctaT">Prochain rendez-vous&nbsp;: le TGE d'Extended, le 30&nbsp;novembre. <span class="magic">Signe avant.</span></p><div class="btnrow"><a class="btn pri" href="#espace">Ouvrir mon espace</a><a class="btn" href="#calendrier">Voir le calendrier</a></div></div>
@@ -2518,6 +2563,9 @@ const PAGES = [
   {id: "moi", label: "Mon espace", secs: ["espace", "routine", "check", "estimateur"], tabs: [["espace", "Mes farms"], ["routine", "Ma semaine"], ["check", "Vérifier une adresse"], ["estimateur", "Estimateur"]]},
   {id: "guide", label: "Guide", secs: ["guides", "securite"], tabs: [["guides", "Guides de farming"], ["securite", "Sécurité"], ["methode", "Méthode"]]}
 ];
+/*PRO:START*/
+PAGES.push({id: "pro", label: "Pro", secs: ["pro"], tabs: [["pro", "Abonnement"]]});
+/*PRO:END*/
 const PG = {page: "", io: null};
 const hist = (fn, id) => { try { history[fn](null, "", "#" + id); } catch (e) { /* aperçu sans historique */ } };
 function pageOf(id) {
