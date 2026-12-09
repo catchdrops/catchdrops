@@ -67,7 +67,6 @@
 ["endur", "Endur", "Liquid Staking", 8.3, "Starknet", "endurfi", "app.endur.fi", "", "2024-11"],
 ["icarus", "Icarus", "Dexs", 8.0, "RISE", "Icarus_Fi", "icarus.finance", "icarus-cl", "2026-08"],
 ["tempo-dex", "Tempo", "Dexs", 7.7, "Tempo", "tempo", "tempo.xyz", "tempo-stablecoin-dex", "2026-04"],
-["bulk", "BULK", "Derivatives", 7.5, "Solana", "bulktrade", "bulk.trade", "", "2026-06"],
 ["bulbaswap", "BulbaSwap", "Dexs", 7.4, "Morph", "BulbaSwap", "bulbaswap.io", "bulbaswap-v3", "2024-10"],
 ["byreal", "Byreal", "Dexs", 7.1, "Solana", "byreal_io", "byreal.io", "", "2025-06"],
 ["fluxion-network", "Fluxion", "Dexs", 6.8, "Mantle", "Fluxion_dex", "app.fluxion.network", "", "2026-01"],

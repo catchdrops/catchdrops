@@ -34,5 +34,11 @@
 "genlayer": "GenLayer",
 "wager": "Wager_Predict",
 "pacifica": "pacifica_fi",
-"arc": "arc"
+"arc": "arc",
+"ondoperps": "OndoPerps",
+"bulk": "bulktrade",
+"hibachi": "hibachi_xyz",
+"perpl": "perpltrade",
+"txflow": "TxFlow_L1",
+"ekiden": "ekidenfi"
 }

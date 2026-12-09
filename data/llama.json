@@ -8,5 +8,10 @@
 "nado": "nado",
 "metric": "metric",
 "decibel": "decibel",
-"risex": "risex"
+"risex": "risex",
+"ondoperps": "ondo-perps",
+"bulk": "bulk",
+"hibachi": "hibachi",
+"perpl": "perpl",
+"txflow": "txflow"
 }

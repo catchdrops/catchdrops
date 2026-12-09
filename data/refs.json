@@ -15,5 +15,11 @@
 "xstocks": {"url": "https://defi.xstocks.fi/points?ref=CATCHDROPS"},
 "phygitals": {"url": "https://phygitals.com/invite/catchdrops"},
 "onre": {"url": "https://app.onre.finance/earn/leaderboard?ref=QKN1ZOMR"},
-"polymarket": {"url": "https://polymarket.com/?r=wenlvmbo"}
+"polymarket": {"url": "https://polymarket.com/?r=wenlvmbo"},
+"ondoperps": {"url": "https://app.ondoperps.xyz/?ref=0RQYSF", "code": "0RQYSF"},
+"bulk": {"url": "https://app.bulk.trade/ref/CATCHDROPS", "code": "CATCHDROPS"},
+"hibachi": {"url": "https://hibachi.xyz/r/catchdrops", "code": "catchdrops"},
+"cian-protocol": {"url": "https://yieldlayer.cian.app?utm_source=0x1C0F89fE27e9302718532975C0AFF2F3D69D968c"},
+"bitfi": {"url": "https://app.bitfi.one/?ref=BFC2M1H", "code": "BFC2M1H"},
+"loopscale": {"url": "https://loop.sl/i/nGzUP"}
 }
