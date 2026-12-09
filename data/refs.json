@@ -1,1 +1,19 @@
-{}
+{
+"lighter": {"url": "https://app.lighter.xyz/?referral=WENLVMBO&source=none", "code": "WENLVMBO", "alt": [{"label": "Robinhood Wallet", "code": "47371VB1", "note": "referral code for trading Lighter perps in the app", "note_fr": "code de parrainage pour trader les perps Lighter dans l'app"}]},
+"variational": {"url": "https://omni.variational.io/?ref=OMNI88RXQAZH", "code": "OMNI88RXQAZH"},
+"risex": {"url": "https://www.rise.trade/invite/catchdrops"},
+"arcus": {"url": "https://app.arcus.xyz/ref/WENLVMBO"},
+"edgex": {"url": "https://pro.edgex.exchange/referral/CATCHDROPS"},
+"reya": {"url": "https://app.reya.xyz/s/UTRBCVYFF", "code": "UTRBCVYFF", "bonus": "10% rebate on your trading fees", "bonus_fr": "10 % de remise sur tes frais de trading"},
+"extended": {"url": "https://app.extended.exchange/join/CATCHDROPS", "code": "CATCHDROPS"},
+"paradex": {"url": "https://app.paradex.trade/r/catchdrops"},
+"metric": {"url": "https://app.metric.xyz/r/wenlvmbo"},
+"ostium": {"url": "https://app.ostium.com/trade?from=SPX&to=USD&ref=VZ1ZL"},
+"hyperevm": {"url": "https://app.hyperliquid.xyz/join/WENLVMBO", "bonus": "4% discount on trading fees", "bonus_fr": "4 % de réduction sur les frais de trading"},
+"opensea": {"url": "https://opensea.io/r/wenlvmbo", "bonus": "Save 10% on swaps", "bonus_fr": "10 % d'économie sur les swaps"},
+"nado": {"url": "https://app.nado.xyz?join=catchdrops"},
+"xstocks": {"url": "https://defi.xstocks.fi/points?ref=CATCHDROPS"},
+"phygitals": {"url": "https://phygitals.com/invite/catchdrops"},
+"onre": {"url": "https://app.onre.finance/earn/leaderboard?ref=QKN1ZOMR"},
+"polymarket": {"url": "https://polymarket.com/?r=wenlvmbo"}
+}

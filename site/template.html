@@ -559,6 +559,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .refbonus{color:var(--amber);font-size:14px}
 .refa{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .refnote{grid-column:1/-1;margin:0;font-size:13px;color:var(--mute)}
+.refalt{grid-column:1/-1;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:14px;color:var(--ink)}.refalt .refcodev{font:600 13px "Geist Mono",monospace;color:var(--mint)}
 .refcode{max-width:170px}
 .refchip{justify-self:start;padding:2px 9px;border-radius:999px;background:rgba(255,198,92,.12);color:var(--amber);font:500 12px "Geist Mono",monospace}
 .refdisc{margin-top:6px;font-size:13px}
@@ -2466,6 +2467,11 @@ function refOk(id) {
   }
   return REFCHK[id] ? REF[id] : null;
 }
+/* v18 : codes secondaires d'un même programme (ex. code Robinhood Wallet pour Lighter) : {label, code, note, note_fr} */
+const refAltTx = (a, k) => LANG === "fr" && a[k + "_fr"] ? a[k + "_fr"] : a[k] || "";
+function refAlt(r) {
+  return (Array.isArray(r.alt) ? r.alt : []).filter(a => a && a.code).map(a => '<p class="refalt"><span>' + esc(refAltTx(a, "label")) + (refAltTx(a, "note") ? CLN + esc(refAltTx(a, "note")) : "") + '</span><b class="refcodev">' + esc(a.code) + '</b><button class="btn sm" type="button" data-copy="' + esc(a.code) + '">Copier le code</button></p>').join("");
+}
 function refBox(id, name) {
   const r = refOk(id); if (!r) return "";
   const h = hostOf(r.url);
@@ -2474,6 +2480,7 @@ function refBox(id, name) {
     + (refBonus(r) ? '<span class="refbonus">Bonus filleul : ' + esc(refBonus(r)) + "</span>" : "") + "</div>"
     + '<div class="refa"><a class="btn pri" href="' + esc(r.url) + '" target="_blank" rel="sponsored noopener">Ouvrir ' + esc(h) + " ↗</a>"
     + (r.code ? '<button class="btn" type="button" data-copy="' + esc(r.code) + '">Copier le code</button>' : "") + "</div>"
+    + refAlt(r)
     + '<p class="refnote">Lien de parrainage : Catchdrops peut être rémunéré si tu t\'inscris avec, sans surcoût pour toi. Il ne change ni le score ni le classement. Vérifie l\'adresse avant de connecter ton wallet.</p></div>';
 }
 function initV6() {

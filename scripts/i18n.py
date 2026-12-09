@@ -306,6 +306,12 @@ def data_names(data_dir=None):
     out.update(ld("x_handles", {}).values())
     for items in ld("news", {}).values():   # posts officiels, déjà en anglais : jamais à traduire
         out.update(n.get("t", "") for n in items)
+    for r in ld("refs", {}).values():   # parrainage : textes déjà écrits par langue (bonus / bonus_fr, codes secondaires)
+        if isinstance(r, dict):
+            out.update(str(r.get(k, "")) for k in ("bonus", "bonus_fr"))
+            for a in r.get("alt") or []:
+                if isinstance(a, dict):
+                    out.update(str(a.get(k, "")) for k in ("label", "label_fr", "note", "note_fr"))
     out.discard("")
     return out
 
