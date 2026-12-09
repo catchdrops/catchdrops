@@ -1,0 +1,21 @@
+[
+ {
+  "id": "cd-2026-12-10-velvet",
+  "type": "countdown",
+  "cat": "auto",
+  "text": "⏰ Tomorrow: Gems snapshot, epoch 13 (Velvet Capital)\n\nAccording to Cryptolaxy, via Bittime\n\nFull details on catchdrops 👇\nhttps://catchdrops.xyz/",
+  "slot": "11:30",
+  "status": "ready",
+  "img": "queue/img/cd-2026-12-10-velvet.png"
+ },
+ {
+  "id": "fiche-variational-20261209",
+  "type": "fiche",
+  "cat": "auto",
+  "farm": "variational",
+  "text": "📌 Airdrop of the day: Variational\n\nRFQ perp DEX backed by traditional-market liquidity (RWA markets launched in 2026). The only one of the top five…\n\nMIM score: 88/100 · tier S\nTGE in Q4 2026\n\nAllocation, funding, valuation and farming plan 👇\nhttps://catchdrops.xyz/#variational",
+  "slot": "16:30",
+  "status": "ready",
+  "img": "queue/img/fiche-variational-20261209.png"
+ }
+]
