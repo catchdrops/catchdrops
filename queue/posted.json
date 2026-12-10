@@ -7,9 +7,14 @@
   "fiche-variational-20261209": {
    "tweet": "dry-39e099fb1a",
    "at": "2026-12-09T17:55:29Z"
+  },
+  "fiche-bulk-20261210": {
+   "tweet": "dry-d080d17f01",
+   "at": "2026-12-10T13:00:45Z"
   }
  },
  "fiche_last": {
-  "variational": "2026-12-09"
+  "variational": "2026-12-09",
+  "bulk": "2026-12-10"
  }
 }
