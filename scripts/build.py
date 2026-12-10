@@ -14,6 +14,7 @@ import html as htmllib
 import json
 import os
 import re
+import datetime
 import sys
 import urllib.parse
 
@@ -109,9 +110,19 @@ def main():
         fr = fr.replace("</title>\n", "</title>\n" + can, 1)
     tm = i18n.load_tm(path("i18n", "en.json"))
     en = i18n.tr_page(fr, tm, lang="en")
-    # Partage et référencement : aperçu X / messageries, mesure d'audience, liens vers les pages des fiches
+    # Partage et référencement : titre et description de l'accueil (mois à jour), données structurées, validation des outils
+    # pour webmasters, aperçu X / messageries, mesure d'audience, liens vers les pages des fiches et les pages thématiques
     t = lambda s: i18n.tr_value(s, tm) if isinstance(s, str) and s else s
     site = cfg.get("site_url", "").rstrip("/") + "/"
+    meta = load("meta", {}) or {}
+    now = seo.parse_ts(meta.get("updatedAt")) or datetime.datetime.now(datetime.timezone.utc)
+    h_title, h_desc, h_ld = seo.home_meta(seo.pages_of(load("farms", [])), cfg, now)
+    en = re.sub(r"<title>.*?</title>", lambda m: "<title>%s</title>" % htmllib.escape(h_title), en, count=1, flags=re.S)
+    en = re.sub(r'<meta name="description" content="[^"]*">', lambda m: '<meta name="description" content="%s">' % htmllib.escape(h_desc, quote=True), en, count=1)
+    ver = cfg.get("site_verification") or {}
+    vtags = "".join('<meta name="%s" content="%s">\n' % (n, htmllib.escape(str(ver[k]).strip(), quote=True))
+                    for k, n in (("google", "google-site-verification"), ("bing", "msvalidate.01")) if str(ver.get(k) or "").strip())
+    en = en.replace("</head>", vtags + h_ld + "</head>", 1)
     mt = re.search(r"<title>(.*?)</title>", en, re.S)
     md = re.search(r'<meta name="description" content="([^"]*)">', en)
     tags = seo.meta_tags(htmllib.unescape(mt.group(1)) if mt else cfg.get("site_name", ""), htmllib.unescape(md.group(1)) if md else "",
@@ -130,7 +141,12 @@ def main():
     if dom:
         open(path("dist", "CNAME"), "w").write(dom + "\n")
     fav, fav_svg = favicon_of(fr)
-    npages, imgs = seo.build(cfg, tm, path("dist"), analytics=ana, favicon=fav, favicon_svg=fav_svg)
+    npages, imgs, sigs = seo.build(cfg, tm, path("dist"), analytics=ana, favicon=fav, favicon_svg=fav_svg)
+    key = str(cfg.get("indexnow_key") or "").strip()
+    if re.fullmatch(r"[A-Za-z0-9-]{8,128}", key):  # clé IndexNow : publique par nature, publiée à la racine du site
+        open(path("dist", key + ".txt"), "w", encoding="utf-8").write(key)
+    os.makedirs(path("build"), exist_ok=True)
+    json.dump(sigs, open(path("build", "signatures.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
     miss = i18n.missing(fr, tm, keep=i18n.load_keep(path("i18n", "en.json")), names=i18n.data_names())
     print("dist/index.html (anglais%s) :" % (", avec la section Pro" if pro else ""), len(en), "caractères,", nlogos, "logos,",
           len(miss), "texte(s) sans traduction anglaise" + (" (python scripts/i18n.py missing)" if miss else ""))

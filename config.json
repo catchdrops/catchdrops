@@ -51,5 +51,10 @@
  "analytics": {
   "umami_website_id": "cff7e66e-f620-4360-ab79-fae234af7d18",
   "umami_script": "https://cloud.umami.is/script.js"
- }
+ },
+ "site_verification": {
+  "google": "",
+  "bing": ""
+ },
+ "indexnow_key": "9c017a4e7ac8aeeabb3add2c493d837e"
 }

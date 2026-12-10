@@ -8,7 +8,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import load, missing_logos, path  # noqa: E402
+from common import config, load, missing_logos, path  # noqa: E402
 
 
 def check_data():
@@ -59,10 +59,13 @@ def check_pages():
         if not os.path.exists(path("dist", f)):
             sys.exit("dist/%s manquant" % f)
     sm = open(path("dist", "sitemap.xml"), encoding="utf-8").read()
-    if sm.count("<url>") != len(farms) + 1:
-        sys.exit("sitemap.xml : %d adresses pour %d fiches" % (sm.count("<url>"), len(farms)))
+    site = config().get("site_url", "").rstrip("/") + "/"
+    hubs = [h for h, _ in seo.HUBS]
+    miss = [u for u in [p["id"] for p in farms] + hubs if "<loc>%s%s/</loc>" % (site, u) not in sm or not os.path.exists(path("dist", u, "index.html"))]
+    if miss:
+        sys.exit("Pages absentes du site ou du sitemap : " + ", ".join(miss))
     imgs = sum(os.path.exists(path("dist", "og", p["id"] + ".png")) for p in farms)
-    print("Pages des fiches : OK (%d pages, %d images d'aperçu)" % (len(farms), imgs))
+    print("Pages des fiches : OK (%d pages, %d images d'aperçu, %d adresses dans le sitemap)" % (len(farms), imgs, sm.count("<url>")))
 
 
 def main():

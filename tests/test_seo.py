@@ -48,21 +48,53 @@ try:
     assert Image.open(os.path.join(ROOT, "dist", "og", farms[0]["id"] + ".png")).size == (1200, 630)
     # 4. Sitemap, robots, accueil
     sm = open(os.path.join(ROOT, "dist", "sitemap.xml"), encoding="utf-8").read()
-    assert sm.count("<url>") == len(farms) + 1 and "<loc>%s</loc>" % site in sm and all("<loc>%s%s/</loc>" % (site, p["id"]) in sm for p in farms)
+    import i18n
+    tm = i18n.load_tm(os.path.join(ROOT, "i18n", "en.json"))
+    hubs = [h for h, _ in seo.HUBS] + [c[0] for c in seo.cats({"farms": farms, "t": lambda x: i18n.tr_value(x, tm) if x else x})]
+    assert "perp-dex-airdrops" in hubs
+    assert "<loc>%s</loc>" % site in sm and all("<loc>%s%s/</loc>" % (site, u) in sm for u in [p["id"] for p in farms] + hubs)
+    assert sm.count("<url>") == len(farms) + len(hubs) + 1
+    month = __import__("datetime").datetime.now().strftime("%B %Y")
+    for h in hubs:  # pages thématiques : en anglais, datées du mois, reliées aux fiches
+        page = open(os.path.join(ROOT, "dist", h, "index.html"), encoding="utf-8").read()
+        assert '<link rel="canonical" href="%s%s/">' % (site, h) in page and "BreadcrumbList" in page, h
+        txt = text_of(page)
+        leftovers = [m.group(0) for m in FR_WORDS.finditer(txt)]
+        assert not leftovers, (h, leftovers[:5])
+    air = open(os.path.join(ROOT, "dist", "airdrops", "index.html"), encoding="utf-8").read()
+    assert all('href="../%s/"' % p["id"] in air for p in farms)
+    assert os.path.exists(os.path.join(ROOT, "dist", "llms.txt")) and "## Airdrop guides" in open(os.path.join(ROOT, "dist", "llms.txt"), encoding="utf-8").read()
+    assert Image.open(os.path.join(ROOT, "dist", "logo.png")).size == (512, 512)
     rb = open(os.path.join(ROOT, "dist", "robots.txt"), encoding="utf-8").read()
     assert "Sitemap: %ssitemap.xml" % site in rb and "Disallow: /\n" not in rb
     idx = open(os.path.join(ROOT, "dist", "index.html"), encoding="utf-8").read()
     assert 'property="og:image" content="%sog.png"' % site in idx and 'property="og:title"' in idx and "__FICHE_INDEX__" not in idx
-    assert len(re.findall(r'<nav class="fidx"[^>]*>(.*?)</nav>', idx, re.S)[0].split("</a>")) - 1 == len(farms)
-    assert "const SITEURL = " in idx and "cloud.umami.is" not in idx  # mesure d'audience désactivée par défaut
+    fidx = re.findall(r'<nav class="fidx"[^>]*>(.*?)</nav>', idx, re.S)[0]
+    assert len(fidx.split("</a>")) - 1 == len(farms) + len(hubs) and 'href="airdrops/"' in fidx
+    assert re.search(r"<title>Crypto Airdrops [A-Z][a-z]+ \d{4}: ", idx) and '"@type": "WebSite"' in idx and '"@type": "Organization"' in idx
+    # IndexNow : clé publiée, toutes les adresses au premier passage, aucune au second (rien n'a changé)
+    key = json.loads(cfg0).get("indexnow_key")
+    assert key and open(os.path.join(ROOT, "dist", key + ".txt"), encoding="utf-8").read() == key
+    st = os.path.join(ROOT, "data", "indexnow.json")
+    if os.path.exists(st):
+        os.remove(st)
+    run = lambda: subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "indexnow.py")], capture_output=True, text=True, check=True).stdout.strip()
+    out = run()
+    payload = json.loads(out.split("payload=", 1)[1])
+    assert payload["key"] == key and payload["keyLocation"] == site + key + ".txt" and site in payload["urlList"] and len(payload["urlList"]) == sm.count("<url>")
+    assert run() == "payload="
+    assert "const SITEURL = " in idx
+    assert ("cloud.umami.is" in idx) == bool((json.loads(cfg0).get("analytics") or {}).get("umami_website_id"))  # script seulement si configuré
     # 5. Mesure d'audience : ajoutée seulement avec un identifiant valide, limitée au vrai domaine
     c = json.loads(cfg0)
     c["analytics"] = {"umami_website_id": "4f1c2b9e-8a7d-4c3b-9e2f-1a2b3c4d5e6f"}
+    c["site_verification"] = {"google": "abcDEF123_-xyz", "bing": ""}
     open(CFG, "w", encoding="utf-8").write(json.dumps(c))
     subprocess.check_call(BUILD)
     idx = open(os.path.join(ROOT, "dist", "index.html"), encoding="utf-8").read()
     tag = '<script defer src="https://cloud.umami.is/script.js" data-website-id="4f1c2b9e-8a7d-4c3b-9e2f-1a2b3c4d5e6f" data-domains="%s" data-do-not-track="true"></script>' % c["domain"]
     assert tag in idx and idx.index(tag) < idx.index("</head>")
+    assert '<meta name="google-site-verification" content="abcDEF123_-xyz">' in idx and "msvalidate.01" not in idx
     assert tag in open(os.path.join(ROOT, "dist", farms[0]["id"], "index.html"), encoding="utf-8").read()
     c["analytics"] = {"umami_website_id": "pas-un-identifiant"}
     open(CFG, "w", encoding="utf-8").write(json.dumps(c))

@@ -16,6 +16,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      indexnow: ${{ steps.indexnow.outputs.payload }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,6 +32,9 @@ jobs:
       - run: python scripts/build.py
       - name: Garde-fou (données + syntaxe)
         run: python scripts/check.py
+      - name: Pages modifiées à signaler aux moteurs (IndexNow)
+        id: indexnow
+        run: python scripts/indexnow.py >> "$GITHUB_OUTPUT"
       - name: Enregistrer les données
         run: |
           git config user.name "mim-bot"
@@ -49,3 +54,10 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: "Signaler les pages modifiées à Bing, Yandex, Seznam et Naver (IndexNow)"
+        if: needs.build.outputs.indexnow != ''
+        continue-on-error: true
+        env:
+          PAYLOAD: ${{ needs.build.outputs.indexnow }}
+        run: |
+          curl -sS -m 30 -o /dev/null -w "IndexNow HTTP %{http_code}\n" -H "Content-Type: application/json; charset=utf-8" --data-raw "$PAYLOAD" https://api.indexnow.org/indexnow

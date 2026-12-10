@@ -73,6 +73,13 @@ Dès qu'un lien est renseigné, il est utilisé partout où le site envoie vers 
 
 `python scripts/build.py` écrit aussi, grâce à `scripts/seo.py` : une page par fiche (`catchdrops.xyz/<id>/`, en anglais, lisible sans JavaScript, avec son adresse de référence), une image d'aperçu par fiche pour X et les messageries (`og/<id>.png`, 1200 × 630), `og.png` pour l'accueil, `sitemap.xml` et `robots.txt`. Les posts du compte X et le bouton « Copy the page link » pointent vers ces pages ; « Share on X » ouvre un post prérempli.
 
+### Référencement
+
+Chaque construction écrit aussi des pages thématiques, en anglais et datées du mois : `airdrops/` (tout le classement), `claim/` (airdrops à réclamer), `calendar/`, `testnets/`, `no-token-protocols/` (annuaire DefiLlama) et une page par catégorie d'au moins 3 fiches (`perp-dex-airdrops/`…). Toutes figurent dans `sitemap.xml`, dans `llms.txt` (résumé lisible par les assistants IA) et dans le pied de page de l'accueil. Titre, description et données structurées (WebSite, Organization, fil d'Ariane) sont générés à chaque passage.
+
+- **IndexNow** (Bing, Yandex, Seznam, Naver) : `scripts/indexnow.py` compare les empreintes des pages (sans les cours) avec `data/indexnow.json` ; après le déploiement, le robot signale les adresses modifiées. La clé `indexnow_key` de `config.json` est publique par nature (publiée en `/<clé>.txt`).
+- **Google Search Console** et **Bing Webmaster Tools** : colle le code de validation « balise HTML » dans `config.json` → `site_verification.google` (ou `.bing`), pousse, puis valide et ajoute le sitemap `https://catchdrops.xyz/sitemap.xml`.
+
 ### Mesure d'audience (Umami, sans cookie)
 
 Désactivée tant que `config.json` → `analytics.umami_website_id` est vide. Pour l'activer : crée un compte sur Umami Cloud, ajoute le site `catchdrops.xyz`, copie son « Website ID » (un identifiant public, pas un secret) dans `analytics.umami_website_id`, puis pousse. Le script n'est chargé que sur le vrai domaine et respecte « Do Not Track ». Le site envoie ces événements : `ref-click` (clic sur un lien de parrainage, avec le projet), `out-click` (lien officiel), `share-x`, `link-copy`, `fiche-open`, `csv-export`.
