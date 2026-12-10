@@ -11,10 +11,15 @@
   "fiche-bulk-20261210": {
    "tweet": "dry-d080d17f01",
    "at": "2026-12-10T13:00:45Z"
+  },
+  "fiche-lighter-20261210": {
+   "tweet": "dry-01e1d1d942",
+   "at": "2026-12-10T20:48:03Z"
   }
  },
  "fiche_last": {
   "variational": "2026-12-09",
-  "bulk": "2026-12-10"
+  "bulk": "2026-12-10",
+  "lighter": "2026-12-10"
  }
 }
