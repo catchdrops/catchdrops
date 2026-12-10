@@ -2,5 +2,6 @@
 {"type": "new_protocol", "id": "verus-market", "n": "Verus Market", "cat": "Dexs", "tvl": 3.1, "ch": "Verus", "at": "2026-12-08T23:15:11Z"},
 {"type": "new_protocol", "id": "zerofi", "n": "ZeroFi", "cat": "Dexs", "tvl": 4.3, "ch": "Solana", "at": "2026-12-09T06:53:46Z"},
 {"type": "new_protocol", "id": "powh3d", "n": "PoWH3D", "cat": "Farm", "tvl": 3.0, "ch": "Ethereum", "at": "2026-12-09T17:44:48Z"},
-{"type": "new_protocol", "id": "initiadex", "n": "InitiaDEX", "cat": "Dexs", "tvl": 3.4, "ch": "Initia", "at": "2026-12-10T12:46:20Z"}
+{"type": "new_protocol", "id": "initiadex", "n": "InitiaDEX", "cat": "Dexs", "tvl": 3.4, "ch": "Initia", "at": "2026-12-10T12:46:20Z"},
+{"type": "token_launched", "id": "saturn", "n": "Saturn", "sym": "STRN", "listed": "2026-04", "at": "2026-12-10T20:38:50Z"}
 ]
