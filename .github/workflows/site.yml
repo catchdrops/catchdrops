@@ -4,7 +4,7 @@ on:
     - cron: "17 * * * *"        # toutes les heures
   push:
     branches: [main]
-    paths: ["data/**", "site/**", "config.json", "scripts/build.py"]
+    paths: ["data/**", "site/**", "config.json", "scripts/**", "i18n/**", "assets/**"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -24,6 +24,8 @@ jobs:
       - run: pip install pillow
       - name: Chiffres DefiLlama (TVL, tokens lancés, nouveaux protocoles)
         if: github.event_name != 'push'
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}   # facultatif (clé « demo » gratuite) : les cours marchent aussi sans
         run: python scripts/update_data.py
       - run: python scripts/build.py
       - name: Garde-fou (données + syntaxe)
