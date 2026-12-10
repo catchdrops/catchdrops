@@ -10,9 +10,9 @@ CONSTS = [("CATS", "cats"), ("CAT_SHORT", "cat_short"), ("RINGS", "rings"), ("FA
           ("HIST", "hist"), ("B26", "b26"), ("PRESETS", "presets"), ("SAMPLE", "sample"), ("DBROWS", "db"), ("DBNOTE", "db_notes"),
           ("DBLINK", "db_links"), ("CURTVL", "curtvl"), ("REF", "refs"), ("META", "meta"), ("BUZZ", "buzz"),
           ("GRULES", "guide_rules"), ("GCAT", "guide_cats"), ("CLAIMSTEPS", "guide_claim_steps"), ("CLAIMTRAPS", "guide_claim_traps"), ("GUIDES", "guides"),
-          ("TESTNETS", "testnets"), ("TNNOTE", "testnets_note"), ("XH", "x_handles"), ("NEWS", "news")]
+          ("TESTNETS", "testnets"), ("TNNOTE", "testnets_note"), ("XH", "x_handles"), ("NEWS", "news"), ("MARKET", "market")]
 # Données en objet (les autres sont des listes) : valeur par défaut {} si le fichier manque.
-OBJ_DEFAULT = ("refs", "buzz", "db_notes", "db_links", "curtvl", "meta", "guides", "guide_cats", "x_handles", "news")
+OBJ_DEFAULT = ("refs", "buzz", "db_notes", "db_links", "curtvl", "meta", "guides", "guide_cats", "x_handles", "news", "market")
 
 # Logos : le site cherche site/logos/<clé>.webp, où la clé vient du NOM (premier mot, minuscules, sans accents).
 LOGO_ALIASES = {"ecosysteme": "hyperliquid"}

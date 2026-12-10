@@ -476,7 +476,7 @@ button.tlab:hover{filter:brightness(1.1)}
 .mt span{font:500 13px "Geist Mono",monospace;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mh .cd{flex:none}
 .mh select.tin{width:auto;min-height:36px;flex:none}
-.mf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mf{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px}
 .mf label{display:grid;gap:5px;align-content:start;font-size:13px;color:var(--mute)}
 .mo{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 22px;padding-top:12px;border-top:1px solid var(--line)}
 .mv .lab{display:block;font-size:13px;color:var(--mute)}
@@ -816,7 +816,24 @@ html.fdrawer,html.fdrawer body{overflow:hidden}
 .xchip:hover{border-color:var(--mint);color:var(--mint)}
 .xchip .idc{width:26px;height:26px;border-radius:50%}
 
+/* v19 : cours en direct, portefeuille, partage */
+.mkt{display:grid;gap:8px;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.mkt .mkh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.mkt .mkv{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.mkt .mkv b{font:600 26px/1.1 Geist,sans-serif;letter-spacing:-.03em;color:var(--ink)}
+.mkt .mkv .up,.mkt .mkv .dn{font:600 15px "Geist Mono",monospace}
+.mkt .mkf{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:13px;color:var(--mute)}
+.mkt .mkf b{display:block;font:600 15px "Geist Mono",monospace;color:var(--ink)}
+.mkt .note{margin:0}
+.elive{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.elive .lk{margin:0}
+.mx b.up{color:var(--mint)}
+.mx b.dn{color:var(--pink)}
+.fidx{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;max-width:900px;margin:12px auto 6px;font-size:13px}
+.fidx a{color:var(--mute);text-decoration:none}
+.fidx a:hover{color:var(--mint)}
 /*PRO:START*/
+.progl{margin:22px 0 10px;font:600 12px "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mint)}
 .proflag{display:inline-block;margin:0 0 16px;padding:5px 12px;border:1px dashed var(--amber);border-radius:999px;color:var(--amber);font:600 12px "Geist Mono",monospace}
 .proh{margin:30px 0 12px;font-size:18px}
 .secg .ptag{justify-self:start;padding:2px 9px;border-radius:999px;background:rgba(61,255,176,.12);color:var(--mint);font:600 11px "Geist Mono",monospace}
@@ -1054,7 +1071,7 @@ html.fdrawer,html.fdrawer body{overflow:hidden}
 <section id="espace">
  <div class="wrap">
   <div class="shead">
-   <div class="t"><span class="eyebrow">Mon espace</span><h2>Ton bag d'airdrops, <span class="magic">estimé</span></h2><p>Renseigne tes points&nbsp;: on estime ton allocation et sa valeur selon trois scénarios, avec tes échéances. Rien ne quitte ton navigateur.</p></div>
+   <div class="t"><span class="eyebrow">Portefeuille de points</span><h2>Ton bag d'airdrops, <span class="magic">estimé</span></h2><p>Renseigne tes points, ou tes tokens une fois l'airdrop reçu&nbsp;: on estime leur valeur selon trois scénarios ou au cours du jour, avec ta rentabilité et tes échéances. Rien ne quitte ton navigateur.</p></div>
    <span class="pill priv"><svg viewBox="0 0 16 16" width="14" height="14" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 2h6v1h1v4h1v7h-10v-7h1v-4h1zM6 4v3h4v-3zM7 9h2v3h-2z" fill="currentColor" fill-rule="evenodd"/></svg><span>100&nbsp;% local · sans compte ni wallet</span></span>
   </div>
   <p class="sample" id="trSample">Exemple&nbsp;: remplace ces lignes par tes propres chiffres. <button class="lk" type="button" id="trClear">Repartir de zéro</button></p>
@@ -1078,7 +1095,7 @@ html.fdrawer,html.fdrawer body{overflow:hidden}
     <div class="card"><div class="chead"><h3>Tes échéances</h3><span class="muted small">+ Agenda = Google Agenda</span></div><div class="medue" id="meDue"></div></div>
    </aside>
   </div>
-  <div class="btnrow" style="margin-top:14px"><button class="btn" type="button" id="trExport">Copier l'export</button><button class="btn" type="button" id="trImportOpen">Importer</button><button class="btn" type="button" id="trReset">Tout effacer</button></div>
+  <div class="btnrow" style="margin-top:14px"><button class="btn" type="button" id="trCsv">Exporter en CSV</button><button class="btn" type="button" id="trExport">Copier l'export</button><button class="btn" type="button" id="trImportOpen">Importer</button><button class="btn" type="button" id="trReset">Tout effacer</button></div>
   <p class="msg" id="trMsg" aria-live="polite"></p>
   <div id="importBox" hidden><label class="lbl" for="trImportTxt">Colle un export (JSON)</label><textarea id="trImportTxt"></textarea><div class="btnrow"><button class="btn pri" type="button" id="trImportGo">Importer ces lignes</button></div></div>
  </div>
@@ -1120,6 +1137,7 @@ html.fdrawer,html.fdrawer body{overflow:hidden}
      <div class="sc3 mid"><label for="e-base">Central</label><input id="e-base" class="in" type="number" min="0" step="any" inputmode="decimal"><span class="v" id="s-v1">—</span><span class="p" id="s-p1">—</span><span class="bar"><i id="s-b1" style="width:0"></i></span></div>
      <div class="sc3"><label for="e-bull">Optimiste</label><input id="e-bull" class="in" type="number" min="0" step="any" inputmode="decimal"><span class="v" id="s-v2">—</span><span class="p" id="s-p2">—</span><span class="bar"><i id="s-b2" style="width:0"></i></span></div>
     </div>
+    <p class="note elive" id="e-live" hidden></p>
     <div class="kv">
      <div>Par point<b id="r-ppt">—</b></div>
      <div>Tokens par point<b id="r-tpp">—</b></div>
@@ -1207,29 +1225,46 @@ html.fdrawer,html.fdrawer body{overflow:hidden}
 <section id="pro" hidden>
  <div class="wrap">
   <p class="proflag">Aperçu interne · page non publiée</p>
-  <div class="shead"><div class="t"><span class="eyebrow">Catchdrops Pro</span><h2>Ne rate plus <span class="magic">un snapshot, un claim ou un TGE</span></h2><p>Des alertes en temps réel, ton portefeuille de points et un rapport alpha chaque semaine. Le site reste gratuit&nbsp;: les risques, les échéances et les conseils de sécurité ne seront jamais payants.</p></div></div>
+  <div class="shead"><div class="t"><span class="eyebrow">Catchdrops Pro</span><h2>Ne rate plus <span class="magic">un snapshot, un claim ou un TGE</span></h2><p>Des alertes en temps réel, la valeur de tes points au prix du marché, ton portefeuille synchronisé et un rapport alpha chaque semaine. Le site reste gratuit&nbsp;: les risques, les échéances et les alertes de sécurité ne seront jamais payants.</p></div></div>
   <h3 class="proh">Ce que tu débloques</h3>
+  <p class="progl">Ne rien rater</p>
   <div class="secg properks">
-   <div class="card"><span class="ptag">Dès le lancement</span><b>Alertes en temps réel</b><span>Sur Telegram ou par e-mail, pour les programmes que tu suis&nbsp;: snapshot dans 24&nbsp;h, claim ouvert, fin de claim, TGE, changement de règles, exploit ou pause des dépôts.</span></div>
+   <div class="card"><span class="ptag">Dès le lancement</span><b>Alertes en temps réel</b><span>Sur Telegram, par e-mail ou en notification, pour les programmes que tu suis&nbsp;: snapshot dans 24&nbsp;h, claim ouvert, fin de claim, TGE, changement de règles.</span></div>
+   <div class="card"><span class="ptag">Dès le lancement</span><b>Agenda synchronisé</b><span>Tes échéances dans Google Agenda, Apple Calendar ou Outlook, mises à jour toutes seules quand une date change.</span></div>
+   <div class="card"><span class="ptag soon">Ensuite</span><b>Kit du jour J</b><span>Pour chaque claim et chaque TGE&nbsp;: le lien officiel vérifié, l'adresse du contrat, la part débloquée, les plateformes de cotation et les faux sites déjà repérés.</span></div>
+  </div>
+  <p class="progl">Gagner plus</p>
+  <div class="secg properks">
    <div class="card"><span class="ptag">Dès le lancement</span><b>Rapport alpha chaque lundi</b><span>Les meilleures opportunités de la semaine, ce qui a changé (scores, dates, règles), les nouveaux programmes repérés et le calendrier des 14 prochains jours.</span></div>
    <div class="card"><span class="ptag">Dès le lancement</span><b>Radar en avant-première</b><span>Les nouveaux programmes repérés par le radar, avec notre première analyse, 48&nbsp;h avant leur publication sur le site.</span></div>
-   <div class="card"><span class="ptag">Dès le lancement</span><b>Portefeuille de points</b><span>Tes points sur plusieurs wallets, leur valeur estimée en fourchette, ton coût de revient (frais, gas, capital immobilisé) et ta rentabilité par programme, avec export CSV.</span></div>
+   <div class="card"><span class="ptag soon">Ensuite</span><b>Valeur des points en direct</b><span>Le prix implicite de tes points d'après les pré-marchés et les marchés de prédiction sur la FDV, pour savoir quand accélérer ou lever le pied.</span></div>
+   <div class="card"><span class="ptag soon">Ensuite</span><b>Scanner de funding</b><span>Les taux de funding des perp DEX que tu farmes, comparés en direct, pour faire ton volume en position couverte au coût le plus bas par point.</span></div>
+   <div class="card"><span class="ptag soon">Ensuite</span><b>Optimiseur de budget</b><span>Ton capital, ton temps et ton profil de risque&nbsp;: on propose la répartition entre programmes qui maximise ta valeur attendue, avec ta routine de la semaine.</span></div>
+  </div>
+  <p class="progl">Ton portefeuille en automatique</p>
+  <div class="secg properks">
+   <div class="card"><span class="ptag soon">Ensuite</span><b>Portefeuille synchronisé</b><span>Tes points et tes positions relevés tout seuls sur tes adresses publiques, wallet par wallet, avec ton coût de revient réel (frais et gas) et ta rentabilité par programme.</span></div>
    <div class="card"><span class="ptag soon">Ensuite</span><b>Airdrops à réclamer</b><span>Tes adresses vérifiées sur les claims en cours, avec un rappel avant chaque date limite. En lecture seule, sans aucune signature.</span></div>
-   <div class="card"><span class="ptag soon">Ensuite</span><b>Simulateur de rentabilité</b><span>Scénarios de FDV, valeur par point, coût réel de chaque point farmé et seuil de rentabilité, programme par programme.</span></div>
-   <div class="card"><span class="ptag soon">Ensuite</span><b>Ta routine sur mesure</b><span>Ton plan de farming de la semaine, selon ton budget, ton temps disponible et ton profil de risque.</span></div>
    <div class="card"><span class="ptag soon">Ensuite</span><b>Déblocages et dilution</b><span>Les déblocages de tokens à venir et leur poids sur l'offre, comme celui de LIT le 27&nbsp;décembre, pour anticiper la pression vendeuse.</span></div>
+   <div class="card"><span class="ptag soon">Ensuite</span><b>Export fiscal</b><span>Tes claims, tes ventes et leur prix de revient dans un fichier prêt pour ton logiciel de déclaration.</span></div>
+  </div>
+  <p class="progl">Pour aller plus loin</p>
+  <div class="secg properks">
+   <div class="card"><span class="ptag soon">Ensuite</span><b>Suivi de la smart money</b><span>Les programmes où entrent les wallets de farming les plus actifs, repérés sur des données on-chain publiques.</span></div>
+   <div class="card"><span class="ptag soon">Ensuite</span><b>API et exports</b><span>Scores, statuts, échéances et cours en JSON ou en CSV, pour tes propres tableaux et tes bots.</span></div>
    <div class="card"><span class="ptag soon">Ensuite</span><b>Communauté privée</b><span>Un groupe réservé aux abonnés pour poser tes questions et partager les stratégies qui marchent.</span></div>
   </div>
-  <h3 class="proh">Gratuit ou Pro</h3>
+  <h3 class="proh">Gratuit, Pro ou Pro+</h3>
   <div class="procmp">
-   <div class="card"><b>Gratuit</b><p class="pprice">0 €</p><ul><li>Toutes les fiches, scores et risques</li><li>Échéances, calendrier et guides</li><li>Annuaire et airdrops passés</li><li>Vérification d'adresse en lecture seule</li><li>Estimateur de points</li></ul></div>
-   <div class="card prohi"><b>Pro</b><p class="pprice">Prix à définir</p><ul><li>Tout ce qui est gratuit</li><li>Alertes en temps réel</li><li>Rapport alpha chaque lundi</li><li>Radar en avant-première</li><li>Portefeuille de points et rentabilité</li></ul><button class="btn pri" type="button" disabled>Bientôt disponible</button></div>
+   <div class="card"><b>Gratuit</b><p class="pprice">0 € par mois</p><ul><li>Toutes les fiches, scores et risques</li><li>Échéances, calendrier et guides</li><li>Annuaire et airdrops passés</li><li>Cours en direct des tokens lancés</li><li>Portefeuille de points, rentabilité et export CSV</li><li>Vérification d'adresse en lecture seule</li><li>Alertes de sécurité et d'arnaque</li></ul></div>
+   <div class="card prohi"><b>Pro</b><p class="pprice">Prix à définir</p><ul><li>Tout ce qui est gratuit</li><li>Alertes en temps réel</li><li>Agenda synchronisé</li><li>Rapport alpha chaque lundi</li><li>Radar en avant-première</li><li>Portefeuille synchronisé et airdrops à réclamer</li></ul><button class="btn pri" type="button" disabled>Bientôt disponible</button></div>
+   <div class="card"><b>Pro+</b><p class="pprice">Prix à définir</p><ul><li>Tout ce qui est dans Pro</li><li>Valeur des points en direct</li><li>Scanner de funding et optimiseur de budget</li><li>Export fiscal</li><li>Suivi de la smart money</li><li>API et exports</li></ul><button class="btn" type="button" disabled>Bientôt disponible</button></div>
   </div>
   <h3 class="proh">Nos engagements</h3>
   <div class="secg procommit">
    <div class="card"><b>Jamais de signature</b><span>On ne te demandera jamais de signer avec ton wallet&nbsp;: le site ne lit que des adresses publiques.</span></div>
    <div class="card"><b>Un classement qui ne s'achète pas</b><span>Ni l'abonnement ni les parrainages ne changent les scores ou le classement.</span></div>
-   <div class="card"><b>La sécurité reste gratuite</b><span>Les risques, les échéances et les alertes d'arnaque restent visibles par tous.</span></div>
+   <div class="card"><b>La sécurité reste gratuite</b><span>Les risques, les échéances, les exploits et les alertes d'arnaque restent visibles par tous, abonnés ou non.</span></div>
    <div class="card"><b>Sans engagement</b><span>Résiliable à tout moment, en un clic.</span></div>
   </div>
  </div>
@@ -1244,6 +1279,7 @@ html.fdrawer,html.fdrawer body{overflow:hidden}
 <footer>
  <a class="logo" href="#radar" style="display:inline-flex"><svg width="24" height="24" viewBox="0 0 14 14" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 1h8v1h1v1h1v8h-1v1h-1v1h-8v-1h-1v-1h-1v-8h1v-1h1z" fill="#3dffb0"/><path d="M3 12h8v1h-8zM12 3h1v8h-1zM11 11h1v1h-1z" fill="#1fbf8a"/><path d="M4 2h3v1h-3zM2 4h1v3h-1zM3 3h1v1h-1z" fill="#d9fff0"/><path d="M6 2h2v2h-2zM5 4h4v2h-4zM4 6h6v3h-6zM5 9h4v1h-4z" fill="#06070b"/><path d="M5 6h1v2h-1z" fill="#3dffb0"/></svg><span>catchdrops<span class="x">.xyz</span></span></a>
  <div class="flinks"><a href="#farms" data-page="airdrops">Airdrops</a><a href="#annuaire" data-page="annuaire">Annuaire</a><a href="#espace" data-page="moi">Mon espace</a><a href="#guides" data-page="guide">Guide</a></div>
+ <nav class="fidx" aria-label="Toutes les fiches"><!--__FICHE_INDEX__--></nav>
  <p>Le radar des airdrops&nbsp;: programmes de points, valorisations, levées de fonds, annuaire et archives. Chaque fiche indique la date de sa dernière vérification. Pas un conseil en investissement.</p>
  <p class="refdisc" id="refDisc" hidden>Certains liens «&nbsp;Rejoindre&nbsp;» sont des liens de parrainage&nbsp;: Catchdrops peut être rémunéré si tu t'inscris avec. Ils n'influencent ni les scores ni le classement.</p>
  <p style="margin-top:8px">Logos&nbsp;: propriété de leurs projets respectifs, utilisés pour les identifier. Aucun partenariat.</p>
@@ -1451,7 +1487,7 @@ function renderFarms() {
     + '<td data-l="Statut">' + stBadge(p) + "</td>"
     + '<td data-l="Allocation">' + esc(p.alloc) + "</td>"
     + '<td data-l="Levée" class="num">' + fundCell(p) + "</td>"
-    + '<td data-l="Valo / référence">' + esc(p.valo) + "</td>"
+    + '<td data-l="Valo / référence">' + esc(valoS(p)) + "</td>"
     + '<td data-l="$ par point" class="num">' + (p.ppt ? money(p.ppt[1]) + '<span class="sub">' + money(p.ppt[0]) + " – " + money(p.ppt[2]) + "</span>" : '<span class="muted">—</span>') + "</td>"
     + '<td data-l="Échéance">' + dueCell(p) + "</td>"
     + '<td data-l="Score" class="num">' + scoreCell(p) + "</td></tr>").join("")
@@ -1479,15 +1515,16 @@ function ficheHTML(p) {
   const todo = '<ul class="todo">' + p.todo.map((t, i) => { const k = p.id + ":" + i; return '<li><label><input type="checkbox" data-ck="' + esc(k) + '"' + (CHECKS[k] ? " checked" : "") + "><span>" + esc(t) + "</span></label></li>"; }).join("") + "</ul>";
   const links = p.links.length || refFor(p.id) ? '<ul class="lnk">' + refLi(p.id) + p.links.map(l => '<li><a href="' + esc(l[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(l[0]) + '</a> <span class="muted">' + esc(hostOf(l[1])) + "</span></li>").join("") + "</ul>" : '<p class="note">Aucun lien vérifié ici : passe par le compte X officiel et la documentation du projet.</p>';
   const src = '<ul class="src">' + p.src.map(l => '<li><a href="' + esc(l[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(l[0]) + "</a></li>").join("") + "</ul>";
-  return head + '<div class="fbody"><p class="fsum">' + esc(p.sum) + "</p>" + profRow(p) + refBox(p.id, p.n) + xRow(p.id) + newsHTML(p.id) + buzzLine(p.id) + guideJump + est
+  return head + '<div class="fbody"><p class="fsum">' + esc(p.sum) + "</p>" + profRow(p) + refBox(p.id, p.n) + xRow(p.id) + newsHTML(p.id) + buzzLine(p.id) + guideJump + est + mktHTML(p)
     + '<div class="facts">' + fact("Allocation", p.allocTxt) + fact("Levée et investisseurs", p.fundTxt) + fact("Valorisation", p.valoTxt) + fact("Points", p.pts) + fact("Échéance", p.dueTxt) + fact("Coût", p.cost) + "</div>"
     + subs + '<div class="fcols"><div><h3>Plan de farming</h3>' + progBox(p) + todo + '</div><div><h3>Risques</h3><ul class="risks">' + p.risks.map(r => "<li>" + esc(r) + "</li>").join("") + "</ul></div></div>"
     + guideBlock(p) + '<div class="fcols"><div><h3>Liens officiels</h3>' + links + '<p class="note" style="margin-top:8px">Vérifie toujours l\'adresse avant de connecter un wallet.</p></div><div><h3>Sources' + verHTML(p) + '</h3>' + src + "</div></div>"
-    + '<div class="btnrow"><button class="btn pri" data-act="track" data-id="' + esc(p.id) + '">' + (TR.some(r => r.p === p.id) ? "Voir dans mon espace" : "Ajouter à mon espace") + '</button><button class="btn" data-act="link" data-id="' + esc(p.id) + '">Copier le lien de la fiche</button><span class="msg" id="fMsg"></span></div></div>';
+    + '<div class="btnrow"><button class="btn pri" data-act="track" data-id="' + esc(p.id) + '">' + (TR.some(r => r.p === p.id) ? "Voir dans mon espace" : "Ajouter à mon espace") + '</button><button class="btn" data-act="link" data-id="' + esc(p.id) + '">Copier le lien de la fiche</button><a class="btn" href="' + esc(shareX(p)) + '" target="_blank" rel="noopener noreferrer" data-share="x" data-id="' + esc(p.id) + '">Partager sur X</a><span class="msg" id="fMsg"></span></div></div>';
 }
 function openFiche(id) {
   const p = byId(id), d = p ? null : dbRow(id);
   if (!p && !d) return;
+  trk("fiche-open", {project: id});
   dlg.innerHTML = p ? ficheHTML(p) : baseFicheHTML(d);
   if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
   dlg.scrollTop = 0;
@@ -1524,6 +1561,7 @@ function setPreset(k) {
   $("#p-cur").value = pr.cur || ""; $("#p-wk").value = pr.wk || ""; $("#p-weeks").value = pr.weeks || ""; $("#p-mywk").value = 0;
   $("#e-note").textContent = pr.note;
   calc();
+  estLive();
 }
 function readEst() {
   const v = {my: num("#e-my"), tot: num("#e-total"), pc: num("#e-pct") / 100, sup: num("#e-supply"), f: [num("#e-bear"), num("#e-base"), num("#e-bull")], cost: num("#e-cost") || 0};
@@ -1599,7 +1637,7 @@ function saveTR() { trSample = false; store.set(TKEY, TR); $("#trSample").hidden
 function addTR(id) { TR.push({p: id || "variational", pts: 0, ppt: "", cap: 0, fees: 0, st: "En cours", note: ""}); saveTR(); renderTR(); }
 function sanitize(arr) {
   if (!Array.isArray(arr)) return null;
-  return arr.slice(0, 200).map(r => ({p: String(r && r.p || "autre").slice(0, 40), pts: +r.pts || 0, ppt: (r.ppt === "" || r.ppt == null || !isFinite(+r.ppt)) ? "" : +r.ppt, cap: +r.cap || 0, fees: +r.fees || 0, st: STATUSES.includes(r.st) ? r.st : "En cours", note: String(r.note || "").slice(0, 200), p3: (Array.isArray(r.p3) && r.p3.length === 3 && r.p3.every(x => isFinite(+x) && +x >= 0)) ? r.p3.map(Number) : undefined}));
+  return arr.slice(0, 200).map(r => ({p: String(r && r.p || "autre").slice(0, 40), pts: +r.pts || 0, ppt: (r.ppt === "" || r.ppt == null || !isFinite(+r.ppt)) ? "" : +r.ppt, cap: +r.cap || 0, fees: +r.fees || 0, st: STATUSES.includes(r.st) ? r.st : "En cours", note: String(r.note || "").slice(0, 200), tok: +r.tok > 0 ? +r.tok : undefined, p3: (Array.isArray(r.p3) && r.p3.length === 3 && r.p3.every(x => isFinite(+x) && +x >= 0)) ? r.p3.map(Number) : undefined}));
 }
 
 /* ---------- archives ---------- */
@@ -1688,7 +1726,7 @@ dlg.addEventListener("click", async e => {
   if (act === "close") closeFiche();
   if (act === "est") { setPreset(b.dataset.k); closeFiche(); goTo("estimateur"); }
   if (act === "track") { const had = TR.some(r => r.p === b.dataset.id); closeFiche(); if (!had) addAndFocus(b.dataset.id); goTo("espace"); }
-  if (act === "link") { const url = location.href.split("#")[0] + "#" + b.dataset.id; const ok = await copyText(url); const m = $("#fMsg"); if (m) m.textContent = ok ? "Lien copié." : url; }
+  if (act === "link") { const url = ficheUrl(b.dataset.id); trk("link-copy", {project: b.dataset.id}); const ok = await copyText(url); const m = $("#fMsg"); if (m) m.textContent = ok ? "Lien copié." : url; }
 });
 dlg.addEventListener("change", e => { const k = e.target.dataset && e.target.dataset.ck; if (k) { CHECKS[k] = e.target.checked; store.set("mim.ck.v1", CHECKS); } });
 $("#cal").addEventListener("click", e => { const b = e.target.closest("[data-id]"); if (b) openFiche(b.dataset.id); });
@@ -1757,7 +1795,7 @@ function cardHTML(p) {
     + '<span class="pch"><span class="av">' + ident(identKey(p.n)) + '<i style="background:' + col + ";color:" + on + '">' + p.no + '</i></span><span><span class="pname2">' + esc(p.n) + '</span><span class="tk2">' + esc((p.tk && p.tk !== "—" ? p.tk + " · " : "") + p.cat) + "</span></span></span>"
     + '<span class="strow">' + stBadge(p) + chainChips(p) + "</span>"
     + '<span><span class="' + cls + '">' + esc(big) + '</span><span class="bigl">' + esc(lab) + "</span></span>"
-    + '<span class="trip"><span><span>Levée</span><b>' + esc(fund) + '</b></span><span><span>Valo</span><b title="' + esc(p.valo) + '">' + esc(p.valo) + '</b></span><span><span>Échéance</span><b>' + esc(p.dueS) + "</b></span></span>"
+    + '<span class="trip"><span><span>Levée</span><b>' + esc(fund) + '</b></span><span><span>Valo</span><b title="' + esc(p.valo) + '">' + esc(valoS(p)) + '</b></span><span><span>Échéance</span><b>' + esc(p.dueS) + "</b></span></span>"
     + chipsRow(p)
     + (refOk(p.id) && refBonus(REF[p.id]) ? '<span class="refchip">Bonus filleul : ' + esc(refBonus(REF[p.id])) + "</span>" : "")
     + (buzzOf(p.id) ? '<span class="refchip buzz">Buzz : ' + buzzOf(p.id).n + " comptes suivis en parlent</span>" : "")
@@ -2124,7 +2162,7 @@ function nextDue(id) {
   if (p && p.due && tsOf(p.due) > now) return {t: tsOf(p.due), txt: p.dueTxt, approx: !!p.dueApprox, k: "claim"};
   return null;
 }
-function rowModel(r) {
+function rowModel0(r) {
   const p = byId(r.p), pts = +r.pts || 0;
   const man = r.ppt !== "" && r.ppt != null && isFinite(+r.ppt) && +r.ppt > 0;
   const p3 = !man && Array.isArray(r.p3) && r.p3.length === 3 ? r.p3.map(Number) : null;
@@ -2135,8 +2173,8 @@ function rowModel(r) {
   return {p: p, pts: pts, man: man, p3: p3, ppt: ppt, val: ppt && pts ? ppt.map(x => x * pts) : null, share: share, tok: tok,
     tk: p && p.tk && p.tk !== "—" ? p.tk : "", due: nextDue(r.p), fees: +r.fees || 0, cap: +r.cap || 0};
 }
-const rangeTxt = m => !m.pts ? "renseigne tes points" : !m.val ? "ajoute un $ par point pour estimer" : m.man ? "ton hypothèse" + CLN + money(m.ppt[1]) + " par point" : money(m.val[0]) + " – " + money(m.val[2]) + (m.p3 ? " (estimateur)" : "");
-const tokTxt = m => m.tok != null ? "≈" + NB + fmtN(m.tok, m.tok < 100 ? 1 : 0) + (m.tk ? NB + m.tk : "") : "—";
+const rangeTxt0 = m => !m.pts ? "renseigne tes points" : !m.val ? "ajoute un $ par point pour estimer" : m.man ? "ton hypothèse" + CLN + money(m.ppt[1]) + " par point" : money(m.val[0]) + " – " + money(m.val[2]) + (m.p3 ? " (estimateur)" : "");
+const tokTxt0 = m => m.tok != null ? "≈" + NB + fmtN(m.tok, m.tok < 100 ? 1 : 0) + (m.tk ? NB + m.tk : "") : "—";
 const shareTxt = m => m.share != null ? fmtN(m.share * 100, m.share * 100 < 0.001 ? 5 : 3) + PCT + "" : "—";
 function trTotals() {
   const ms = TR.map(rowModel), v = [0, 0, 0];
@@ -2166,12 +2204,12 @@ function trRow(r, i) {
   const due = m.due ? '<span class="cd k-' + m.due.k + '">' + esc(m.due.approx ? "d'ici le 31 déc." : countdown(m.due.t)) + "</span>" : "";
   const dbr = p ? null : dbRow(r.p), name = p ? p.n : dbr ? dbr.n : "Autre projet";
   return '<div class="card mrow" data-i="' + i + '">'
-    + '<div class="mh">' + (dbr ? ident(dbr.lk) : ident(identKey(p ? p.n : (r.note || "autre")))) + '<div class="mt"><b>' + esc(name) + "</b><span>" + esc([m.tk, p ? p.st : dbr ? "base de données · sans token" : "hors radar Catchdrops"].filter(Boolean).join(" · ")) + "</span></div>" + due
+    + '<div class="mh">' + (dbr ? ident(dbr.lk) : ident(identKey(p ? p.n : (r.note || "autre")))) + '<div class="mt"><b>' + esc(name) + "</b><span>" + esc([m.mk ? m.tk + " " + money(m.mk.p) : m.tk, p ? p.st : dbr ? "base de données · sans token" : "hors radar Catchdrops"].filter(Boolean).join(" · ")) + "</span></div>" + due
     + '<select class="tin" data-k="st" aria-label="Statut">' + STATUSES.map(s => "<option" + (s === r.st ? " selected" : "") + ">" + esc(s) + "</option>").join("") + "</select>"
     + '<button class="del" type="button" data-del="' + i + '" aria-label="' + esc("Retirer " + name) + '">×</button></div>'
-    + '<div class="mf">' + fld("Tes points", "pts", r.pts, "0") + fld("$ par point", "ppt", r.ppt, ap) + fld("Capital engagé ($)", "cap", r.cap, "0") + fld("Frais et pertes ($)", "fees", r.fees, "0") + "</div>"
+    + '<div class="mf">' + fld("Tes points", "pts", r.pts, "0") + fld("$ par point", "ppt", r.ppt, ap) + fld("Capital engagé ($)", "cap", r.cap, "0") + fld("Frais et pertes ($)", "fees", r.fees, "0") + (m.mk ? fld("Tes tokens " + m.mk.sym, "tok", r.tok || "", "0") : "") + "</div>"
     + '<div class="mo"><div class="mv"><span class="lab">Valeur estimée</span><b data-o="v"' + (m.val ? "" : ' class="na"') + ">" + esc(m.val ? money(m.val[1]) : "—") + '</b><span class="sub" data-o="r">' + esc(rangeTxt(m)) + "</span></div>"
-    + '<div class="mx"><span>Tokens estimés<b data-o="t"' + (m.tok == null && p ? ' title="Offre totale ou ratio non publiés"' : "") + ">" + esc(tokTxt(m)) + "</b></span><span>Part du pool<b data-o=\"s\">" + esc(shareTxt(m)) + "</b></span></div></div>"
+    + '<div class="mx"><span>Tokens estimés<b data-o="t"' + (m.tok == null && p ? ' title="Offre totale ou ratio non publiés"' : "") + ">" + esc(tokTxt(m)) + "</b></span><span>Part du pool<b data-o=\"s\">" + esc(shareTxt(m)) + "</b></span>" + mxMore(m) + "</div></div>"
     + '<div class="mfoot"><input class="tin" data-k="note" type="text" maxlength="200" value="' + esc(r.note) + '" placeholder="Note : stratégie, compte utilisé…" aria-label="Note">'
     + (p || dbr ? '<button class="lk" type="button" data-act="fiche" data-id="' + esc(p ? p.id : r.p) + '">Fiche</button>' : "")
     + (FARM2PRE[r.p] ? '<button class="lk" type="button" data-act="est" data-k="' + FARM2PRE[r.p] + '">Affiner dans l\'estimateur</button>' : "") + "</div></div>";
@@ -2183,6 +2221,7 @@ function fillRow(card, r) {
   card.querySelector('[data-o="r"]').textContent = rangeTxt(m);
   card.querySelector('[data-o="t"]').textContent = tokTxt(m);
   card.querySelector('[data-o="s"]').textContent = shareTxt(m);
+  fillMore(card, m);
 }
 function gcal(ev) {
   const t = tsOf(ev.d), iso = x => new Date(x).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""), ymd = x => new Date(x).toISOString().slice(0, 10).replace(/-/g, "");
@@ -2560,7 +2599,7 @@ function initV7() {
 const PAGES = [
   {id: "airdrops", label: "Airdrops", secs: ["radar", "farms", "testnets", "tiers", "calendrier", "howto"], tabs: [["farms", "Programmes"], ["testnets", "Testnets"], ["tiers", "Tier list"], ["calendrier", "Calendrier"]]},
   {id: "annuaire", label: "Annuaire", secs: ["annuaire", "archives"], tabs: [["annuaire", "Tous les projets"], ["archives", "Airdrops passés"]]},
-  {id: "moi", label: "Mon espace", secs: ["espace", "routine", "check", "estimateur"], tabs: [["espace", "Mes farms"], ["routine", "Ma semaine"], ["check", "Vérifier une adresse"], ["estimateur", "Estimateur"]]},
+  {id: "moi", label: "Mon espace", secs: ["espace", "routine", "check", "estimateur"], tabs: [["espace", "Portefeuille"], ["routine", "Ma semaine"], ["check", "Vérifier une adresse"], ["estimateur", "Estimateur"]]},
   {id: "guide", label: "Guide", secs: ["guides", "securite"], tabs: [["guides", "Guides de farming"], ["securite", "Sécurité"], ["methode", "Méthode"]]}
 ];
 /*PRO:START*/
@@ -3568,6 +3607,120 @@ function initNet() {
 
 /* v18 : site en anglais uniquement, sélecteur de langue retiré */
 
+/* ---------- v19 : cours en direct, portefeuille, partage, mesure d'audience ---------- */
+function MK(id) { const m = typeof MARKET === "object" && MARKET ? MARKET[id] : null; return m && m.p > 0 ? m : null; }
+function mkAgo(m) {
+  const t = Date.parse(m.at || "");
+  if (!isFinite(t)) return "";
+  const mn = Math.max(1, Math.round((Date.now() - t) / 6e4));
+  return mn < 60 ? `il y a ${mn} min` : mn < 2880 ? `il y a ${Math.round(mn / 60)} h` : `il y a ${Math.round(mn / 1440)} j`;
+}
+function mkSrc(m) { const a = mkAgo(m); return m.src + (a ? " · " + a : ""); }
+function mktHTML(p) {
+  const m = MK(p.id);
+  if (!m) return "";
+  const ch = typeof m.ch === "number" ? '<span class="' + (m.ch >= 0 ? "up" : "dn") + '">' + esc(pctTxt(m.ch)) + '</span><span class="muted small">sur 24 h</span>' : "";
+  return '<div class="mkt"><div class="mkh"><span class="eyebrow">Cours en direct</span><span class="muted small">' + esc(mkSrc(m)) + "</span></div>"
+    + '<div class="mkv"><b>' + esc(m.sym + " " + money(m.p)) + "</b>" + ch + "</div>"
+    + '<div class="mkf"><span>Capitalisation<b>' + esc(money(m.mc)) + "</b></span><span>FDV<b>" + esc(money(m.fdv)) + "</b></span></div>"
+    + '<p class="note">Mis à jour toutes les heures. Pas un conseil en investissement.</p></div>';
+}
+function valoS(p) { const m = MK(p.id); return m && m.fdv ? "FDV " + money(m.fdv) : p.valo; }
+function ficheUrl(id) {
+  return byId(id) && typeof SITEURL === "string" && SITEURL ? SITEURL + encodeURIComponent(id) + "/" : location.href.split("#")[0] + "#" + id;
+}
+function shareX(p) {
+  const txt = p.score != null ? `${p.n} : tier ${p.tier}, score ${p.score}/100 sur le radar @catchdrops` : `${p.n} : ${p.st}. Le détail sur le radar @catchdrops`;
+  return "https://x.com/intent/tweet?text=" + encodeURIComponent(txt) + "&url=" + encodeURIComponent(ficheUrl(p.id));
+}
+function estLive() {
+  const el = document.getElementById("e-live");
+  if (!el) return;
+  const fid = ({lighter: "lighter", hyperliquid: "hyperevm"})[EK] || EK, m = MK(fid);
+  el.hidden = !(m && m.fdv);
+  el.innerHTML = el.hidden ? "" : "<span>" + esc(`FDV actuelle de ${m.sym} : ${money(m.fdv)}`) + ' <span class="muted">' + esc(mkSrc(m)) + "</span></span>"
+    + '<button class="lk" type="button" data-elive="' + Math.round(m.fdv / 1e6) + '">Utiliser comme scénario central</button>';
+}
+document.addEventListener("click", e => {
+  const b = e.target && e.target.closest ? e.target.closest("[data-elive]") : null, i = document.getElementById("e-base");
+  if (!b || !i) return;
+  i.value = b.dataset.elive;
+  calc();
+});
+/* portefeuille : tokens reçus au cours du jour, rentabilité par programme, export CSV */
+function rowModel(r) {
+  const m = rowModel0(r), mk = MK(r.p), ut = +r.tok > 0 ? +r.tok : 0, pre = PRESETS[FARM2PRE[r.p]];
+  m.mk = mk; m.utok = ut; m.live = false; m.liveVal = null;
+  if (mk && ut) { const v = ut * mk.p; m.val = [v, v, v]; m.live = true; }
+  else if (mk && m.tok != null && m.pts && !m.man && !m.p3) m.liveVal = m.tok * mk.p;
+  m.net = m.val ? m.val[1] - m.fees : null;
+  m.cpp = m.fees > 0 && m.pts > 0 ? m.fees / m.pts : null;
+  m.be = !m.live && m.fees > 0 && m.share && pre && pre.pct ? m.fees / (m.share * pre.pct / 100) : null;
+  return m;
+}
+function rangeTxt(m) {
+  if (m.live) return `au cours actuel : ${money(m.mk.p)} par ${m.mk.sym}`;
+  const s = rangeTxt0(m);
+  return m.liveVal != null ? s + " · " + `${money(m.liveVal)} au cours actuel` : s;
+}
+function tokTxt(m) { return m.live ? fmtN(m.utok, m.utok < 100 ? 2 : 0) + NB + m.mk.sym : tokTxt0(m); }
+const netTxt = m => m.net == null ? "—" : (m.net > 0 ? "+" : "") + money(m.net);
+const cppTxt = m => m.cpp == null ? "—" : money(m.cpp);
+const beTxt = m => m.be == null ? "—" : "FDV " + money(m.be);
+function mxMore(m) {
+  return '<span>Net estimé<b data-o="n" class="' + (m.net > 0 ? "up" : m.net < 0 ? "dn" : "") + '">' + esc(netTxt(m)) + "</b></span>"
+    + "<span>Coût par point<b data-o=\"c\">" + esc(cppTxt(m)) + "</b></span>"
+    + '<span title="FDV à partir de laquelle la valeur estimée couvre tes frais">Rentable dès<b data-o="b">' + esc(beTxt(m)) + "</b></span>";
+}
+function fillMore(card, m) {
+  const n = card.querySelector('[data-o="n"]');
+  if (n) { n.textContent = netTxt(m); n.classList.toggle("up", m.net > 0); n.classList.toggle("dn", m.net < 0); }
+  const c = card.querySelector('[data-o="c"]'), b = card.querySelector('[data-o="b"]');
+  if (c) c.textContent = cppTxt(m);
+  if (b) b.textContent = beTxt(m);
+}
+function trCsv() {
+  const H = ["Programme", "Token", "Statut", "Points", "Tokens reçus", "$ par point (central)", "Valeur pessimiste ($)", "Valeur centrale ($)", "Valeur optimiste ($)", "Capital engagé ($)", "Frais et pertes ($)", "Net central ($)", "Prochaine échéance", "Note"];
+  const q = v => { const x = v == null ? "" : String(v); return /[",;\n\r]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; };
+  const r2 = x => x == null || !isFinite(x) ? "" : Math.round(x * 1e4) / 1e4;
+  const rows = TR.map(r => {
+    const m = rowModel(r), d = m.p ? null : dbRow(r.p);
+    return [m.p ? m.p.n : d ? d.n : (r.note || "Autre projet"), m.tk, r.st, m.pts, m.utok || "", m.ppt && !m.live ? r2(m.ppt[1]) : "",
+      m.val ? r2(m.val[0]) : "", m.val ? r2(m.val[1]) : "", m.val ? r2(m.val[2]) : "", m.cap, m.fees, m.net == null ? "" : r2(m.net),
+      m.due ? new Date(m.due.t).toISOString().slice(0, 10) : "", r.note || ""];
+  });
+  const csv = "﻿" + [H].concat(rows).map(x => x.map(q).join(",")).join("\r\n");
+  try {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv;charset=utf-8"}));
+    a.download = "catchdrops-portfolio.csv";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    msg("Export CSV téléchargé.");
+    trk("csv-export", {rows: rows.length});
+  } catch (e) { msg("Export impossible dans ce navigateur : utilise « Copier l'export »."); }
+}
+{ const b = document.getElementById("trCsv"); if (b) b.addEventListener("click", trCsv); }
+/* mesure d'audience (Umami, seulement si activée dans config.json) : clics sur les parrainages et partages */
+function trk(name, data) {
+  try { if (window.umami && typeof window.umami.track === "function") window.umami.track(name, data); } catch (e) { /* pas de mesure d'audience */ }
+}
+function refIdOf(href) {
+  for (const k in REF) {
+    const r = REF[k];
+    try { if (r && r.url && new URL(r.url, location.href).href === href) return k; } catch (e) { /* adresse invalide */ }
+  }
+  return "";
+}
+document.addEventListener("click", e => {
+  const a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+  if (!a) return;
+  const h = hostOf(a.href);
+  if (/\bsponsored\b/.test(a.rel || "")) trk("ref-click", {project: refIdOf(a.href) || "?", host: h});
+  else if (a.dataset.share) trk("share-" + a.dataset.share, {project: a.dataset.id || ""});
+  else if (/^https?:/i.test(a.getAttribute("href") || "") && h && h !== location.hostname) trk("out-click", {host: h});
+}, true);
 /* ---------- démarrage ---------- */
 $("#nFarms").textContent = FARMS.length;
 renderLegend();

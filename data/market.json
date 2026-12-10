@@ -1,0 +1,8 @@
+{
+"edgex": {"cg": "edgex", "sym": "EDGE", "p": 0.173047, "ch": 6.01, "mc": 60554022, "fdv": 173011493, "at": "2026-12-10T12:29:57.000Z", "src": "CoinGecko"},
+"ethena": {"cg": "ethena", "sym": "ENA", "p": 0.099197, "ch": -2.7, "mc": 1348526909, "fdv": 1488029692, "at": "2026-12-10T12:29:57.000Z", "src": "CoinGecko"},
+"extended": {"cg": "extended-2", "sym": "XTEN", "p": 0.158936, "ch": 13.71, "mc": 47681393, "fdv": 158082150, "at": "2026-12-10T12:29:57.000Z", "src": "CoinGecko"},
+"hyperevm": {"cg": "hyperliquid", "sym": "HYPE", "p": 63.69, "ch": 2.7, "mc": 15130927203, "fdv": 60488975227, "at": "2026-12-10T12:29:57.000Z", "src": "CoinGecko"},
+"lighter": {"cg": "lighter", "sym": "LIT", "p": 1.98, "ch": 11.1, "mc": 496225124, "fdv": 1948992216, "at": "2026-12-10T12:29:57.000Z", "src": "CoinGecko"},
+"paradex": {"cg": "paradex", "sym": "DIME", "p": 0.01820143, "ch": -4.16, "mc": 3326422, "fdv": 18201408, "at": "2026-12-10T12:29:57.000Z", "src": "CoinGecko"}
+}

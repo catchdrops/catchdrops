@@ -47,5 +47,9 @@
  "news": {
   "max_per_project": 5,
   "days": 30
+ },
+ "analytics": {
+  "umami_website_id": "",
+  "umami_script": "https://cloud.umami.is/script.js"
  }
 }

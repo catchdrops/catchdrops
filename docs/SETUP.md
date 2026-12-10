@@ -46,9 +46,10 @@ Les tarifs changent : vérifie-les sur console.x.com avant d'acheter des crédit
 ## Les fichiers
 
 - `config.json` : nom, domaine, créneaux de publication (`posts.tz` : fuseau des « today/tomorrow », UTC par défaut ; `posts.link` : `url` ou `bio`), seuil de l'annuaire, liste des comptes du radar.
-- `data/` : toutes les données du site (`farms.json` = programmes notés, `db.json` = annuaire, `events.json` = échéances, `hist.json` = archives, `refs.json` = tes liens de parrainage, `changes.json` = journal des événements détectés, `guides.json` = guides détaillés par programme, `guide_rules.json` = règles d'or, `guide_cats.json` = routine et repères de budget par catégorie, `testnets.json` = testnets suivis, `x_handles.json` = comptes X officiels des projets, `news.json` = leurs dernières annonces, rempli par le robot).
+- `data/` : toutes les données du site (`farms.json` = programmes notés, `db.json` = annuaire, `events.json` = échéances, `hist.json` = archives, `refs.json` = tes liens de parrainage, `changes.json` = journal des événements détectés, `guides.json` = guides détaillés par programme, `guide_rules.json` = règles d'or, `guide_cats.json` = routine et repères de budget par catégorie, `testnets.json` = testnets suivis, `x_handles.json` = comptes X officiels des projets, `news.json` = leurs dernières annonces, rempli par le robot, `coingecko.json` = identifiant CoinGecko des tokens lancés, `market.json` = leurs cours, rempli par le robot).
 - `i18n/en.json` : la mémoire de traduction français → anglais du site (voir « Langues »).
-- `site/template.html` et `site/logos/` : le site lui-même.
+- `site/template.html` et `site/logos/` : le site lui-même (le modèle se modifie directement dans le dépôt).
+- `assets/fonts/` : police Inter (licence OFL) pour dessiner les images d'aperçu.
 - `scripts/` : les robots (Python, sans dépendance à part Pillow pour les logos et Playwright pour les visuels).
 - `queue/` : la file des posts, leurs visuels et l'historique de ce qui a été publié.
 
@@ -63,6 +64,18 @@ Les tarifs changent : vérifie-les sur console.x.com avant d'acheter des crédit
 La clé est l'identifiant du programme (`extended`, `nado`…), d'un testnet (`flop`, `genlayer`…) ou d'un protocole de l'annuaire (`tydro`…). `bonus` est affiché sur la version anglaise, `bonus_fr` sur la française. Un lien dont le domaine diffère du site officiel est masqué automatiquement.
 
 Dès qu'un lien est renseigné, il est utilisé partout où le site envoie vers le projet : clic sur son nœud dans l'animation (nouvel onglet), bouton « Open » des cartes à la une, encadré et lien « Sign up with the referral link » de la fiche, bouton « Join » des testnets, lien « ↗ referral » dans l'annuaire. Chaque lien porte la mention « referral » et `rel="sponsored"` ; la mention de rémunération apparaît sous l'animation et dans le pied de page. Sans lien, le nœud ouvre simplement la fiche.
+
+### Cours des tokens lancés
+
+`data/coingecko.json` associe une fiche à l'identifiant CoinGecko de son token (`"lighter": "lighter"`). Chaque heure, `update_data.py` récupère le prix, la variation sur 24 h, la capitalisation et la FDV (CoinGecko, avec le prix DefiLlama en secours) et les écrit dans `data/market.json`. Le site les affiche dans la fiche (« Live price »), dans la colonne valorisation, dans l'estimateur (bouton « Use as base case ») et dans le portefeuille. Le cours n'est affiché que si le symbole renvoyé est exactement le ticker de la fiche, sans « ? », et jamais pour un stablecoin. Une clé gratuite « demo » de CoinGecko est facultative : secret `COINGECKO_API_KEY`.
+
+### Pages des fiches et aperçus
+
+`python scripts/build.py` écrit aussi, grâce à `scripts/seo.py` : une page par fiche (`catchdrops.xyz/<id>/`, en anglais, lisible sans JavaScript, avec son adresse de référence), une image d'aperçu par fiche pour X et les messageries (`og/<id>.png`, 1200 × 630), `og.png` pour l'accueil, `sitemap.xml` et `robots.txt`. Les posts du compte X et le bouton « Copy the page link » pointent vers ces pages ; « Share on X » ouvre un post prérempli.
+
+### Mesure d'audience (Umami, sans cookie)
+
+Désactivée tant que `config.json` → `analytics.umami_website_id` est vide. Pour l'activer : crée un compte sur Umami Cloud, ajoute le site `catchdrops.xyz`, copie son « Website ID » (un identifiant public, pas un secret) dans `analytics.umami_website_id`, puis pousse. Le script n'est chargé que sur le vrai domaine et respecte « Do Not Track ». Le site envoie ces événements : `ref-click` (clic sur un lien de parrainage, avec le projet), `out-click` (lien officiel), `share-x`, `link-copy`, `fiche-open`, `csv-export`.
 
 ### Langue
 
@@ -81,5 +94,5 @@ DRY_RUN=true python scripts/posts.py publish
 python tests/test_xapi.py              # vérifie la signature des requêtes X
 python tests/test_i18n.py              # traduction : page anglaise complète
 python tests/test_posts_en.py          # posts générés en anglais
-# test_radar.py et test_news.py écrivent dans data/ : lance-les sur une copie du dossier
+# test_radar.py, test_news.py, test_market.py et test_seo.py écrivent dans data/ ou config.json : lance-les sur une copie du dossier
 ```

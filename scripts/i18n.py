@@ -322,6 +322,7 @@ PHRASE = re.compile(r"[A-Za-zÀ-ÿ]{2,}[ '’]+[A-Za-zÀ-ÿ]{2,}")
 
 def looks_text(t):
     """Vrai si le texte ressemble à du contenu à traduire plutôt qu'à du code ou une URL."""
+    t = re.sub(r"\{\d+\}", "X", t.replace("&nbsp;", " ").replace("\xa0", " "))  # espaces insécables et {0} des gabarits : du texte
     if PHRASE.search(t) and not re.search(r"[{};=<>]|^https?:|^[.#]|--", t):
         return True
     if re.search(r"[à-ÿÀ-ß]", t) and not re.search(r"[{};=<>]|^https?:", t):

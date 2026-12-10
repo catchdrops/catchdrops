@@ -47,9 +47,28 @@ def check_logos():
         print("Logos : OK")
 
 
+def check_pages():
+    """Une page par fiche (avec son adresse de référence), le sitemap et robots.txt : sinon les liens partagés sur X mèneraient à une erreur 404."""
+    import seo
+    farms = seo.pages_of(load("farms", []))
+    bad = [p["id"] for p in farms if not os.path.exists(path("dist", p["id"], "index.html"))
+           or 'rel="canonical"' not in open(path("dist", p["id"], "index.html"), encoding="utf-8").read()]
+    if bad:
+        sys.exit("Pages de fiches manquantes ou incomplètes : " + ", ".join(bad))
+    for f in ("sitemap.xml", "robots.txt"):
+        if not os.path.exists(path("dist", f)):
+            sys.exit("dist/%s manquant" % f)
+    sm = open(path("dist", "sitemap.xml"), encoding="utf-8").read()
+    if sm.count("<url>") != len(farms) + 1:
+        sys.exit("sitemap.xml : %d adresses pour %d fiches" % (sm.count("<url>"), len(farms)))
+    imgs = sum(os.path.exists(path("dist", "og", p["id"] + ".png")) for p in farms)
+    print("Pages des fiches : OK (%d pages, %d images d'aperçu)" % (len(farms), imgs))
+
+
 def main():
     check_data()
     check_logos()
+    check_pages()
     pages = [path("dist", "index.html")]
     red = path("dist", "fr", "index.html")
     if os.path.exists(red) and 'http-equiv="refresh"' not in open(red, encoding="utf-8").read():

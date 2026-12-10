@@ -2,8 +2,11 @@
 """Assemble le site à partir de site/template.html, data/*.json et site/logos/*.webp.
 Le site est rédigé en français ; il est publié en anglais uniquement, traduit avec la mémoire i18n/en.json.
   dist/index.html       le site (anglais)
+  dist/<id>/index.html  une page par fiche, avec son image d'aperçu dist/og/<id>.png (voir seo.py)
+  dist/sitemap.xml, dist/robots.txt, dist/og.png
   dist/fr/index.html    redirection vers l'accueil (ancienne adresse de la version française)
-  build/source-fr.html  source française, non publiée (contrôle : python scripts/i18n.py missing)"""
+  build/source-fr.html  source française, non publiée (contrôle : python scripts/i18n.py missing)
+Mesure d'audience : config.json → analytics.umami_website_id (vide = aucun script ajouté)."""
 import argparse
 import base64
 import glob
@@ -12,9 +15,11 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import i18n  # noqa: E402
+import seo  # noqa: E402
 from common import CONSTS, LOGO_ALIASES, OBJ_DEFAULT, config, load, path  # noqa: E402
 
 
@@ -40,6 +45,31 @@ def canonical(site_url):
     return '<link rel="canonical" href="%s">\n' % htmllib.escape(site_url.rstrip("/") + "/", quote=True)
 
 
+UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", re.I)
+
+
+def analytics_tag(cfg):
+    """Script Umami (sans cookie), seulement si config.json → analytics.umami_website_id est rempli.
+    data-domains : rien n'est compté ailleurs que sur le vrai domaine (aperçus, tests) ; data-do-not-track : respecte « Do Not Track »."""
+    a = cfg.get("analytics") or {}
+    wid = str(a.get("umami_website_id") or "").strip()
+    if not wid:
+        return ""
+    if not UUID.match(wid):
+        raise SystemExit("config.json : analytics.umami_website_id doit être l'identifiant du site dans Umami (format UUID)")
+    src = str(a.get("umami_script") or "https://cloud.umami.is/script.js").strip()
+    if not src.startswith("https://"):
+        raise SystemExit("config.json : analytics.umami_script doit être une adresse en https")
+    dom = cfg.get("domain", "")
+    return '<script defer src="%s" data-website-id="%s"%s data-do-not-track="true"></script>\n' % (
+        htmllib.escape(src, quote=True), wid.lower(), (' data-domains="%s"' % htmllib.escape(dom, quote=True)) if dom else "")
+
+
+def favicon_of(page):
+    m = re.search(r'<link rel="icon" href="(data:image/svg\+xml,[^"]+)">', page)
+    return (m.group(1), urllib.parse.unquote(m.group(1).split(",", 1)[1])) if m else ("", "")
+
+
 def redirect_page(cfg):
     """Petite page qui renvoie l'ancienne adresse /fr/ vers l'accueil."""
     name = htmllib.escape(cfg.get("site_name", "catchdrops"))
@@ -50,7 +80,7 @@ def redirect_page(cfg):
             '</head>\n<body><p><a href="../">%s</a></p></body>\n</html>\n') % (name, canonical(cfg.get("site_url", "")), name)
 
 
-def assemble():
+def assemble(site_url=""):
     tpl = open(path("site", "template.html"), encoding="utf-8").read()
     assert tpl.count("/*__MIM_DATA__*/") == 1 and tpl.count("/*__MIM_LOGOS__*/") == 1, "template invalide"
     data = "".join("const %s = %s;\n" % (c, js(load(n, {} if n in OBJ_DEFAULT else []))) for c, n in CONSTS)
@@ -60,6 +90,7 @@ def assemble():
         keys.append(k)
         css.append(".lg-%s{background-image:url(data:image/webp;base64,%s)}" % (k, base64.b64encode(open(f, "rb").read()).decode()))
     data += "const LOGOK = new Set(%s);\nconst LOGOAL = %s;\n" % (json.dumps(keys), json.dumps(LOGO_ALIASES))
+    data += "const SITEURL = %s;\n" % js(site_url.rstrip("/") + "/" if site_url else "")
     html = tpl.replace("/*__MIM_LOGOS__*/\n", "\n".join(css) + "\n").replace("/*__MIM_DATA__*/\n", data)
     return html, len(keys)
 
@@ -69,7 +100,7 @@ def main():
     ap.add_argument("--preview", action="store_true", help="garde la section Pro, pour l'aperçu privé seulement (jamais publié)")
     a = ap.parse_args()
     cfg = config()
-    fr, nlogos = assemble()
+    fr, nlogos = assemble(cfg.get("site_url", ""))
     pro = a.preview or cfg.get("features", {}).get("pro", False)
     if not pro:
         fr = strip_pro(fr)
@@ -78,6 +109,18 @@ def main():
         fr = fr.replace("</title>\n", "</title>\n" + can, 1)
     tm = i18n.load_tm(path("i18n", "en.json"))
     en = i18n.tr_page(fr, tm, lang="en")
+    # Partage et référencement : aperçu X / messageries, mesure d'audience, liens vers les pages des fiches
+    t = lambda s: i18n.tr_value(s, tm) if isinstance(s, str) and s else s
+    site = cfg.get("site_url", "").rstrip("/") + "/"
+    mt = re.search(r"<title>(.*?)</title>", en, re.S)
+    md = re.search(r'<meta name="description" content="([^"]*)">', en)
+    tags = seo.meta_tags(htmllib.unescape(mt.group(1)) if mt else cfg.get("site_name", ""), htmllib.unescape(md.group(1)) if md else "",
+                         site, site + "og.png", cfg)
+    en = en.replace(can, can + tags, 1) if can else en.replace("</title>\n", "</title>\n" + tags, 1)
+    ana = analytics_tag(cfg)
+    if ana:
+        en = en.replace("</head>", ana + "</head>", 1)
+    en = en.replace("<!--__FICHE_INDEX__-->", seo.fiche_index(load("farms", []), t), 1)
     os.makedirs(path("dist", "fr"), exist_ok=True)
     open(path("dist", "index.html"), "w", encoding="utf-8").write(en)
     open(path("dist", "fr", "index.html"), "w", encoding="utf-8").write(redirect_page(cfg))
@@ -86,9 +129,13 @@ def main():
     dom = cfg.get("domain", "")
     if dom:
         open(path("dist", "CNAME"), "w").write(dom + "\n")
+    fav, fav_svg = favicon_of(fr)
+    npages, imgs = seo.build(cfg, tm, path("dist"), analytics=ana, favicon=fav, favicon_svg=fav_svg)
     miss = i18n.missing(fr, tm, keep=i18n.load_keep(path("i18n", "en.json")), names=i18n.data_names())
     print("dist/index.html (anglais%s) :" % (", avec la section Pro" if pro else ""), len(en), "caractères,", nlogos, "logos,",
           len(miss), "texte(s) sans traduction anglaise" + (" (python scripts/i18n.py missing)" if miss else ""))
+    print("Pages des fiches :", npages, "· images d'aperçu :", "oui" if imgs else "non (Pillow absent)",
+          "· mesure d'audience :", "activée" if ana else "non configurée")
 
 
 if __name__ == "__main__":

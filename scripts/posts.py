@@ -137,7 +137,7 @@ def candidates(t, cfg):
         when = "Today" if dl.date() == tl.date() else "Tomorrow" if (dl.date() - tl.date()).days == 1 else "In %dh" % round(h)
         p = byid.get(e.get("p"), {})
         kick = {"claim": "CLAIM", "tge": "TGE", "snap": "SNAPSHOT", "warn": "ALERT"}.get(e["k"], "REMINDER")
-        lk = link(cfg, url + ("/#" + p["id"] if p else "/"))
+        lk = link(cfg, url + ("/" + p["id"] + "/" if p else "/"))
         def build(x, e=e, when=when, lk=lk):
             return "⏰ %s: %s (%s)\n\n%s\n\nFull details on catchdrops 👇\n%s" % (when, en(e["t"]), en(e["n"]), x, lk)
         out.append({"id": "cd-%s-%s" % (e["d"][:10], ikey(e["n"])), "type": "countdown", "cat": "auto", "text": fit(build, en(e.get("x", ""))),
@@ -168,7 +168,7 @@ def candidates(t, cfg):
         s, p, tier = max(ranked, key=lambda x: x[0])
         def build(x, p=p, s=s, tier=tier):
             return "📌 Airdrop of the day: %s\n\n%s\n\nCatchdrops score: %d/100 · tier %s\n%s\n\nAllocation, funding, valuation and farming plan 👇\n%s" % (
-                en(p["n"]), x, s, tier, en(p["st"]), link(cfg, "%s/#%s" % (url, p["id"])))
+                en(p["n"]), x, s, tier, en(p["st"]), link(cfg, "%s/%s/" % (url, p["id"])))
         fund = "no VCs" if p.get("fund") == 0 else money(p["fund"]) if p.get("fund") else "n/a"
         out.append({"id": "fiche-%s-%s" % (p["id"], t.strftime("%Y%m%d")), "type": "fiche", "cat": "auto", "farm": p["id"], "text": fit(build, en(p["sum"])),
                     "card": dict(base, type="fiche", kicker="AIRDROP OF THE DAY", tier=tier, title=en(p["n"]), sub=en(p["st"]) + " · " + en(p["cat"]), logo=logo_uri(ikey(p["n"])),

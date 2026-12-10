@@ -3,7 +3,8 @@
 - TVL des protocoles de l'annuaire et des programmes notés ;
 - détection des tokens lancés (le protocole sort de l'annuaire « sans token ») ;
 - ajout des nouveaux protocoles sans token au-dessus du seuil de TVL ;
-- logos manquants des fiches et testnets (icône DefiLlama, sinon avatar du compte X officiel).
+- logos manquants des fiches et testnets (icône DefiLlama, sinon avatar du compte X officiel) ;
+- cours des tokens déjà lancés : prix, variation sur 24 h, capitalisation et FDV (CoinGecko, repli DefiLlama).
 Écrit data/*.json, data/changes.json (journal d'événements) et data/meta.json."""
 import argparse
 import datetime as dt
@@ -28,8 +29,8 @@ CHN = {"Binance": "Binance"}
 UA = {"User-Agent": "mim-bot/1.0 (+https://github.com)"}
 
 
-def get_json(url):
-    req = urllib.request.Request(url, headers=UA)
+def get_json(url, headers=None):
+    req = urllib.request.Request(url, headers=dict(UA, **(headers or {})))
     with urllib.request.urlopen(req, timeout=90) as r:
         return json.load(r)
 
@@ -121,10 +122,106 @@ def ensure_logos():
     return got
 
 
+STABLE = re.compile(r"USD|EUR")
+
+
+def sym_norm(s):
+    """Ticker comparable : « LIT » = « lit », « HEAT ? » → HEAT (le « ? » est traité à part)."""
+    return re.sub(r"[^A-Z0-9]", "", str(s or "").upper())
+
+
+def iso_ts(ts):
+    try:
+        return dt.datetime.fromtimestamp(int(ts), dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
+def age_h(stamp, t):
+    try:
+        return (t - dt.datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))).total_seconds() / 3600
+    except ValueError:
+        return 1e9
+
+
+def update_market(markets=None, llama_prices=None):
+    """Cours des tokens déjà lancés, pour les fiches de data/coingecko.json (fiche → identifiant CoinGecko).
+    Une fiche n'est suivie que si son ticker est confirmé (pas de « ? »), n'est pas un stablecoin et correspond au
+    symbole renvoyé par la source : une erreur d'identifiant ne peut pas afficher le cours d'un autre token.
+    Source principale : CoinGecko /coins/markets (clé « demo » facultative : variable COINGECKO_API_KEY).
+    Repli : prix DefiLlama ; capitalisation et FDV recalculées depuis la dernière valeur connue (même offre).
+    Sans aucune source, la dernière valeur de moins de 48 h est gardée. Écrit data/market.json.
+    markets / llama_prices : réponses déjà chargées (tests), à la place des appels réseau."""
+    ids = load("coingecko", {}) or {}
+    farms = {p["id"]: p for p in load("farms", [])}
+    want = {}
+    for fid, cg in ids.items():
+        p = farms.get(fid)
+        tk = sym_norm(p.get("tk")) if p else ""
+        if not p or not tk or "?" in str(p.get("tk")) or STABLE.search(tk):
+            continue
+        want[fid] = (str(cg), tk)
+    t = now()
+    stamp = t.strftime("%Y-%m-%dT%H:%M:%SZ")
+    old = load("market", {}) or {}
+    out, rows = {}, {}
+    cgs = sorted({cg for cg, _ in want.values()})
+    if cgs:
+        try:
+            if markets is None:
+                key = os.environ.get("COINGECKO_API_KEY", "").strip()
+                markets = get_json("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&per_page=250&price_change_percentage=24h&ids="
+                                   + ",".join(cgs), {"x-cg-demo-api-key": key} if key else None)
+            for c in markets if isinstance(markets, list) else []:
+                if isinstance(c, dict) and c.get("id") and (c.get("current_price") or 0) > 0:
+                    rows[c["id"]] = c
+        except Exception as e:  # noqa: BLE001 — une source en panne ne doit pas bloquer la mise à jour
+            print("CoinGecko indisponible :", e)
+    for fid, (cg, tk) in want.items():
+        c = rows.get(cg)
+        if not c:
+            continue
+        if sym_norm(c.get("symbol")) != tk:
+            print("Cours ignoré pour %s : symbole %s, ticker de la fiche %s" % (fid, c.get("symbol"), tk))
+            continue
+        ch = c.get("price_change_percentage_24h")
+        out[fid] = {"cg": cg, "sym": tk, "p": c["current_price"], "ch": round(ch, 2) if isinstance(ch, (int, float)) else None,
+                    "mc": round(c["market_cap"]) if c.get("market_cap") else None,
+                    "fdv": round(c["fully_diluted_valuation"]) if c.get("fully_diluted_valuation") else None,
+                    "at": c.get("last_updated") or stamp, "src": "CoinGecko"}
+    miss = [fid for fid in want if fid not in out]
+    if miss:
+        try:
+            if llama_prices is None:
+                llama_prices = get_json("https://coins.llama.fi/prices/current/" + ",".join(sorted({"coingecko:" + want[f][0] for f in miss})))
+            coins = (llama_prices or {}).get("coins", {})
+            for fid in miss:
+                cg, tk = want[fid]
+                v = coins.get("coingecko:" + cg) or {}
+                if not (v.get("price") or 0) > 0 or (v.get("symbol") and sym_norm(v["symbol"]) != tk):
+                    continue
+                prev = old.get(fid) or {}
+                r = v["price"] / prev["p"] if prev.get("p") else None
+                out[fid] = {"cg": cg, "sym": tk, "p": v["price"], "ch": None,
+                            "mc": round(prev["mc"] * r) if r and prev.get("mc") else None,
+                            "fdv": round(prev["fdv"] * r) if r and prev.get("fdv") else None,
+                            "at": iso_ts(v.get("timestamp")) or stamp, "src": "DefiLlama"}
+        except Exception as e:  # noqa: BLE001
+            print("DefiLlama (prix) indisponible :", e)
+    for fid in want:
+        if fid not in out and fid in old and age_h(old[fid].get("at"), t) < 48:
+            out[fid] = old[fid]
+    out = {k: out[k] for k in sorted(out)}
+    save("market", out)
+    print("Cours : %d token(s) suivis%s" % (len(out), (" : " + ", ".join("%s %s" % (v["sym"], v["p"]) for v in out.values())) if out else ""))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fixture", help="fichier JSON à la place de l'API (tests)")
     ap.add_argument("--no-logos", action="store_true")
+    ap.add_argument("--no-market", action="store_true", help="sans les cours des tokens (CoinGecko / DefiLlama)")
     a = ap.parse_args()
     cfg = config()
     protocols = json.load(open(a.fixture, encoding="utf-8")) if a.fixture else get_json("https://api.llama.fi/protocols")
@@ -191,6 +288,11 @@ def main():
     save("changes", (changes + events)[-300:])
     if not a.no_logos and not a.fixture:
         ensure_logos()
+    if not a.no_market and not a.fixture:
+        try:
+            update_market()
+        except Exception as e:  # noqa: BLE001 — les cours ne doivent jamais bloquer le reste
+            print("Cours non mis à jour :", e)
     meta = load("meta", {})
     meta.update({"updatedAt": stamp, "mode": "auto", "db": len(db)})
     save("meta", meta)
