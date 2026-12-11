@@ -1,0 +1,31 @@
+[
+ {
+  "id": "launch-saturn",
+  "type": "launch",
+  "cat": "auto",
+  "text": "🚀 Saturn just launched its token $STRN.\n\nIt had been in the catchdrops directory of tokenless protocols since Apr 2026. Did you farm it?\n\nEvery past and upcoming airdrop 👇\nhttps://catchdrops.xyz/#annuaire",
+  "slot": "11:30",
+  "status": "ready",
+  "img": "queue/img/launch-saturn.png"
+ },
+ {
+  "id": "fiche-pacifica-20261211",
+  "type": "fiche",
+  "cat": "auto",
+  "farm": "pacifica",
+  "text": "📌 Airdrop of the day: Pacifica\n\nSolana's top perp DEX by daily volume, launched in June 2025 and funded by its revenue. The no-VC model echoes…\n\nCatchdrops score: 65/100 · tier A\nPoints, no token\n\nAllocation, funding, valuation and farming plan 👇\nhttps://catchdrops.xyz/pacifica/",
+  "slot": "16:30",
+  "status": "ready",
+  "img": "queue/img/fiche-pacifica-20261211.png"
+ },
+ {
+  "id": "review-2026-12-11-perpl-fermeture",
+  "type": "review",
+  "cat": "review",
+  "text": "⚠️ Perpl is winding down\n\nThe on-chain perp DEX on Monad announced its shutdown on Dec 10. Funds there? Stop depositing, close your positions and withdraw.\n\nFollow only Perpl's official X account for the timeline and Season 1 points.\n\nhttps://catchdrops.xyz/perpl/",
+  "img": null,
+  "slot": null,
+  "status": "review_open",
+  "issue": 1
+ }
+]
