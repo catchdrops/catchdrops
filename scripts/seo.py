@@ -347,7 +347,7 @@ def newsletter_html(cfg, where="site"):
             'Your email is only used for that, stored with our emailing provider Brevo, and never sold.</label>'
             '<p class="nlmsg" role="status" aria-live="polite"></p></form></section>\n'
             '<script>(function(){if(/[?&]subscribed=1/.test(location.search)&&!document.getElementById("nlok")){var t=document.createElement("div");t.id="nlok";t.setAttribute("role","status");'
-            't.textContent="You are subscribed: see you Monday!";t.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;padding:12px 18px;border-radius:12px;background:#3dffb0;color:#06070b;font:600 15px system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.4)";'
+            't.textContent="You are subscribed: see you Monday!";t.style.cssText="position:fixed;left:50%%;bottom:24px;transform:translateX(-50%%);z-index:9999;padding:12px 18px;border-radius:12px;background:#3dffb0;color:#06070b;font:600 15px system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.4)";'
             'document.body.appendChild(t);setTimeout(function(){t.remove()},6000);try{history.replaceState(null,"",location.pathname+location.hash)}catch(x){}}'
             'document.querySelectorAll("form.nlf").forEach(function(f){if(f.dataset.on)return;f.dataset.on=1;'
             'f.addEventListener("submit",function(e){e.preventDefault();var m=f.querySelector(".nlmsg"),em=f.EMAIL.value.trim(),b=f.querySelector("button");'
