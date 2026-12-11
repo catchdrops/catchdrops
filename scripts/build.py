@@ -81,7 +81,8 @@ def redirect_page(cfg):
             '</head>\n<body><p><a href="../">%s</a></p></body>\n</html>\n') % (name, canonical(cfg.get("site_url", "")), name)
 
 
-def assemble(site_url=""):
+def assemble(site_url="", inline_logos=False):
+    """inline_logos : logos intégrés en base64 (aperçu privé, une seule page) ; sinon fichiers dist/logos/ chargés à part (page plus légère, mise en cache)."""
     tpl = open(path("site", "template.html"), encoding="utf-8").read()
     assert tpl.count("/*__MIM_DATA__*/") == 1 and tpl.count("/*__MIM_LOGOS__*/") == 1, "template invalide"
     data = "".join("const %s = %s;\n" % (c, js(load(n, {} if n in OBJ_DEFAULT else []))) for c, n in CONSTS)
@@ -89,7 +90,13 @@ def assemble(site_url=""):
     for f in sorted(glob.glob(path("site", "logos", "*.webp"))):
         k = os.path.basename(f)[:-5]
         keys.append(k)
-        css.append(".lg-%s{background-image:url(data:image/webp;base64,%s)}" % (k, base64.b64encode(open(f, "rb").read()).decode()))
+        if inline_logos:
+            css.append(".lg-%s{background-image:url(data:image/webp;base64,%s)}" % (k, base64.b64encode(open(f, "rb").read()).decode()))
+        else:
+            os.makedirs(path("dist", "logos"), exist_ok=True)
+            with open(f, "rb") as src, open(path("dist", "logos", k + ".webp"), "wb") as dst:
+                dst.write(src.read())
+            css.append(".lg-%s{background-image:url(logos/%s.webp)}" % (k, k))
     data += "const LOGOK = new Set(%s);\nconst LOGOAL = %s;\n" % (json.dumps(keys), json.dumps(LOGO_ALIASES))
     data += "const SITEURL = %s;\n" % js(site_url.rstrip("/") + "/" if site_url else "")
     html = tpl.replace("/*__MIM_LOGOS__*/\n", "\n".join(css) + "\n").replace("/*__MIM_DATA__*/\n", data)
@@ -101,7 +108,7 @@ def main():
     ap.add_argument("--preview", action="store_true", help="garde la section Pro, pour l'aperçu privé seulement (jamais publié)")
     a = ap.parse_args()
     cfg = config()
-    fr, nlogos = assemble(cfg.get("site_url", ""))
+    fr, nlogos = assemble(cfg.get("site_url", ""), inline_logos=a.preview)
     pro = a.preview or cfg.get("features", {}).get("pro", False)
     if not pro:
         fr = strip_pro(fr)

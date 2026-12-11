@@ -70,7 +70,7 @@ try:
     idx = open(os.path.join(ROOT, "dist", "index.html"), encoding="utf-8").read()
     assert 'property="og:image" content="%sog.png"' % site in idx and 'property="og:title"' in idx and "__FICHE_INDEX__" not in idx
     fidx = re.findall(r'<nav class="fidx"[^>]*>(.*?)</nav>', idx, re.S)[0]
-    assert len(fidx.split("</a>")) - 1 == len(farms) + len(hubs) and 'href="airdrops/"' in fidx
+    assert len(fidx.split("</a>")) - 1 == len(farms) + len(hubs) + 1 and "privacy/" in fidx and 'href="airdrops/"' in fidx
     assert re.search(r"<title>Crypto Airdrops [A-Z][a-z]+ \d{4}: ", idx) and '"@type": "WebSite"' in idx and '"@type": "Organization"' in idx
     # IndexNow : clé publiée, toutes les adresses au premier passage, aucune au second (rien n'a changé)
     key = json.loads(cfg0).get("indexnow_key")

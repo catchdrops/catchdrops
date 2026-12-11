@@ -344,7 +344,7 @@ def newsletter_html(cfg, where="site"):
             '<span class="hp" aria-hidden="true"><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off"></span>'
             '<input type="hidden" name="locale" value="en"><button type="submit">Subscribe</button>'
             '<label><input type="checkbox" name="OPT_IN" value="1" required> I agree to receive the catchdrops newsletter and occasional offers by email. '
-            'Your email is only used for that, stored with our emailing provider Brevo, and never sold.</label>'
+            'Your email is only used for that, stored with our emailing provider Brevo, and never sold. <a href="/privacy/" style="color:#8e97ab">Privacy</a></label>'
             '<p class="nlmsg" role="status" aria-live="polite"></p></form></section>\n'
             '<script>(function(){if(/[?&]subscribed=1/.test(location.search)&&!document.getElementById("nlok")){var t=document.createElement("div");t.id="nlok";t.setAttribute("role","status");'
             't.textContent="You are subscribed: see you Monday!";t.style.cssText="position:fixed;left:50%%;bottom:24px;transform:translateX(-50%%);z-index:9999;padding:12px 18px;border-radius:12px;background:#3dffb0;color:#06070b;font:600 15px system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.4)";'
@@ -473,7 +473,7 @@ def page(ctx, slug, title, desc, main, img="", kind="website", ld=None, active="
             '<footer><div class="wrap"><h4>Airdrop pages</h4><nav class="idx">%s</nav><h4>Airdrop guides</h4><nav class="idx">%s</nav>'
             '<p><b>%s</b>: the crypto airdrop radar. Every page shows the date it was last checked. Not financial advice.</p>'
             '<p>Some “Join” links are referral links: catchdrops may earn a reward if you sign up with them. They never change scores or rankings.</p>'
-            '<p>Logos belong to their respective projects and are only used to identify them. Follow <a href="https://x.com/%s" rel="noopener">@%s</a> · %s</p>'
+            '<p>Logos belong to their respective projects and are only used to identify them. Follow <a href="https://x.com/%s" rel="noopener">@%s</a> · %s · <a href="../privacy/">Privacy and legal</a></p>'
             '</div></footer>\n</body>\n</html>\n') % (
         esc(title), esc(desc), esc(url), meta_tags(title, desc, url, img or site + "og.png", cfg, kind),
         ('<link rel="icon" href="%s">\n' % esc(ctx["favicon"])) if ctx["favicon"] else "", FONTS, CSS, ctx["analytics"],
@@ -743,7 +743,7 @@ def fiche_index(farms, t, cfg=None):
     """Liens du pied de page de l'accueil : pages thématiques puis toutes les fiches (exploration par les moteurs de recherche)."""
     ctx = {"farms": pages_of(farms), "t": t}
     hubs = " ".join('<a href="%s/"><b>%s</b></a>' % (s, esc(l)) for s, l in HUBS + [(s, c + " airdrops") for s, c, _ in cats(ctx)])
-    return hubs + " " + " ".join('<a href="%s/">%s</a>' % (esc(p["id"]), esc(t(p["n"]))) for p in sorted(ctx["farms"], key=lambda p: t(p["n"]).lower()))
+    return hubs + " " + " ".join('<a href="%s/">%s</a>' % (esc(p["id"]), esc(t(p["n"]))) for p in sorted(ctx["farms"], key=lambda p: t(p["n"]).lower())) + ' <a href="privacy/"><b>Privacy and legal</b></a>'
 
 
 def home_meta(farms, cfg, now):
@@ -766,6 +766,41 @@ def logo_png(marks, out):
     draw_mark(ImageDraw.Draw(im), marks, 32, 32, 32)
     im.save(out, "PNG", optimize=True)
 
+
+
+def privacy_page(ctx):
+    cfg = ctx["cfg"]
+    contact = cfg.get("contact", "contact@catchdrops.xyz")
+    pub = str((cfg.get("legal") or {}).get("publisher") or "").strip()
+    ana = bool((cfg.get("analytics") or {}).get("umami_website_id"))
+    nl = bool((cfg.get("newsletter") or {}).get("brevo_form_url"))
+    sec = lambda h, body: "<h2>%s</h2>\n%s\n" % (h, body)
+    p = lambda x: "<p>%s</p>" % x
+    main = (crumbs(("Privacy and legal", "")) + "<h1>Privacy and legal notice</h1>\n"
+            + '<p class="intro">Short version: we collect as little as possible. No account, no wallet connection, no advertising cookies. '
+            'Last updated %s.</p>\n' % day(ctx["now"].isoformat())
+            + sec("Who runs catchdrops", p("catchdrops.xyz is published by %s. Contact: <a href=\"mailto:%s\">%s</a>." % (
+                esc(pub) if pub else "the catchdrops team", esc(contact), esc(contact)))
+                  + p("The site is hosted by GitHub Pages (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA)."))
+            + (sec("Audience measurement", p("We count visits and clicks with Umami, a privacy-friendly analytics tool. It sets no cookie, does not track you "
+                   "across sites and only gives us aggregated statistics (pages viewed, countries, referral clicks). It respects your browser's "
+                   "“Do Not Track” setting.")) if ana else "")
+            + (sec("Newsletter", p("If you subscribe, we store your email address with our emailing provider Brevo (Sendinblue SAS, France), only to send "
+                   "the catchdrops newsletter and occasional offers you agreed to. We ask you to confirm by email first (double opt-in). "
+                   "Every email has a one-click unsubscribe link, and you can ask us to delete your data at any time. We never sell or share "
+                   "your email.")) if nl else "")
+            + sec("Data stored in your browser", p("Your points portfolio, watchlist and settings are saved only in your browser (local storage). "
+                  "They never reach our servers; clearing your browser data removes them."))
+            + sec("Your rights", p("Under the GDPR you can access, correct or delete your data, and object to its use: write to "
+                  "<a href=\"mailto:%s\">%s</a>. You can also file a complaint with your data protection authority (in France, the CNIL)." % (esc(contact), esc(contact))))
+            + sec("Referral links", p("Some “Join” links are referral links: catchdrops may earn a reward if you sign up with them, at no extra cost to you. "
+                  "They are always labelled, and they never change scores or rankings."))
+            + sec("Not financial advice", p("Everything on catchdrops is information, not investment advice. Airdrops are never guaranteed, crypto assets "
+                  "are risky, and you are responsible for your own decisions. Always check official sources before connecting a wallet."))
+            + sec("Logos and trademarks", p("Project names and logos belong to their owners and are only used to identify them.")))
+    title = "Privacy and Legal Notice · catchdrops"
+    desc = "How catchdrops handles your data: cookie-free audience measurement, newsletter with double opt-in, nothing sold. Plus legal notice and disclaimers."
+    return title, desc, main, [ld_item(2, "Privacy and legal", ctx["site"] + "privacy/")]
 
 def signatures(ctx, pages):
     """Empreinte du contenu utile de chaque adresse (sans les cours ni les heures) : sert à ne signaler aux moteurs que les pages qui changent."""
@@ -816,6 +851,9 @@ def build(cfg, tm, dist, analytics="", favicon="", favicon_svg=""):
                          "claim": [(p["id"], p.get("st"), p.get("due")) for p in farms if is_claim(p)] + [e for e in ctx["events"] if e.get("k") == "claim"],
                          "calendar": ctx["events"] + [(p["id"], p.get("due"), p.get("dueTxt")) for p in farms if p.get("due")],
                          "testnets": ctx["testnets"], "no-token-protocols": [r[:3] + r[4:] for r in ctx["db"] if isinstance(r, list)]}[slug]
+    title, desc, main, ld = privacy_page(ctx)
+    os.makedirs(os.path.join(dist, "privacy"), exist_ok=True)
+    open(os.path.join(dist, "privacy", "index.html"), "w", encoding="utf-8").write(page(ctx, "privacy", title, desc, main, ld=ld))
     for slug, cat, ps in cats(ctx):
         title, desc, main, ld = hub_cat(ctx, slug, cat, ps)
         ctx["hash"] = "farms"
