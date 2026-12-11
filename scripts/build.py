@@ -143,6 +143,8 @@ def main():
         open(path("dist", "CNAME"), "w").write(dom + "\n")
     fav, fav_svg = favicon_of(fr)
     npages, imgs, sigs = seo.build(cfg, tm, path("dist"), analytics=ana, favicon=fav, favicon_svg=fav_svg)
+    import newsletter
+    newsletter.build(cfg, tm, path("dist"))  # dist/newsletter/ : la lettre du lundi, prête pour Brevo
     key = str(cfg.get("indexnow_key") or "").strip()
     if re.fullmatch(r"[A-Za-z0-9-]{8,128}", key):  # clé IndexNow : publique par nature, publiée à la racine du site
         open(path("dist", key + ".txt"), "w", encoding="utf-8").write(key)
