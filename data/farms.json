@@ -2478,5 +2478,75 @@
    ]
   ],
   "ver": "2026-12-11"
+ },
+ {
+  "id": "42space",
+  "n": "42.space",
+  "tk": "—",
+  "cat": "Prédiction",
+  "ch": "BNB Chain",
+  "ring": 3,
+  "st": "Points, sans token",
+  "dueS": "Aucune date",
+  "sub": [
+   5,
+   5,
+   5,
+   4,
+   4
+  ],
+  "fund": null,
+  "fundTxt": "Non communiqué.",
+  "alloc": "Aucune",
+  "allocTxt": "Ni token ni allocation annoncés : les 42 Points ne donnent aucun droit garanti.",
+  "valo": "—",
+  "valoTxt": "Aucune valorisation publiée.",
+  "pts": "42 Points distribués chaque semaine, du jeudi 00:00 au mercredi 23:59 UTC : le volume de trading compte le plus (achats et ventes, gagnants ou perdants), puis les positions gardées jusqu'au règlement du marché. Des bonus se cumulent (mindshare, activité des filleuls…) et 15 % des points de la semaine vont au pool bonus Blitz.",
+  "ppt": null,
+  "due": null,
+  "dueTxt": "Aucune date",
+  "cost": "Variable : frais de trading et mises en USDT",
+  "sum": "Protocole de marchés d'événements sur BNB Chain : chaque issue possible (sport, crypto, actualité) devient un token qui s'échange sur une courbe de prix, et les détenteurs de l'issue gagnante se partagent le pot en USDT. Il fait tourner Event Rush, la fonction d'événements de Binance Wallet, depuis mai 2026. Des 42 Points sont distribués chaque semaine ; aucun token annoncé.",
+  "todo": [
+   "Créer un compte sur 42.space et déposer des USDT sur BNB Chain",
+   "Trader chaque semaine : le volume compte le plus, que le trade gagne ou perde",
+   "Garder une partie des positions jusqu'au règlement : elles rapportent des points en plus, selon le prix payé",
+   "Suivre @42space pour l'annonce d'un éventuel token"
+  ],
+  "risks": [
+   "Aucun token ni airdrop annoncé : les points ne garantissent rien",
+   "Marchés très spéculatifs : une issue perdante ne vaut plus rien, tu peux perdre ta mise",
+   "Farmer du volume coûte des frais : ne trade pas à perte juste pour les points",
+   "Faux sites et faux airdrops : ne passe que par 42.space et le compte X officiel"
+  ],
+  "links": [
+   [
+    "Site officiel",
+    "https://www.42.space"
+   ],
+   [
+    "Documentation",
+    "https://docs.42.space"
+   ],
+   [
+    "X : @42space",
+    "https://x.com/42space"
+   ]
+  ],
+  "src": [
+   [
+    "42 — documentation des 42 Points",
+    "https://docs.42.space/getting-started/42-points/42-points"
+   ],
+   [
+    "42 — site officiel (pool bonus Blitz de 15 %)",
+    "https://www.42.space/"
+   ],
+   [
+    "Crypto Briefing — Binance Wallet lance Event Rush, propulsé par 42.space",
+    "https://cryptobriefing.com/binance-wallet-debuts-event-rush-dapp-on-chain-sports-news-trading/"
+   ]
+  ],
+  "ver": "2026-12-11"
  }
 ]

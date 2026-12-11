@@ -2366,5 +2366,22 @@
  "Trader sur Omni, en mainnet public depuis le 11 nov. 2026": "Trade on Omni, in public mainnet since Nov 11, 2026",
  "Variational — série B de 110 M$ à 1,5 Md$": "Variational — $110M Series B at $1.5B",
  "Variational — tokenomics de VAR et calendrier du TGE": "Variational — VAR tokenomics and TGE timing",
- "Vérifier et réclamer uniquement sur le dashboard officiel (app.grass.io)": "Check and claim only on the official dashboard (app.grass.io)"
+ "Vérifier et réclamer uniquement sur le dashboard officiel (app.grass.io)": "Check and claim only on the official dashboard (app.grass.io)",
+ "Ni token ni allocation annoncés : les 42 Points ne donnent aucun droit garanti.": "No token or allocation announced: 42 Points carry no guaranteed rights.",
+ "42 Points distribués chaque semaine, du jeudi 00:00 au mercredi 23:59 UTC : le volume de trading compte le plus (achats et ventes, gagnants ou perdants), puis les positions gardées jusqu'au règlement du marché. Des bonus se cumulent (mindshare, activité des filleuls…) et 15 % des points de la semaine vont au pool bonus Blitz.": "42 Points are distributed every week, from Thursday 00:00 to Wednesday 23:59 UTC: trading volume counts most (buys and sells, winning or losing), then positions held until the market settles. Boosts stack (mindshare, referred wallets' activity…) and 15% of the week's points go to the Blitz bonus pool.",
+ "Variable : frais de trading et mises en USDT": "Variable: trading fees and USDT stakes",
+ "Protocole de marchés d'événements sur BNB Chain : chaque issue possible (sport, crypto, actualité) devient un token qui s'échange sur une courbe de prix, et les détenteurs de l'issue gagnante se partagent le pot en USDT. Il fait tourner Event Rush, la fonction d'événements de Binance Wallet, depuis mai 2026. Des 42 Points sont distribués chaque semaine ; aucun token annoncé.": "Event-market protocol on BNB Chain: every possible outcome (sports, crypto, news) becomes a token traded on a price curve, and holders of the winning outcome share the USDT pot. It has powered Event Rush, Binance Wallet's event-trading feature, since May 2026. 42 Points are distributed weekly; no token announced.",
+ "Créer un compte sur 42.space et déposer des USDT sur BNB Chain": "Create an account on 42.space and deposit USDT on BNB Chain",
+ "Trader chaque semaine : le volume compte le plus, que le trade gagne ou perde": "Trade every week: volume counts most, whether the trade wins or loses",
+ "Garder une partie des positions jusqu'au règlement : elles rapportent des points en plus, selon le prix payé": "Hold some positions until settlement: they earn extra points, based on what you paid",
+ "Suivre @42space pour l'annonce d'un éventuel token": "Follow @42space for any token announcement",
+ "Aucun token ni airdrop annoncé : les points ne garantissent rien": "No token or airdrop announced: points guarantee nothing",
+ "Marchés très spéculatifs : une issue perdante ne vaut plus rien, tu peux perdre ta mise": "Highly speculative markets: a losing outcome ends up worthless, and you can lose your stake",
+ "Farmer du volume coûte des frais : ne trade pas à perte juste pour les points": "Farming volume costs fees: don't trade at a loss just for points",
+ "Faux sites et faux airdrops : ne passe que par 42.space et le compte X officiel": "Fake sites and fake airdrops: only use 42.space and the official X account",
+ "Documentation": "Documentation",
+ "X : @42space": "X: @42space",
+ "42 — documentation des 42 Points": "42 — 42 Points documentation",
+ "42 — site officiel (pool bonus Blitz de 15 %)": "42 — official website (15% Blitz bonus pool)",
+ "Crypto Briefing — Binance Wallet lance Event Rush, propulsé par 42.space": "Crypto Briefing — Binance Wallet launches Event Rush, powered by 42.space"
 }
