@@ -352,7 +352,7 @@ def newsletter_html(cfg, where="site"):
             'if(!f.OPT_IN.checked){m.className="nlmsg err";m.textContent="Please tick the box to agree to receive the newsletter.";return}'
             'if(f.email_address_check.value)return;b.disabled=true;m.className="nlmsg";m.textContent="Subscribing…";'
             'var d=new FormData(f);d.delete("OPT_IN");fetch(f.action,{method:"POST",body:d,mode:"no-cors"}).then(function(){m.className="nlmsg ok";'
-            'm.textContent="You are in! Check your inbox for the next Monday email.";f.EMAIL.value="";f.OPT_IN.checked=false;'
+            'm.textContent="Almost there: check your inbox and click the link to confirm your subscription.";f.EMAIL.value="";f.OPT_IN.checked=false;'
             'try{window.umami&&umami.track("newsletter-signup",{where:f.dataset.where})}catch(x){}}).catch(function(){m.className="nlmsg err";'
             'm.textContent="Something went wrong, please try again in a minute."}).finally(function(){b.disabled=false})})})})();</script>\n') % (NL_CSS, esc(url), esc(where))
 
