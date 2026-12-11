@@ -19,11 +19,16 @@
   "launch-saturn": {
    "tweet": "dry-faef879896",
    "at": "2026-12-11T12:52:49Z"
+  },
+  "fiche-pacifica-20261211": {
+   "tweet": "dry-505ad6479b",
+   "at": "2026-12-11T17:57:51Z"
   }
  },
  "fiche_last": {
   "variational": "2026-12-09",
   "bulk": "2026-12-10",
-  "lighter": "2026-12-10"
+  "lighter": "2026-12-10",
+  "pacifica": "2026-12-11"
  }
 }
