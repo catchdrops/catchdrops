@@ -132,6 +132,7 @@ def main():
     if ana:
         en = en.replace("</head>", ana + "</head>", 1)
     en = en.replace("<!--__FICHE_INDEX__-->", seo.fiche_index(load("farms", []), t), 1)
+    en = en.replace("<!--__NEWSLETTER__-->", seo.newsletter_html(cfg, "home"), 1)
     os.makedirs(path("dist", "fr"), exist_ok=True)
     open(path("dist", "index.html"), "w", encoding="utf-8").write(en)
     open(path("dist", "fr", "index.html"), "w", encoding="utf-8").write(redirect_page(cfg))

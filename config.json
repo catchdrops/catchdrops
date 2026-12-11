@@ -56,5 +56,8 @@
   "google": "68PjFhUYLe9fci6lChogXCP-MUQtGPJoCX8ikurjRKg",
   "bing": ""
  },
- "indexnow_key": "9c017a4e7ac8aeeabb3add2c493d837e"
+ "indexnow_key": "9c017a4e7ac8aeeabb3add2c493d837e",
+ "newsletter": {
+  "brevo_form_url": "https://05c8e817.sibforms.com/serve/MUIFAJdyXY_FtPGpjsd5KzcnsTr82h0l-qhWNFADslXZyNLpL0xXrJso4ysbDZ0bLNPxrYltyU0gLuRYaYtbfoUl2nU2e9XeAju0bgXptlnTBiBgmr192I9UjUZkUnlTZ_APcJ1gBGPlViKJEDzkThJ3EpadX5-0YXYn0mYFVdRM6jnwm85daA4yVv-UgCmAbd-e2tGBZXgWo7IkIA=="
+ }
 }

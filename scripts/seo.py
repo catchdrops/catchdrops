@@ -320,6 +320,42 @@ def og_site(farms, t, marks, cfg, out):
     im.save(out, "PNG", optimize=True)
 
 
+
+NL_CSS = (".nl{max-width:640px;margin:26px auto;padding:20px 22px;border:1px solid rgba(61,255,176,.3);border-radius:18px;background:#0d1016;text-align:left;color:#f4f6fa}"
+          ".nl h3{margin:0 0 4px;font-size:19px;letter-spacing:-.01em}.nl p{margin:0 0 12px;color:#8e97ab;font-size:14px;line-height:1.5}"
+          ".nl form{display:flex;flex-wrap:wrap;gap:10px}.nl input[type=email]{flex:1 1 220px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);"
+          "background:#06070b;color:#f4f6fa;font:inherit;font-size:15px}.nl input[type=email]:focus{outline:2px solid #3dffb0;outline-offset:1px}"
+          ".nl button{min-height:44px;padding:0 18px;border-radius:12px;border:0;background:#3dffb0;color:#06070b;font:inherit;font-weight:600;cursor:pointer}"
+          ".nl button:disabled{opacity:.6;cursor:default}.nl label{display:flex;gap:9px;align-items:flex-start;flex-basis:100%;font-size:13px;color:#8e97ab;line-height:1.45;cursor:pointer}"
+          ".nl label input{margin-top:2px;accent-color:#3dffb0}.nl .nlmsg{flex-basis:100%;margin:2px 0 0;font-size:14px}.nl .ok{color:#3dffb0}.nl .err{color:#ff5c7a}"
+          ".nl .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}")
+
+
+def newsletter_html(cfg, where="site"):
+    """Inscription à la newsletter (formulaire Brevo), en anglais. Vide si config.json → newsletter.brevo_form_url n'est pas rempli.
+    Consentement explicite (case non cochée par défaut, obligatoire) ; aucune donnée n'est gardée sur le site."""
+    url = str((cfg.get("newsletter") or {}).get("brevo_form_url") or "").strip()
+    if not re.fullmatch(r"https://[0-9a-z]+\.sibforms\.com/serve/[A-Za-z0-9_\-=]+", url):
+        return ""
+    return ('<style>%s</style>\n<section class="nl" aria-labelledby="nl-t"><h3 id="nl-t">Never miss a claim or a snapshot</h3>'
+            '<p>One email every Monday: new airdrops, deadlines of the week and claims to make. Free, unsubscribe in one click.</p>'
+            '<form class="nlf" action="%s" method="POST" data-where="%s" novalidate>'
+            '<input type="email" name="EMAIL" placeholder="you@email.com" autocomplete="email" required aria-label="Email address">'
+            '<span class="hp" aria-hidden="true"><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off"></span>'
+            '<input type="hidden" name="locale" value="en"><button type="submit">Subscribe</button>'
+            '<label><input type="checkbox" name="OPT_IN" value="1" required> I agree to receive the catchdrops newsletter and occasional offers by email. '
+            'Your email is only used for that, stored with our emailing provider Brevo, and never sold.</label>'
+            '<p class="nlmsg" role="status" aria-live="polite"></p></form></section>\n'
+            '<script>(function(){document.querySelectorAll("form.nlf").forEach(function(f){if(f.dataset.on)return;f.dataset.on=1;'
+            'f.addEventListener("submit",function(e){e.preventDefault();var m=f.querySelector(".nlmsg"),em=f.EMAIL.value.trim(),b=f.querySelector("button");'
+            'if(!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(em)){m.className="nlmsg err";m.textContent="Please enter a valid email address.";return}'
+            'if(!f.OPT_IN.checked){m.className="nlmsg err";m.textContent="Please tick the box to agree to receive the newsletter.";return}'
+            'if(f.email_address_check.value)return;b.disabled=true;m.className="nlmsg";m.textContent="Subscribing…";'
+            'var d=new FormData(f);d.delete("OPT_IN");fetch(f.action,{method:"POST",body:d,mode:"no-cors"}).then(function(){m.className="nlmsg ok";'
+            'm.textContent="You are in! Check your inbox for the next Monday email.";f.EMAIL.value="";f.OPT_IN.checked=false;'
+            'try{window.umami&&umami.track("newsletter-signup",{where:f.dataset.where})}catch(x){}}).catch(function(){m.className="nlmsg err";'
+            'm.textContent="Something went wrong, please try again in a minute."}).finally(function(){b.disabled=false})})})})();</script>\n') % (NL_CSS, esc(url), esc(where))
+
 # ------------------------------------------------------------------ pages statiques (fiches et pages thématiques)
 CSS = """:root{color-scheme:dark;--bg:#06070b;--card:#0d1016;--line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.14);--ink:#f4f6fa;--mute:#8e97ab;--mint:#3dffb0;--pink:#ff5c7a;--amber:#ffc65c}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -430,7 +466,7 @@ def page(ctx, slug, title, desc, main, img="", kind="website", ld=None, active="
             '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n%s%s'
             '<meta name="theme-color" content="#06070b">\n%s<style>%s</style>\n%s%s</head>\n<body>\n'
             '<header class="top"><div class="wrap"><a class="brand" href="../">%s<span>%s</span></a><nav class="nav" aria-label="Airdrop pages">%s</nav>'
-            '<a class="btn pri" href="../%s">Open the live radar</a></div></header>\n<main class="wrap">\n%s</main>\n'
+            '<a class="btn pri" href="../%s">Open the live radar</a></div></header>\n<main class="wrap">\n%s%s</main>\n'
             '<footer><div class="wrap"><h4>Airdrop pages</h4><nav class="idx">%s</nav><h4>Airdrop guides</h4><nav class="idx">%s</nav>'
             '<p><b>%s</b>: the crypto airdrop radar. Every page shows the date it was last checked. Not financial advice.</p>'
             '<p>Some “Join” links are referral links: catchdrops may earn a reward if you sign up with them. They never change scores or rankings.</p>'
@@ -439,7 +475,7 @@ def page(ctx, slug, title, desc, main, img="", kind="website", ld=None, active="
         esc(title), esc(desc), esc(url), meta_tags(title, desc, url, img or site + "og.png", cfg, kind),
         ('<link rel="icon" href="%s">\n' % esc(ctx["favicon"])) if ctx["favicon"] else "", FONTS, CSS, ctx["analytics"],
         "".join('<script type="application/ld+json">%s</script>\n' % json.dumps(x, ensure_ascii=False).replace("</", "<\\/") for x in lds),
-        MARK_SVG, esc(name), nav, ("#" + ctx["hash"]) if ctx.get("hash") else "", main, hubs, idx, esc(name),
+        MARK_SVG, esc(name), nav, ("#" + ctx["hash"]) if ctx.get("hash") else "", main, newsletter_html(cfg, slug), hubs, idx, esc(name),
         esc(cfg.get("x_handle", "catchdrops")), esc(cfg.get("x_handle", "catchdrops")), esc(cfg.get("contact", "contact@catchdrops.xyz")))
 
 
