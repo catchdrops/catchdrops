@@ -176,7 +176,8 @@
   "DefiLlama — TxFlow",
   "Catchdrops Pro",
   "Pro",
-  "Checkpoint — FAQ"
+  "Checkpoint — FAQ",
+  "Saturn"
  ],
  "$ par point": "$ per point",
  "%\" title=\"Lancement :": "%\" title=\"Launch:",
@@ -2265,5 +2266,10 @@
  "il y a {0} j": "{0}d ago",
  "sur 24 h": "over 24h",
  "Ethena — Saison 6": "Ethena — Season 6",
- "0 € par mois": "$0 a month"
+ "0 € par mois": "$0 a month",
+ "Alertes en temps réel et agenda synchronisé": "Real-time alerts and synced calendar",
+ "Rapport alpha chaque lundi et radar en avant-première": "Monday alpha report and early radar access",
+ "Valeur des points en direct et scanner de funding": "Live points value and funding scanner",
+ "Optimiseur de budget et export fiscal": "Budget optimizer and tax export",
+ "Suivi de la smart money, API et communauté privée": "Smart money tracking, API and private community"
 }
