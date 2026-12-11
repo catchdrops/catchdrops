@@ -2271,5 +2271,20 @@
  "Rapport alpha chaque lundi et radar en avant-première": "Monday alpha report and early radar access",
  "Valeur des points en direct et scanner de funding": "Live points value and funding scanner",
  "Optimiseur de budget et export fiscal": "Budget optimizer and tax export",
- "Suivi de la smart money, API et communauté privée": "Smart money tracking, API and private community"
+ "Suivi de la smart money, API et communauté privée": "Smart money tracking, API and private community",
+ "Aucune levée de fonds publiée.": "No funding round published.",
+ "Ni token, ni programme de points, ni règle d'éligibilité annoncés.": "No token, points program or eligibility rules announced.",
+ "Aucune valorisation publiée.": "No valuation published.",
+ "Aucun programme de points annoncé.": "No points program announced.",
+ "Frais de trading sur Hyperliquid": "Trading fees on Hyperliquid",
+ "Terminal de trading pour Hyperliquid, cofondé par Crypto Picsou : suivi des traders et des entités, actualités en temps réel et trading des perps depuis une seule interface. Encore en bêta privée sur invitation, il a dépassé 100 M$ de volume. Aucun token ni programme de points annoncé.": "Hyperliquid trading terminal co-founded by Crypto Picsou: track traders and entities, real-time news and perp trading in one interface. Still in invite-only private beta, it has passed $100M in volume. No token or points program announced.",
+ "Rejoindre la bêta avec un code d'invitation": "Join the beta with an invite code",
+ "Trader sur Hyperliquid depuis le terminal, régulièrement et avec un volume réel": "Trade on Hyperliquid through the terminal, regularly and with real volume",
+ "Suivre @IntelTrade pour l'annonce d'un éventuel programme de points": "Follow @IntelTrade for any points program announcement",
+ "Aucun token ni airdrop annoncé : pure spéculation": "No token or airdrop announced: pure speculation",
+ "Les frais de trading peuvent dépasser toute récompense future": "Trading fees may exceed any future reward",
+ "Faux airdrops : ne passer que par intel.trade et le compte X officiel": "Fake airdrops: only use intel.trade and the official X account",
+ "Intel.trade — site officiel (bêta privée sur invitation)": "Intel.trade — official site (invite-only private beta)",
+ "Hyperliquid News — 100 M$ de volume en alpha privée": "Hyperliquid News — $100M volume in private alpha",
+ "RootData — fiche du projet": "RootData — project profile"
 }
