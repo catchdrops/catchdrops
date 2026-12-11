@@ -28,7 +28,8 @@
   "risks": [
    "Aucune allocation annoncée pour la saison 2",
    "Marchés de prédiction : tu peux perdre ta mise",
-   "Ordres fictifs (spoofing) : les points du trader sont remis à zéro"
+   "Ordres fictifs (spoofing) : les points du trader sont remis à zéro",
+   "Incident du 27 oct. 2026 : ≈ 400 000 USDT transférés sans autorisation depuis les wallets de quelques utilisateurs ; selon l'enquête préliminaire, le site de documentation API, hébergé par un tiers, serait en cause"
   ],
   "links": [
    [
@@ -48,9 +49,13 @@
    [
     "CoinGabbar — saison 1 et saison 2",
     "https://www.coingabbar.com/en/predict-fun-token-airdrop-claim-season-1-season-2-updates"
+   ],
+   [
+    "Predict.fun (X) — incident du 27 oct. 2026",
+    "https://x.com/predictdotfun/status/2115089547528950108"
    ]
   ],
-  "ver": "2026-12-10"
+  "ver": "2026-12-11"
  },
  {
   "id": "extended",
@@ -184,21 +189,22 @@
   "fund": null,
   "fundTxt": "—",
   "alloc": "Paiement en USDC",
-  "allocTxt": "Paiement en USDC pour le partage de bande passante d'octobre 2024 à juin 2026, visible dans l'onglet allocation du dashboard.",
+  "allocTxt": "Paiement en USDC pour le partage de bande passante du 14 oct. 2024 au 8 juin 2026 (epochs 1 à 19), à 0,0049 USDC par Network Point, visible dans le dashboard Grass.",
   "valo": "USDC",
   "valoTxt": "Paiement en dollars numériques.",
   "pts": "—",
   "ppt": null,
   "due": "2027-01-22T00:00:00Z",
   "dueTxt": "Claim jusqu'au 22 janv. 2027",
-  "cost": "—",
+  "cost": "Frais du réseau Solana, plus 0,15 $ par transaction avec le wallet intégré",
   "sum": "Réseau DePIN de partage de bande passante (token GRASS) ; cette étape paie en USDC.",
   "todo": [
-   "Ouvrir le dashboard Grass, onglet allocation",
+   "Vérifier et réclamer uniquement sur le dashboard officiel (app.grass.io)",
    "Réclamer avant le 22 janv. 2027"
   ],
   "risks": [
-   "Faux sites « Grass claim » très répandus"
+   "Faux sites « Grass claim » très répandus",
+   "Montants non réclamés au 22 janv. 2027 conservés par Grass"
   ],
   "links": [
    [
@@ -208,10 +214,15 @@
   ],
   "src": [
    [
+    "Grass — allocation des récompenses du Stage 2",
+    "https://www.grass.io/learn/how-your-stage-2-rewards-allocation-works/"
+   ],
+   [
     "Bitrue — airdrops d'octobre 2026",
     "https://www.bitrue.com/blog/best-airdrop-october"
    ]
-  ]
+  ],
+  "ver": "2026-12-11"
  },
  {
   "id": "variational",
@@ -230,12 +241,12 @@
    9,
    6
   ],
-  "fund": 60.3,
-  "fundTxt": "60,3 M$ : seed de 10,3 M$ mené par Bain Capital Crypto, puis série A de 50 M$ (mai 2026) menée par Dragonfly avec Bain Capital Crypto, Coinbase Ventures et Peak XV.",
+  "fund": 170.3,
+  "fundTxt": "170,3 M$ : seed de 10,3 M$ mené par Bain Capital Crypto, série A de 50 M$ (mai 2026) menée par Dragonfly avec Bain Capital Crypto, Coinbase Ventures et Peak XV, puis série B de 110 M$ (18 nov. 2026) menée par Bain Capital Crypto avec Dragonfly, HSG, Peak XV et 50T Funds.",
   "alloc": "32 % genesis, débloqué",
   "allocTxt": "32 % airdrop genesis, 100 % débloqué au TGE, au prorata des points · 18 % réserve écosystème · 50 % équipe et investisseurs (lock 12 mois puis au moins 3 ans).",
   "valo": "FDV ≈ 1,5 Md$ (Polymarket)",
-  "valoTxt": "Polymarket au 24 sept. : FDV médiane ≈ 1,53 Md$, espérance ≈ 1,85 Md$ ; 73 % de chances au-dessus de 1 Md$, 30 % au-dessus de 2 Md$.",
+  "valoTxt": "Série B à 1,5 Md$ de valorisation (18 nov. 2026). Polymarket au 24 sept. : FDV médiane ≈ 1,53 Md$, espérance ≈ 1,85 Md$ ; 73 % de chances au-dessus de 1 Md$, 30 % au-dessus de 2 Md$.",
   "pts": "3 M de points rétroactifs (17 déc. 2025) puis 150 000 par semaine jusqu'au TGE : ≈ 10,35 M au 26 nov., ≈ 11 M fin décembre.",
   "ppt": [
    29.1,
@@ -247,7 +258,7 @@
   "cost": "Capital de trading ; frais nuls sur Omni",
   "sum": "Perp DEX en RFQ adossé à la liquidité des marchés traditionnels (marchés RWA lancés en 2026). Le seul des cinq premiers perp DEX par open interest à ne pas avoir de token.",
   "todo": [
-   "Trader sur Omni, désormais ouvert à tous sans code d'invitation",
+   "Trader sur Omni, en mainnet public depuis le 11 nov. 2026",
    "Rester actif chaque semaine : 150 000 points sont répartis jusqu'au TGE",
    "Signer les conditions avant le TGE : il faut au moins 1 point",
    "Garder le même wallet ; les tokens non réclamés seront brûlés"
@@ -263,6 +274,14 @@
    ]
   ],
   "src": [
+   [
+    "Variational — tokenomics de VAR et calendrier du TGE",
+    "https://www.variational.io/blog/var-tokenomics-and-tge-timing"
+   ],
+   [
+    "Variational — série B de 110 M$ à 1,5 Md$",
+    "https://www.variational.io/blog/series-b"
+   ],
    [
     "The Block — série A de 50 M$",
     "https://www.theblock.co/post/402066/arbitrum-derivatives-variational-50-million-series-a-dragonfly"
@@ -281,7 +300,7 @@
    ]
   ],
   "preset": "variational",
-  "ver": "2026-12-08"
+  "ver": "2026-12-11"
  },
  {
   "id": "ethena",
@@ -484,11 +503,11 @@
   "tk": "ARC",
   "cat": "L1 / L2",
   "ch": "Arc (L1)",
-  "ring": 2,
-  "st": "Token confirmé",
+  "ring": 4,
+  "st": "Token frappé, lancement non décidé",
   "dueS": "Aucune date",
   "sub": [
-   6,
+   5,
    7,
    7,
    3,
@@ -497,7 +516,7 @@
   "fund": 222,
   "fundTxt": "Prévente du token ARC ≈ 222 M$ (mai 2026), avec notamment a16z crypto, BlackRock et Standard Chartered.",
   "alloc": "60 % écosystème",
-  "allocTxt": "10 Md ARC à la genèse · 60 % à l'écosystème · ni date ni règles d'airdrop publiées.",
+  "allocTxt": "10 Md ARC frappés à la genèse en sept. 2026 · 60 % à l'écosystème selon le livre blanc · ni date ni règles d'airdrop publiées.",
   "valo": "3 Md$ FDV (prévente)",
   "valoTxt": "FDV de 3 Md$ lors de la prévente de mai 2026.",
   "pts": "Pas de points publics ; mainnet depuis le 16 sept. 2026, testnet depuis octobre 2025.",
@@ -505,13 +524,14 @@
   "due": null,
   "dueTxt": "Aucune date de distribution",
   "cost": "Faible : gas payé en USDC",
-  "sum": "La L1 de Circle pour les stablecoins : gas en USDC, finalité en moins d'une seconde. Extended y a migré son règlement.",
+  "sum": "La L1 de Circle pour les stablecoins : gas en USDC, finalité en moins d'une seconde. Circle a frappé 10 Md ARC, sans décider de lancer le token publiquement. Extended y a migré son règlement.",
   "todo": [
    "Utiliser des dApps sur le mainnet Arc",
    "Conserver son historique testnet",
    "Trader sur Extended, désormais sur Arc"
   ],
   "risks": [
+   "Circle ne s'engage pas à lancer ARC publiquement : « aucune décision finale » selon arc.io",
    "Distribution aux utilisateurs non détaillée"
   ],
   "links": [
@@ -521,6 +541,14 @@
    ]
   ],
   "src": [
+   [
+    "Circle — mainnet Arc et frappe de 10 Md ARC (16 sept. 2026)",
+    "https://www.circle.com/pressroom/circle-launches-arc-mainnet-an-economic-operating-system-for-the-internet"
+   ],
+   [
+    "Arc — livre blanc du token ARC, non lancé",
+    "https://www.arc.io/arc-token-whitepaper"
+   ],
    [
     "KuCoin — prévente de 222 M$ à 3 Md$",
     "https://www.kucoin.com/news/flash/circle-launches-arc-blockchain-with-222m-presale-and-3b-valuation"
@@ -533,7 +561,8 @@
     "KuCoin — whitepaper ARC",
     "https://www.kucoin.com/news/flash/circle-releases-arc-white-paper-10-billion-initial-supply-60-allocated-to-ecosystem-mainnet-expected-in-summer-2026"
    ]
-  ]
+  ],
+  "ver": "2026-12-11"
  },
  {
   "id": "opensea",
@@ -568,7 +597,8 @@
    "Conserver ses Saved Treasures"
   ],
   "risks": [
-   "Report sans date dans un marché difficile"
+   "Report sans date dans un marché difficile",
+   "Remboursement des frais accepté (offre close le 22 avr. 2026) : Treasures des vagues 3 à 6 retirés et exclus du TGE"
   ],
   "links": [
    [
@@ -577,6 +607,10 @@
    ]
   ],
   "src": [
+   [
+    "OpenSea — FAQ : TGE reporté, pas annulé",
+    "https://support.opensea.io/en/articles/14324219-optional-fee-refund-faq"
+   ],
    [
     "Blog OpenSea — annonces officielles",
     "https://opensea.io/blog/announcements"
@@ -594,7 +628,7 @@
     "https://www.datawallet.com/crypto/top-crypto-airdrops"
    ]
   ],
-  "ver": "2026-12-10"
+  "ver": "2026-12-11"
  },
  {
   "id": "ink",
@@ -615,10 +649,10 @@
   "fund": null,
   "fundTxt": "Incubé par Kraken.",
   "alloc": "Non publiée",
-  "allocTxt": "INK plafonné à 1 Md · airdrop via Kraken Drops · pourcentage non publié.",
+  "allocTxt": "INK plafonné à 1 Md · airdrop via Kraken Drops aux clients actifs de Kraken et aux participants de l'écosystème · pourcentage non publié.",
   "valo": "n.d.",
   "valoTxt": "Aucune valorisation publique.",
-  "pts": "Ink Points sur Kraken Pro depuis le 13 avr. 2026 : saisons de 4 semaines, points crédités chaque lundi, total à vie jamais remis à zéro. Non tokenisés, sans valeur garantie. Nado (perp DEX) et la liquidité sur Tydro sont d'autres voies d'éligibilité.",
+  "pts": "Ink Points sur Kraken Pro, lancés le 13 avr. 2026 (comptés depuis le 6 avr. pour les clients existants) : saisons de 4 semaines, points crédités chaque lundi, total à vie jamais remis à zéro. Non tokenisés, sans valeur garantie. Aucune source officielle ne relie les Ink Points, Nado ou Tydro à l'airdrop INK.",
   "ppt": null,
   "due": null,
   "dueTxt": "Aucune date",
@@ -626,8 +660,7 @@
   "sum": "La L2 de Kraken. Le lien entre Ink Points et INK n'est pas officiel.",
   "todo": [
    "Trader sur Kraken Pro et profiter des boosts, limités dans le temps",
-   "Trader sur Nado",
-   "Fournir de la liquidité sur Tydro"
+   "Rester actif sur Ink (Nado, Tydro) : Kraken prévoit l'airdrop INK pour ses clients actifs et les participants de l'écosystème, sans règle publiée"
   ],
   "risks": [
    "Saison 1 indisponible au Royaume-Uni",
@@ -649,6 +682,14 @@
   ],
   "src": [
    [
+    "Blog Kraken — INK dans Kraken Drops (24 juil. 2025)",
+    "https://blog.kraken.com/news/integrating-ink-token"
+   ],
+   [
+    "Ink (X) — token INK plafonné à 1 Md",
+    "https://x.com/inkonchain/status/1936412283485450651"
+   ],
+   [
     "Kraken — Ink Points (saisons de 4 semaines)",
     "https://support.kraken.com/articles/ink-points"
    ],
@@ -668,7 +709,8 @@
     "The Block (TradingView) — Tydro et l'airdrop INK",
     "https://tr.tradingview.com/news/the_block:646d7f883094b:0-kraken-incubated-ethereum-l2-ink-rolls-out-tydro-a-white-label-instance-of-aave-v3-that-supports-the-ink-token"
    ]
-  ]
+  ],
+  "ver": "2026-12-11"
  },
  {
   "id": "apyx",
@@ -736,7 +778,7 @@
     "https://cryptorank.io/drophunting/apyx-activity1111"
    ]
   ],
-  "ver": "2026-12-10"
+  "ver": "2026-12-11"
  },
  {
   "id": "edgex",
@@ -840,7 +882,7 @@
   "src": [
    [
     "Docs Paradex — XP de la saison 3",
-    "https://docs.paradex.trade/documentation/points-referrals/xp"
+    "https://docs.paradex.trade/docs/xp-referrals/xp"
    ],
    [
     "Decrypt — tokenomics DIME",
@@ -855,7 +897,7 @@
     "https://dropstab.com/coins/paradex"
    ]
   ],
-  "ver": "2026-12-10"
+  "ver": "2026-12-11"
  },
  {
   "id": "pacifica",
@@ -924,7 +966,7 @@
     "https://defillama.com/protocol/pacifica"
    ]
   ],
-  "ver": "2026-12-10"
+  "ver": "2026-12-11"
  },
  {
   "id": "ostium",
@@ -1004,7 +1046,7 @@
    ]
   ],
   "preset": "ostium",
-  "ver": "2026-12-10"
+  "ver": "2026-12-11"
  },
  {
   "id": "symbiotic",
@@ -1062,7 +1104,7 @@
     "https://docs.symbiotic.fi/points-season2"
    ]
   ],
-  "ver": "2026-12-10"
+  "ver": "2026-12-11"
  },
  {
   "id": "hyperevm",
@@ -1109,6 +1151,10 @@
   ],
   "src": [
    [
+    "Docs Hyperliquid — points (fin en novembre 2024)",
+    "https://hyperliquid.gitbook.io/hyperliquid-docs/points"
+   ],
+   [
     "Eco — statut d'une saison 2 (oct. 2026)",
     "https://eco.com/support/en/articles/15039718-hyperliquid-airdrop-hype-genesis-facts-and-season-2-status"
    ],
@@ -1125,7 +1171,7 @@
     "https://x.com/0xMadaba/status/2127038509034663969"
    ]
   ],
-  "ver": "2026-12-08"
+  "ver": "2026-12-11"
  },
  {
   "id": "polymarket",
@@ -1193,7 +1239,7 @@
     "https://www.theblock.co/post/376048/polymarket-cmo-confirms-poly-token-airdrop-plans"
    ]
   ],
-  "ver": "2026-12-10"
+  "ver": "2026-12-11"
  },
  {
   "id": "base",
@@ -1222,7 +1268,7 @@
   "due": null,
   "dueTxt": "Aucune date",
   "cost": "Faible : gas minimes",
-  "sum": "Le 22 nov. 2026, Jesse Pollak a redit que le token est « toujours à l'étude », sans précipitation. Les actions tokenisées dépassent 1 Md$ de volume hebdomadaire selon lui.",
+  "sum": "Selon ChainCatcher, Jesse Pollak a redit le 22 nov. 2026 que le token est « toujours à l'étude », sans précipitation. Les actions tokenisées dépassent 1 Md$ de volume hebdomadaire selon lui. Le blog officiel de Base n'annonce ni token ni points.",
   "todo": [
    "Utiliser Base pour de vrai : app Base, DeFi, bridges",
    "Actions tokenisées, hors résidents américains",
@@ -1246,8 +1292,13 @@
    [
     "Unchained — actions tokenisées",
     "https://unchainedcrypto.com/jesse-pollak-says-tokenized-stocks-on-base-have-crossed-1-billion-in-weekly-volume/"
+   ],
+   [
+    "Blog Base — aucune annonce de token ni de points",
+    "https://www.base.org/blog"
    ]
-  ]
+  ],
+  "ver": "2026-12-11"
  },
  {
   "id": "metamask",
@@ -1306,11 +1357,11 @@
     "https://blockvar.com/en/opportunities/metamask-rewards/"
    ]
   ],
-  "ver": "2026-12-10"
+  "ver": "2026-12-11"
  },
  {
   "id": "risex",
-  "ver": "2026-12-10",
+  "ver": "2026-12-11",
   "n": "RISEx",
   "tk": "—",
   "cat": "Perp DEX",
@@ -1382,7 +1433,7 @@
  },
  {
   "id": "arcus",
-  "ver": "2026-12-10",
+  "ver": "2026-12-11",
   "n": "Arcus",
   "tk": "—",
   "cat": "Perp DEX",
@@ -1528,7 +1579,7 @@
  },
  {
   "id": "decibel",
-  "ver": "2026-12-10",
+  "ver": "2026-12-11",
   "n": "Decibel",
   "tk": "—",
   "cat": "Perp DEX",
@@ -1603,16 +1654,16 @@
  },
  {
   "id": "nado",
-  "ver": "2026-11-27",
+  "ver": "2026-12-11",
   "n": "Nado",
   "tk": "INK",
   "cat": "Perp DEX",
   "ch": "Ink",
-  "ring": 2,
-  "st": "Éligible à INK",
+  "ring": 3,
+  "st": "Points terminés · INK non confirmé",
   "dueS": "Aucune date",
   "sub": [
-   8,
+   6,
    5,
    6,
    5,
@@ -1621,21 +1672,23 @@
   "fund": null,
   "fundTxt": "Non communiqué. Protocole phare d'Ink, la L2 de Kraken.",
   "alloc": "Part d'INK non publiée",
-  "allocTxt": "Ink confirme que les utilisateurs de Nado sont éligibles à l'airdrop INK (offre fixe de 1 Md). La part réservée à Nado n'est pas publiée, et un token NADO n'est pas confirmé.",
+  "allocTxt": "Aucune source officielle ne relie les points Nado à l'airdrop INK (offre fixe de 1 Md), que Kraken prévoit pour ses clients actifs et les participants de l'écosystème. Aucun token NADO n'est annoncé.",
   "valo": "n.d.",
   "valoTxt": "Pas de valorisation publique pour INK. ≈ 44 M$ de TVL (DefiLlama, 27 nov. 2026).",
-  "pts": "Saison 2 depuis le 22 mai 2026, ouverte sans invitation : points hebdomadaires, pool indexé sur le volume avec un minimum de 300 000 points par semaine.",
+  "pts": "Programme de points terminé : la saison 2 (du 21 mai au 13 nov. 2026, de 300 000 à 950 000 points par semaine selon le volume) a fait sa dernière distribution le 13 nov. Aucune saison 3 annoncée ; les points restent visibles dans l'app.",
   "ppt": null,
   "due": null,
   "dueTxt": "Aucune date pour le TGE d'INK",
   "cost": "Capital de trading et frais",
-  "sum": "DEX à carnet d'ordres (spot, perps, marge unifiée) et protocole phare d'Ink, la L2 de Kraken. Y trader compte pour l'airdrop INK.",
+  "sum": "DEX à carnet d'ordres (spot, perps, marge unifiée) et protocole phare d'Ink, la L2 de Kraken. Son programme de points s'est terminé le 13 nov. 2026, et aucun lien officiel avec l'airdrop INK n'est publié.",
   "todo": [
-   "Bridger vers Ink et trader sur Nado chaque semaine",
-   "Combiner avec Kraken Pro et Tydro, les autres voies d'éligibilité à INK",
-   "Parrainer : l'activité de tes filleuls rapporte des points"
+   "Plus de points à gagner depuis le 13 nov. 2026 : vérifier ton total dans l'app Nado",
+   "Suivre @nadohq et les annonces d'Ink sur INK",
+   "Garder le même wallet"
   ],
   "risks": [
+   "Aucune source officielle ne confirme l'éligibilité des utilisateurs de Nado à INK",
+   "Programme de points terminé : aucune conversion des points annoncée",
    "Pondération entre Nado, Kraken Pro et Tydro non publiée",
    "TGE d'INK sans date : la fenêtre de l'été 2026 évoquée par un conseiller d'Ink est passée",
    "Coût réel = frais + risque de liquidation"
@@ -1651,6 +1704,18 @@
    ]
   ],
   "src": [
+   [
+    "Docs Nado — programme de points terminé le 13 nov. 2026",
+    "https://docs.nado.xyz/incentives-and-rewards/points"
+   ],
+   [
+    "Docs Nado — saison 2 (terminée)",
+    "https://docs.nado.xyz/incentives-and-rewards/points/season-2-live"
+   ],
+   [
+    "Blog Kraken — airdrop INK via Kraken Drops",
+    "https://blog.kraken.com/news/integrating-ink-token"
+   ],
    [
     "KuCoin — lancement de la saison 2",
     "https://www.kucoin.com/news/flash/nado-season-2-launches-with-open-registration-and-upgraded-rewards"
@@ -1741,7 +1806,7 @@
  },
  {
   "id": "onre",
-  "ver": "2026-12-10",
+  "ver": "2026-12-11",
   "n": "OnRe",
   "tk": "—",
   "cat": "Rendement",
@@ -1816,7 +1881,7 @@
  },
  {
   "id": "phygitals",
-  "ver": "2026-12-10",
+  "ver": "2026-12-11",
   "n": "Phygitals",
   "tk": "—",
   "cat": "RWA",
@@ -1837,7 +1902,7 @@
   "allocTxt": "Aucun token officiel : des tickers ont été évoqués ($PHYGTL, $PKMN), sans annonce de lancement.",
   "valo": "n.d.",
   "valoTxt": "Pas de token. Plus de 250 M$ de volume et 520 000 unités vendues (FinanceFeeds, août 2026).",
-  "pts": "Points sur chaque achat, packs comme marketplace (le Rookie Pack à 25 $ rapporte 2 500 points) ; les meilleurs collectionneurs gagnent des lots chaque semaine.",
+  "pts": "Points sur chaque achat, packs comme marketplace (le Rookie Pack à 25 $ rapporte 2 500 points) ; chaque semaine, le top 10 du classement se partage plus de 1 000 $ de bons d'achat de packs.",
   "ppt": null,
   "due": null,
   "dueTxt": "Aucune date",
@@ -1885,12 +1950,16 @@
    [
     "CryptoPriceRanks — marché sur la date du token",
     "https://cryptopriceranks.com/event/will-phygitals-launch-a-token-by-20260727144541111"
+   ],
+   [
+    "Docs Phygitals — classement des collectionneurs",
+    "https://docs.phygitals.com/about-phygitals/cards-on-chain/rank-amongst-top-collectors"
    ]
   ]
  },
  {
   "id": "ondoperps",
-  "ver": "2026-12-09",
+  "ver": "2026-12-11",
   "n": "Ondo Perps",
   "tk": "—",
   "cat": "Perp DEX",
@@ -1919,7 +1988,8 @@
   "risks": [
    "Interdit aux résidents américains et à certaines juridictions",
    "Les points ne donnent droit à aucun token ni paiement garanti",
-   "Méfie-toi des faux portails de claim : un seul lien officiel"
+   "Méfie-toi des faux portails de claim : un seul lien officiel",
+   "Récompenses de la saison 1 non réclamées avant la date limite perdues"
   ],
   "links": [
    [
@@ -1936,6 +2006,10 @@
    ]
   ],
   "src": [
+   [
+    "Blog Ondo Foundation — fin de la saison 1 le 30 nov., claim de trois semaines",
+    "https://blog.ondo.foundation/ondo-perps-points-season-1-ends-november-30/"
+   ],
    [
     "Ondo Perps — points Ondo",
     "https://ondoperps.xyz/blog/earn-ondo-points"
@@ -1956,7 +2030,7 @@
  },
  {
   "id": "bulk",
-  "ver": "2026-12-10",
+  "ver": "2026-12-11",
   "n": "BULK",
   "tk": "BULK",
   "cat": "Perp DEX",
@@ -1986,8 +2060,7 @@
   "todo": [
    "Entrer avec un lien d'invitation : le mainnet est encore sur invitation",
    "Trader chaque semaine : le volume est la principale source d'AURA",
-   "BULKmas : au moins 100 000 $ de volume entre le 5 et le 25 déc. pour une part des 100 000 USDC, versés le 25 déc.",
-   "Détenir du BulkSOL (SOL staké via BULK), qui rapporte aussi des AURA"
+   "BULKmas : au moins 100 000 $ de volume entre le 5 et le 25 déc. pour une part des 100 000 USDC, versés le 25 déc."
   ],
   "risks": [
    "Aucun contrat ni date de TGE : la part de 30 % ne repose que sur des annonces de l'équipe",
@@ -2041,7 +2114,7 @@
  },
  {
   "id": "hibachi",
-  "ver": "2026-12-09",
+  "ver": "2026-12-11",
   "n": "Hibachi",
   "tk": "HEAT ?",
   "cat": "Perp DEX",
@@ -2062,7 +2135,7 @@
   "allocTxt": "Aucun token annoncé par Hibachi : le ticker HEAT ne circule que sur des agrégateurs. Ni allocation ni conversion des points publiées.",
   "valo": "n.d.",
   "valoTxt": "Pas de valorisation publique. Plus de 10 Md$ de volume cumulé depuis le lancement.",
-  "pts": "Programme de points terminé le 8 nov. 2026, après une saison « Playoffs » à 1 M de points par semaine. Des récompenses pourraient encore suivre l'activité de trading ou sur les réseaux, sans engagement.",
+  "pts": "Saison régulière terminée le 30 avr. 2026, puis « Playoffs » à 1 M de points par semaine. Fin du programme le 8 nov. 2026 selon ChainCatcher, sans confirmation de Hibachi : sa documentation décrit encore les points hebdomadaires et annonce des « Postseason Points » sans date.",
   "ppt": null,
   "due": null,
   "dueTxt": "Aucune date de TGE · l'équipe se recentre sur le change (FX) en stablecoins",
@@ -2091,6 +2164,14 @@
   ],
   "src": [
    [
+    "Hibachi (X) — fin de la saison régulière le 30 avr. 2026",
+    "https://x.com/hibachi_xyz/status/2048822266553614631"
+   ],
+   [
+    "Docs Hibachi — points",
+    "https://docs.hibachi.xyz/hibachi-rewards/hibachi-points"
+   ],
+   [
     "ChainCatcher — fin des points le 8 nov.",
     "https://www.chaincatcher.com/en/article/2299221"
    ],
@@ -2106,19 +2187,19 @@
  },
  {
   "id": "perpl",
-  "ver": "2026-12-10",
+  "ver": "2026-12-11",
   "n": "Perpl",
   "tk": "—",
   "cat": "Perp DEX",
   "ch": "Monad",
-  "ring": 3,
-  "st": "Points, sans token",
+  "ring": 4,
+  "st": "Fermeture annoncée",
   "dueS": "Aucune date",
   "sub": [
-   5,
+   1,
    6,
    6,
-   4,
+   1,
    5
   ],
   "fund": 9.25,
@@ -2127,19 +2208,20 @@
   "allocTxt": "Aucun token annoncé : la part future des points n'est pas connue.",
   "valo": "n.d.",
   "valoTxt": "Pas de valorisation publique. ≈ 1,6 M$ déposés (DefiLlama, 9 déc. 2026).",
-  "pts": "Saison 1 depuis le 10 juin 2026 : 50 000 points Perpl par semaine (trading et parrainages ; le coffre PLP comptera à son ouverture), snapshot le mercredi. La campagne Purple Summer, payée en MON, s'est terminée le 18 nov.",
+  "pts": "Saison 1 lancée le 10 juin 2026 : 50 000 points par semaine, snapshot le mercredi. Le 10 déc. 2026, Perpl a annoncé sa fermeture progressive ; le sort des points n'est pas précisé.",
   "ppt": null,
   "due": null,
-  "dueTxt": "Aucune date de TGE ni de fin de saison",
+  "dueTxt": "Fermeture annoncée le 10 déc. 2026 · calendrier non publié",
   "cost": "Capital de trading, frais et gas : chaque ordre est on-chain",
-  "sum": "Le carnet d'ordres de perps entièrement on-chain de Monad, soutenu par Dragonfly. 50 000 points par semaine reviennent aux traders.",
+  "sum": "Le carnet d'ordres de perps entièrement on-chain de Monad, soutenu par Dragonfly. Le 10 déc. 2026, l'équipe a annoncé la fermeture progressive de la plateforme (« wind down »).",
   "todo": [
-   "Déposer sur Monad et trader sur app.perpl.xyz avant le snapshot du mercredi",
-   "Le coffre PLP comptera aussi pour les points dès son ouverture, annoncée « bientôt »",
-   "Couvrir ta position sur un autre perp DEX si tu ne veux pas de risque directionnel",
-   "Parrainer : toi et ton filleul gagnez 5 % de ses points de trading en plus"
+   "Ne plus déposer sur Perpl",
+   "Fermer tes positions et retirer tes fonds",
+   "Suivre @perpltrade pour le calendrier de fermeture et le sort des points"
   ],
   "risks": [
+   "Plateforme en fermeture depuis l'annonce du 10 déc. 2026 : calendrier de retrait non publié",
+   "Sort des points de la saison 1 non précisé",
    "Aucun token annoncé : les points n'ont pas de valeur garantie",
    "L'équipe peut changer les règles et les pondérations à tout moment",
    "Liquidité encore faible"
@@ -2159,6 +2241,10 @@
    ]
   ],
   "src": [
+   [
+    "Perpl (X) — annonce de la fermeture, 10 déc. 2026",
+    "https://x.com/perpltrade/status/2131060345720520971"
+   ],
    [
     "Docs Perpl — points de la saison 1",
     "https://docs.perpl.xyz/exchange/points"
@@ -2183,7 +2269,7 @@
  },
  {
   "id": "txflow",
-  "ver": "2026-12-10",
+  "ver": "2026-12-11",
   "n": "TxFlow",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2259,7 +2345,7 @@
  },
  {
   "id": "ekiden",
-  "ver": "2026-12-10",
+  "ver": "2026-12-11",
   "n": "Ekiden",
   "tk": "—",
   "cat": "Perp DEX",
