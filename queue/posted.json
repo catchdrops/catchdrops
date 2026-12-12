@@ -23,12 +23,17 @@
   "fiche-pacifica-20261211": {
    "tweet": "dry-505ad6479b",
    "at": "2026-12-11T17:57:51Z"
+  },
+  "fiche-reya-20261212": {
+   "tweet": "dry-580b2eea37",
+   "at": "2026-12-12T12:28:23Z"
   }
  },
  "fiche_last": {
   "variational": "2026-12-09",
   "bulk": "2026-12-10",
   "lighter": "2026-12-10",
-  "pacifica": "2026-12-11"
+  "pacifica": "2026-12-11",
+  "reya": "2026-12-12"
  }
 }
