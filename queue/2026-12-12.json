@@ -1,0 +1,42 @@
+[
+ {
+  "id": "fiche-reya-20261212",
+  "type": "fiche",
+  "cat": "auto",
+  "farm": "reya",
+  "text": "📌 Airdrop of the day: Reya Network\n\nFormerly Voltz: an order-book perps DEX on Reya Network, its own chain. Its “based” rollup design is not live yet.\n\nCatchdrops score: 63/100 · tier B\nToken confirmed\n\nAllocation, funding, valuation and farming plan 👇\nhttps://catchdrops.xyz/reya/",
+  "slot": "11:30",
+  "status": "ready",
+  "img": "queue/img/fiche-reya-20261212.png"
+ },
+ {
+  "id": "review-2026-12-12-perpl-calendrier",
+  "type": "review",
+  "cat": "review",
+  "text": "⚠️ Perpl shutdown dates\n\nDec 17: trading and deposits end. Open orders are canceled, positions settle at the last mark price.\nJan 3: the app goes offline.\nJan 31: the recovery page closes.\n\nPerpl never DMs you or asks you to sign anything.\n\nhttps://catchdrops.xyz/perpl/",
+  "img": null,
+  "slot": null,
+  "status": "review_open",
+  "issue": 2
+ },
+ {
+  "id": "review-2026-12-12-predict-claim",
+  "type": "review",
+  "cat": "review",
+  "text": "🎯 $PREDICT is live: the Predict.fun Season 1 airdrop claim opened on Dec 11, 9:00 UTC.\n\nClaim only on predict.fun. No end date has been published.\n\nSeason 2 points are already running.\n\nhttps://catchdrops.xyz/predict/",
+  "img": null,
+  "slot": null,
+  "status": "review_open",
+  "issue": 3
+ },
+ {
+  "id": "review-2026-12-12-variational-inscription",
+  "type": "review",
+  "cat": "review",
+  "text": "📝 Variational: VAR airdrop registration is open in the Omni app until Feb 27, 2027, 00:00 UTC.\n\nRegister before the first deadline (not announced yet) to get VAR at the TGE. Miss the final deadline and the allocation is forfeited.\n\nhttps://catchdrops.xyz/variational/",
+  "img": null,
+  "slot": null,
+  "status": "review_open",
+  "issue": 4
+ }
+]
