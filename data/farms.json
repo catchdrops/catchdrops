@@ -5,31 +5,32 @@
   "tk": "PREDICT",
   "cat": "Prédiction",
   "ch": "—",
-  "ring": 2,
-  "claim": 0,
-  "st": "Saison 2 en cours",
-  "dueS": "Aucune date",
+  "ring": 0,
+  "claim": 1,
+  "st": "Claim saison 1 ouvert · saison 2 en cours",
+  "dueS": "Non datée",
   "fund": null,
   "fundTxt": "Non communiqué.",
   "alloc": "7 % à la saison 1",
-  "allocTxt": "1 Md PREDICT · 70 M (7 %) pour la saison 1, distribués à partir du 18 nov. 2026 · 16 % en circulation au TGE.",
+  "allocTxt": "1 Md PREDICT · 70 M (7 %) pour la saison 1, à réclamer depuis le 11 déc. 2026, 9 h UTC : au choix, 35 % de l'allocation débloqués au TGE, ou 100 % versés chaque mois sur 12 mois · 16 % en circulation au TGE.",
   "valo": "—",
   "valoTxt": "—",
   "pts": "La saison 2 des Predict Points est en cours : points pour la liquidité (ordres limites proches du prix), les positions ouvertes et les prédictions. Aucune allocation ni date de fin annoncée.",
   "ppt": null,
   "due": null,
-  "dueTxt": "Aucune date pour la saison 2",
+  "dueTxt": "Claim de la saison 1 ouvert depuis le 11 déc. 2026, 9 h UTC, sans date de fin publiée · aucune date pour la saison 2",
   "cost": "Variable : liquidité et trading",
-  "sum": "Marché de prédiction sur BNB Chain, partenaire de Binance. La saison 1 a été distribuée en PREDICT à partir du 18 nov. (choix clos le 26 nov.) ; la saison 2 de points a commencé.",
+  "sum": "Marché de prédiction sur BNB Chain, partenaire de Binance. Le TGE de PREDICT et le claim de la saison 1 ont eu lieu le 11 déc. 2026 ; la saison 2 de points est en cours.",
   "todo": [
-   "Option B choisie en saison 1 : suivre le déblocage dans l'app",
+   "Saison 1 : réclamer tes PREDICT sur la page airdrop de predict.fun, ouverte depuis le 11 déc. 2026, 9 h UTC ; sans choix confirmé avant 7 h UTC ce jour-là, c'est le vesting sur 12 mois",
    "Saison 2 : trader et fournir de la liquidité avec des ordres limites ; les règles de récompense ont changé, vérifie-les dans l'app"
   ],
   "risks": [
    "Aucune allocation annoncée pour la saison 2",
    "Marchés de prédiction : tu peux perdre ta mise",
    "Ordres fictifs (spoofing) : les points du trader sont remis à zéro",
-   "Incident du 27 oct. 2026 : ≈ 400 000 USDT transférés sans autorisation depuis les wallets de quelques utilisateurs ; selon l'enquête préliminaire, le site de documentation API, hébergé par un tiers, serait en cause"
+   "Incident du 27 oct. 2026 : ≈ 400 000 USDT transférés sans autorisation depuis les wallets de quelques utilisateurs ; selon l'enquête préliminaire, le site de documentation API, hébergé par un tiers, serait en cause",
+   "Faux sites de claim : ne réclamer que sur predict.fun"
   ],
   "links": [
    [
@@ -43,8 +44,8 @@
     "https://predict.fun/points"
    ],
    [
-    "TechFlow — ouverture du claim de la saison 1",
-    "https://techflowpost.com/en-US/newsletter/144301"
+    "Predict.fun (X) — TGE et claim de la saison 1 le 11 déc. 2026, 9 h UTC",
+    "https://x.com/predictdotfun/status/2130671378827468807"
    ],
    [
     "CoinGabbar — saison 1 et saison 2",
@@ -55,7 +56,7 @@
     "https://x.com/predictdotfun/status/2115089547528950108"
    ]
   ],
-  "ver": "2026-12-11"
+  "ver": "2026-12-12"
  },
  {
   "id": "extended",
@@ -72,7 +73,7 @@
   "alloc": "30 % aux points",
   "allocTxt": "1 Md XTEN · 30 % aux points (100 % débloqué au TGE) · 20 % écosystème · 50 % fondateurs, équipe et investisseurs (lock 12 mois). ≈ 32,9 % en circulation au TGE.",
   "valo": "FDV ≈ 140 M$",
-  "valoTxt": "XTEN ≈ 0,14 $ le 1er déc. 2026 (entre 0,109 et 0,151 $ sur 24 h), soit une FDV de ≈ 140 M$ ; marque de pré-lancement à 0,160 $ le 29 nov.",
+  "valoTxt": "XTEN ≈ 0,14 $ le 1er déc. 2026 (entre 0,109 et 0,151 $ sur 24 h), soit une FDV de ≈ 140 M$ ; marque de pré-lancement à 0,160 $ le 29 nov. L'émetteur a racheté 10 M XTEN (≈ 1,25 M$) du 30 nov. au 9 déc. pour le stake des validateurs ; le reste d'un budget de 7,5 M$ sert à racheter puis brûler des XTEN, au plus tard jusqu'au 30 avr. 2027 (programme discrétionnaire). Circle s'est engagé le 10 déc. à acheter 7,5 M$ de XTEN sur deux ans, par mensualités, bloqués deux ans.",
   "pts": "Programme Xpoints clos le 5 nov. 2026 : ≈ 70 M de points, soit ≈ 4,29 XTEN par point.",
   "ppt": [
    0.47,
@@ -85,7 +86,7 @@
   "sum": "Perp DEX self-custody fondé par d'anciens de Revolut, réglé sur Arc (Circle) depuis le 22 oct. 2026. XTEN est lancé depuis le 30 nov. : 300 M (30 %) vont aux détenteurs de points, débloqués à 100 %.",
   "todo": [
    "Signer les « Community Distribution Terms » dans l'app avant le 31 déc. 2026, 23:59 UTC : sans signature, ta part part au fonds écosystème",
-   "Après la signature, les XTEN arrivent par lots sur ton wallet",
+   "Après la signature, les XTEN arrivent au fil de l'eau sur ton compte Extended",
    "Dans l'UE, pas de spot XTEN sur Extended au lancement (MiCA) : le claim, le staking et les transferts restent possibles",
    "Staking : 7 jours de file d'attente pour en sortir, sans récompenses pendant ce délai"
   ],
@@ -105,6 +106,14 @@
     "https://docs.extended.exchange/xten/airdrop-distribution.md"
    ],
    [
+    "Docs Extended — émetteur, rachats et accord avec Circle",
+    "https://docs.extended.exchange/extended-resources/xten/issuer-and-white-paper"
+   ],
+   [
+    "Docs Extended — staking XTEN",
+    "https://docs.extended.exchange/xten/staking.md"
+   ],
+   [
     "CoinGabbar — lancement du 30 nov. et signature",
     "https://www.coingabbar.com/en/xten-trading-date-staking-user-rewards-league-tiers"
    ],
@@ -122,7 +131,7 @@
    ]
   ],
   "preset": "extended",
-  "ver": "2026-12-10"
+  "ver": "2026-12-12"
  },
  {
   "id": "standx",
@@ -231,7 +240,7 @@
   "cat": "Perp DEX",
   "ch": "Arbitrum",
   "ring": 1,
-  "st": "TGE au T4 2026",
+  "st": "Inscription ouverte · TGE au T4 2026",
   "dueS": "T4 2026",
   "dueApprox": "2026-12-31T23:59:00Z",
   "sub": [
@@ -254,18 +263,20 @@
    58.2
   ],
   "due": null,
-  "dueTxt": "T4 2026 ; le fondateur a redit le 4 nov. viser un lancement avant la fin de l'année",
+  "dueTxt": "T4 2026 ; le fondateur a redit le 4 nov. viser un lancement avant la fin de l'année · inscription à l'airdrop jusqu'au 27 févr. 2027, 00:00 UTC",
   "cost": "Capital de trading ; frais nuls sur Omni",
   "sum": "Perp DEX en RFQ adossé à la liquidité des marchés traditionnels (marchés RWA lancés en 2026). Le seul des cinq premiers perp DEX par open interest à ne pas avoir de token.",
   "todo": [
    "Trader sur Omni, en mainnet public depuis le 11 nov. 2026",
    "Rester actif chaque semaine : 150 000 points sont répartis jusqu'au TGE",
-   "Signer les conditions avant le TGE : il faut au moins 1 point",
+   "S'inscrire et signer les conditions de l'airdrop VAR dans l'app Omni (au moins 1 point) : inscrit avant la première échéance, pas encore annoncée, tu reçois tes VAR au TGE ; ensuite et jusqu'au 27 févr. 2027, 00:00 UTC, plus tard, en une ou plusieurs tranches",
    "Garder le même wallet ; les tokens non réclamés seront brûlés"
   ],
   "risks": [
    "Date exacte non publiée, TGE déjà repoussé du T3 au T4",
-   "La FDV Polymarket date de septembre, avant la baisse des perp DEX (XTEN ≈ 0,2 Md$)"
+   "La FDV Polymarket date de septembre, avant la baisse des perp DEX (XTEN ≈ 0,2 Md$)",
+   "Sans inscription au 27 févr. 2027, 00:00 UTC, l'allocation est perdue",
+   "Inscription interdite notamment aux États-Unis, au Canada, à Taïwan et en Chine continentale ; un KYC peut être demandé"
   ],
   "links": [
    [
@@ -277,6 +288,14 @@
    [
     "Variational — tokenomics de VAR et calendrier du TGE",
     "https://www.variational.io/blog/var-tokenomics-and-tge-timing"
+   ],
+   [
+    "Docs Variational — conditions de l'airdrop VAR (1er déc. 2026)",
+    "https://docs.variational.io/token/airdrop-terms-and-conditions"
+   ],
+   [
+    "Variational (X) — inscription à l'airdrop jusqu'au 27 févr. 2027",
+    "https://x.com/variational_io/status/2127836109665353740"
    ],
    [
     "Variational — série B de 110 M$ à 1,5 Md$",
@@ -300,7 +319,7 @@
    ]
   ],
   "preset": "variational",
-  "ver": "2026-12-11"
+  "ver": "2026-12-12"
  },
  {
   "id": "ethena",
@@ -371,21 +390,21 @@
   "allocTxt": "Programme de points avec Robinhood : pool de 11 M LIT (≈ 26 M$ à 2,34 $). 25 % de l'allocation écosystème restent réservés aux futures saisons.",
   "valo": "LIT ≈ 2,34 $ (FDV ≈ 2,3 Md$)",
   "valoTxt": "LIT ≈ 2,34 $ au 24 nov. 2026 (1 Md de tokens) ; lancé à ≈ 2,3–2,7 $ le 30 déc. 2025. FDV ≈ 4 fois la capitalisation ; ≈ 9,5 fois les revenus annuels à la capitalisation et 37,5 fois à la FDV (Madaba, 29 nov. 2026).",
-  "pts": "Points sur les perps Lighter depuis le 10 août 2026, versés chaque vendredi : x2 via Robinhood Wallet, x1 sur l'app web de Lighter, convertis en LIT depuis le pool de 11 M. Saisons 1 et 2 terminées (≈ 20 LIT par point en déc. 2025).",
+  "pts": "Points sur les perps Lighter depuis le 10 août 2026, versés chaque vendredi et convertis en LIT depuis le pool de 11 M : boost linéaire de x1 à x2 selon la part de ton volume passée par Robinhood Wallet plutôt que par une autre app, et x2,5 sur les points hebdomadaires pour une position couverte. Saisons 1 et 2 terminées (≈ 20 LIT par point en déc. 2025).",
   "ppt": null,
   "due": null,
   "dueTxt": "Programme en cours",
   "cost": "Capital de trading",
   "sum": "Le perp DEX zk qui a distribué 25 % de LIT en décembre 2025. Nouveau programme de points avec Robinhood : le trading via Robinhood Wallet compte double.",
   "todo": [
-   "Trader les perps Lighter depuis Robinhood Wallet (points x2) ou l'app web (x1), si ton pays est éligible",
-   "Staker du LIT (APR initial ≈ 17,8 %)",
+   "Trader les perps Lighter depuis Robinhood Wallet (jusqu'à x2) ou une autre app (x1), si ton pays est éligible",
+   "Staker du LIT (APR fixe de 6 % actuellement, 3 jours d'attente pour retirer)",
    "Ne passer que par lighter.xyz"
   ],
   "risks": [
    "Interdit notamment aux États-Unis, au Royaume-Uni, au Canada, à Singapour, en Suisse et aux Émirats arabes unis",
    "Conversion points → LIT selon les conditions de Lighter",
-   "Fin du blocage des LIT de l'équipe (26 %) et des investisseurs (24 %) le 27 déc. 2026 selon Tokenomist, puis 3 ans de déblocage linéaire : ≈ 61 % d'offre nouvelle sur 12 mois selon Madaba"
+   "Fin du blocage d'un an des LIT de l'équipe (26 %) et des investisseurs (24 %), puis 3 ans de déblocage linéaire ; Lighter ne donne pas de date exacte : 27 déc. 2026 selon Tokenomist, 30 déc. selon Arkham ; ≈ 61 % d'offre nouvelle sur 12 mois selon Madaba"
   ],
   "links": [
    [
@@ -401,6 +420,14 @@
    [
     "Docs Lighter — points sur Robinhood Chain",
     "https://docs.lighter.xyz/programs/lighter-on-robinhood-chain-points"
+   ],
+   [
+    "Docs Lighter — utilité du LIT et staking",
+    "https://docs.lighter.xyz/about-lighter/lit-utility"
+   ],
+   [
+    "Lighter (X) — 1 an de blocage puis 3 ans de déblocage linéaire",
+    "https://x.com/Lighter_xyz/status/2005862687331303804"
    ],
    [
     "Robinhood — pool de 11 M LIT pour Lighter",
@@ -425,9 +452,13 @@
    [
     "Madaba (X) — dilution sur 12 mois",
     "https://x.com/0xMadaba/status/2127038509034663969"
+   ],
+   [
+    "Arkham (X) — déblocage attendu le 30 déc. 2026",
+    "https://x.com/arkham/status/2044349118148149422"
    ]
   ],
-  "ver": "2026-12-10"
+  "ver": "2026-12-12"
  },
  {
   "id": "reya",
@@ -459,7 +490,7 @@
   "sum": "Ex-Voltz : DEX de perps à carnet d'ordres sur Reya Network, sa propre chaîne. Son design de rollup « based » n'est pas encore en service.",
   "todo": [
    "Trader sur Reya DEX (perps et spot)",
-   "Staker de l'USDC dans le pool de liquidité RLP",
+   "Staker de l'USDC dans le pool de liquidité RLP, de préférence en gardant le RLP dans un compte de marge : il rapporte plus de points",
    "Garder des positions ouvertes : elles comptent si tu trades aussi dans la semaine",
    "Parrainer : 10 % des points et des frais de tes filleuls"
   ],
@@ -495,7 +526,7 @@
     "https://mpost.io/reya-labs-raises-10m-in-funding-to-enhance-development-of-trading-optimized-layer-2-reya-network"
    ]
   ],
-  "ver": "2026-12-10"
+  "ver": "2026-12-12"
  },
  {
   "id": "arc",
@@ -562,7 +593,7 @@
     "https://www.kucoin.com/news/flash/circle-releases-arc-white-paper-10-billion-initial-supply-60-allocated-to-ecosystem-mainnet-expected-in-summer-2026"
    ]
   ],
-  "ver": "2026-12-11"
+  "ver": "2026-12-12"
  },
  {
   "id": "opensea",
@@ -628,7 +659,7 @@
     "https://www.datawallet.com/crypto/top-crypto-airdrops"
    ]
   ],
-  "ver": "2026-12-11"
+  "ver": "2026-12-12"
  },
  {
   "id": "ink",
@@ -710,7 +741,7 @@
     "https://tr.tradingview.com/news/the_block:646d7f883094b:0-kraken-incubated-ethereum-l2-ink-rolls-out-tydro-a-white-label-instance-of-aave-v3-that-supports-the-ink-token"
    ]
   ],
-  "ver": "2026-12-11"
+  "ver": "2026-12-12"
  },
  {
   "id": "apyx",
@@ -778,7 +809,7 @@
     "https://cryptorank.io/drophunting/apyx-activity1111"
    ]
   ],
-  "ver": "2026-12-11"
+  "ver": "2026-12-12"
  },
  {
   "id": "edgex",
@@ -802,7 +833,7 @@
   "allocTxt": "1 Md EDGE · 25 % d'airdrop genesis et jusqu'à 5 % de saison pre-TGE, le 31 mars 2026 · points plafonnés à 7,31 M · 5,14 % de l'offre rachetés avec les revenus.",
   "valo": "EDGE ≈ 0,26 $",
   "valoTxt": "Lancé à ≈ 0,66 $ (FDV ≈ 660 M$), ≈ 0,26 $ au 24 nov. 2026.",
-  "pts": "Depuis le TGE : rebates de frais, mystery boxes et campagnes ponctuelles.",
+  "pts": "Depuis le TGE : programme Trade to Earn permanent (une part des frais de trading rendue en USDC et en EDGE bloqués), mystery boxes et campagnes ponctuelles.",
   "ppt": null,
   "due": null,
   "dueTxt": "Campagnes ponctuelles",
@@ -827,6 +858,10 @@
     "https://pro.edgex.exchange/en-US/tokenomics"
    ],
    [
+    "edgeX — Trade to Earn (6 août 2026)",
+    "https://pro.edgex.exchange/en-US/news/article/edgex-trade-to-earn-real-time-rewards"
+   ],
+   [
     "AirdropAlert — revue edgeX",
     "https://airdropalert.com/blogs/edgex-review/"
    ],
@@ -835,7 +870,7 @@
     "https://thedefiant.io/news/defi/amber-group-backed-perp-dex-edgex-to-launch-token-on-march-31"
    ]
   ],
-  "ver": "2026-12-10"
+  "ver": "2026-12-12"
  },
  {
   "id": "paradex",
@@ -897,7 +932,7 @@
     "https://dropstab.com/coins/paradex"
    ]
   ],
-  "ver": "2026-12-11"
+  "ver": "2026-12-12"
  },
  {
   "id": "pacifica",
@@ -1003,11 +1038,12 @@
   "todo": [
    "Trader les perps RWA, surtout pendant les Boost Windows x2",
    "Parrainer",
-   "Pertes sur le vault OLP : le plan de remboursement paie 100 % des pertes jusqu'à 1 000 USDC, à réclamer dans les 90 jours suivant l'ouverture du portail de remboursement"
+   "Pertes sur le vault OLP : remboursement à 100 % en USDC jusqu'à 1 000 USDC, à réclamer dans les 90 jours suivant l'ouverture du portail de remboursement ; au-delà, tu peux choisir dans les 30 jours de ramener ta créance à 1 000 USDC en renonçant au reste"
   ],
   "risks": [
    "Exploit de 23,75 M$ sur le vault OLP le 15 juil. 2026 (infrastructure off-chain compromise) ; trading rouvert le 23 juil.",
-   "Aucun token confirmé"
+   "Aucun token confirmé",
+   "Remboursement des pertes OLP au-delà de 1 000 USDC : montant et calendrier non garantis"
   ],
   "links": [
    [
@@ -1046,7 +1082,7 @@
    ]
   ],
   "preset": "ostium",
-  "ver": "2026-12-11"
+  "ver": "2026-12-12"
  },
  {
   "id": "symbiotic",
@@ -1104,7 +1140,7 @@
     "https://docs.symbiotic.fi/points-season2"
    ]
   ],
-  "ver": "2026-12-11"
+  "ver": "2026-12-12"
  },
  {
   "id": "hyperevm",
@@ -1131,7 +1167,7 @@
   "pts": "La documentation ne décrit aucune phase de points après novembre 2024 ; les apps HyperEVM ont leurs propres programmes.",
   "ppt": null,
   "due": null,
-  "dueTxt": "Aucune date · l'équipe débloque chaque mois (≈ 14,2 M HYPE le 29 nov.)",
+  "dueTxt": "Aucune date · déblocages mensuels de l'équipe",
   "cost": "Variable",
   "sum": "Aucun deuxième airdrop HYPE n'est annoncé. Le jeu se joue sur l'écosystème : Elysium, la L2 de Kinetiq avec HYPE comme gas, est en mainnet depuis le 9 nov. 2026.",
   "todo": [
@@ -1163,15 +1199,15 @@
     "https://en.coin-turk.com/?p=257495"
    ],
    [
-    "AirdropAlert — lancement d'Elysium",
-    "https://airdropalert.com/blogs/hype-elysium-launch/"
+    "Kinetiq — mainnet public d'Elysium (9 nov. 2026)",
+    "https://kinetiq.xyz/blog/elysium-public-mainnet-is-live"
    ],
    [
     "Madaba (X) — dilution sur 12 mois",
     "https://x.com/0xMadaba/status/2127038509034663969"
    ]
   ],
-  "ver": "2026-12-11"
+  "ver": "2026-12-12"
  },
  {
   "id": "polymarket",
@@ -1239,7 +1275,7 @@
     "https://www.theblock.co/post/376048/polymarket-cmo-confirms-poly-token-airdrop-plans"
    ]
   ],
-  "ver": "2026-12-11"
+  "ver": "2026-12-12"
  },
  {
   "id": "base",
@@ -1298,7 +1334,7 @@
     "https://www.base.org/blog"
    ]
   ],
-  "ver": "2026-12-11"
+  "ver": "2026-12-12"
  },
  {
   "id": "metamask",
@@ -1357,7 +1393,7 @@
     "https://blockvar.com/en/opportunities/metamask-rewards/"
    ]
   ],
-  "ver": "2026-12-11"
+  "ver": "2026-12-12"
  },
  {
   "id": "risex",
@@ -1433,7 +1469,7 @@
  },
  {
   "id": "arcus",
-  "ver": "2026-12-11",
+  "ver": "2026-12-12",
   "n": "Arcus",
   "tk": "—",
   "cat": "Perp DEX",
@@ -1463,7 +1499,7 @@
   "todo": [
    "Bridger de l'USDC vers Robinhood Chain et trader actions tokenisées et perps",
    "Garder des dépôts sur la plateforme : ils rapportent aussi des points",
-   "Compétition RWA jusqu'au 21 déc., 23:59 UTC : au moins 100 000 $ de volume taker sur les perps RWA pour viser 20 000 $ en USDG et 20 000 points (hors États-Unis, Canada et Royaume-Uni)",
+   "Compétition RWA jusqu'au 21 déc., 23:59 UTC : au moins 100 000 $ de volume taker sur les perps RWA pour entrer au classement PnL (top 10) ou volume (top 5) ; les 15 gagnants se partagent 20 000 $ en USDG et 20 000 points, un seul prix par trader, versement prévu le 30 déc. (hors États-Unis, Canada et Royaume-Uni)",
    "Vérifier tes points après la distribution du mercredi"
   ],
   "risks": [
@@ -1511,7 +1547,7 @@
  },
  {
   "id": "metric",
-  "ver": "2026-12-10",
+  "ver": "2026-12-12",
   "n": "Metric",
   "tk": "—",
   "cat": "DEX spot",
@@ -1536,12 +1572,12 @@
   "ppt": null,
   "due": null,
   "dueTxt": "Aucune date",
-  "cost": "Capital et frais de swap",
-  "sum": "DEX à prix d'oracle pour actions tokenisées, RWA et crypto, ouvert au public depuis le 15 oct. 2026 et déployé sur onze réseaux.",
+  "cost": "Capital et gas : aucun frais de trading, le spread est inclus dans le prix",
+  "sum": "DEX à prix d'oracle pour actions tokenisées, RWA et crypto, ouvert au public depuis le 15 oct. 2026 : actif sur Ethereum, BNB Chain et Robinhood Chain, avec des contrats sur huit autres réseaux.",
   "todo": [
    "Utiliser Metric chaque semaine et suivre les critères publiés dans sa documentation",
    "Suivre le décompte hebdomadaire des points",
-   "Commencer par un réseau où le gas coûte peu"
+   "Commencer par un réseau où le gas coûte peu, parmi les trois ouverts au public : Ethereum, BNB Chain et Robinhood Chain"
   ],
   "risks": [
    "Aucun token annoncé",
@@ -1564,6 +1600,14 @@
     "https://docs.metric.xyz/use-metric/points.md"
    ],
    [
+    "Docs Metric — aucun frais de trading",
+    "https://docs.metric.xyz/use-metric/fees.md"
+   ],
+   [
+    "Docs Metric — réseaux en service",
+    "https://docs.metric.xyz/reference/supported-chains-and-deployments.md"
+   ],
+   [
     "Airdrops.io — Metric",
     "https://airdrops.io/metric/"
    ],
@@ -1579,7 +1623,7 @@
  },
  {
   "id": "decibel",
-  "ver": "2026-12-11",
+  "ver": "2026-12-12",
   "n": "Decibel",
   "tk": "—",
   "cat": "Perp DEX",
@@ -1654,7 +1698,7 @@
  },
  {
   "id": "nado",
-  "ver": "2026-12-11",
+  "ver": "2026-12-12",
   "n": "Nado",
   "tk": "INK",
   "cat": "Perp DEX",
@@ -1766,6 +1810,7 @@
   "todo": [
    "Relier ton wallet Solana sur xstocks.fi/points pour le bonus de 20 %",
    "Détenir des xStocks (SPYx, QQQx…) dans ce wallet",
+   "Détenir ou trader des xStocks sur Kraken ne rapporte pas de xPoints pour l'instant : garde-les dans ton wallet",
    "Monter en multiplicateur : prêt sur Kamino, puis liquidité sur Raydium, Orca ou Byreal",
    "Garder une activité régulière pour le xBoost"
   ],
@@ -1792,7 +1837,7 @@
    ],
    [
     "Kraken — FAQ des xPoints",
-    "https://support.kraken.com/in/articles/xstocks-points-program-faq"
+    "https://support.kraken.com/articles/xstocks-points-program-faq"
    ],
    [
     "Airdrops.io — xStocks",
@@ -1806,7 +1851,7 @@
  },
  {
   "id": "onre",
-  "ver": "2026-12-11",
+  "ver": "2026-12-12",
   "n": "OnRe",
   "tk": "—",
   "cat": "Rendement",
@@ -1827,7 +1872,7 @@
   "allocTxt": "Aucun token ni airdrop annoncés : les points ne promettent rien pour l'instant.",
   "valo": "n.d.",
   "valoTxt": "Pas de token. L'ONyc vaut ≈ 1,17 $ fin novembre 2026 et rapporte ≈ 11 % par an (Hidden Upside Radar, semaine 48).",
-  "pts": "OnRe Points depuis le 11 sept. 2025 : 1 point par ONyc et par jour, multiplié selon l'usage, de x1 (détention) à x6 (boucles à levier).",
+  "pts": "OnRe Points depuis le 11 sept. 2025 : 1 point par ONyc et par jour, multiplié selon l'usage, de x1 (détention) à x6 (boucles à levier). Jusqu'au 14 janv. 2027, x10 sur Pendle (Ethereum) pour les YT-ONyc et la liquidité.",
   "ppt": null,
   "due": null,
   "dueTxt": "Aucune date",
@@ -1836,6 +1881,7 @@
   "todo": [
    "Obtenir de l'ONyc sur l'app OnRe ou sur un DEX (Solana, ou Uniswap sur Ethereum)",
    "Choisir son multiplicateur : détention x1, liquidité x2, prêt et coffres x3 à x4, yield tokens (YT) x5, boucles à levier x6",
+   "Sur Ethereum : YT-ONyc ou liquidité ONyc sur Pendle, x10 points jusqu'au 14 janv. 2027",
    "Boucles Kamino ONyc/USDC ou ONyc/USDG pour aller plus haut, en surveillant la liquidation",
    "Suivre ses points dans l'app OnRe",
    "Parrainage : 10 % des points du filleul pour toi, 5 % de bonus pour lui, dès 100 ONyc détenus"
@@ -1844,7 +1890,7 @@
    "Aucun token annoncé",
    "Risque de réassurance : un sinistre majeur peut faire baisser l'ONyc",
    "Levier : liquidation possible dans les boucles",
-   "Risque des protocoles partenaires (Kamino, Exponent…)"
+   "Risque des protocoles partenaires (Kamino, Exponent, Pendle…)"
   ],
   "links": [
    [
@@ -1860,6 +1906,10 @@
    [
     "OnRe — lancement sur Ethereum (7 déc. 2026)",
     "https://www.onre.finance/blog/onyc-launches-on-ethereum-scaling-the-market-for-reinsurance-capital"
+   ],
+   [
+    "OnRe — ONyc sur Pendle, points x10 jusqu'au 14 janv. 2027",
+    "https://www.onre.finance/blog/onyc-launches-on-pendle-expanding-ethereums-reinsurance-yield-market"
    ],
    [
     "OnRe — programme de points",
@@ -2030,7 +2080,7 @@
  },
  {
   "id": "bulk",
-  "ver": "2026-12-11",
+  "ver": "2026-12-12",
   "n": "BULK",
   "tk": "BULK",
   "cat": "Perp DEX",
@@ -2114,7 +2164,7 @@
  },
  {
   "id": "hibachi",
-  "ver": "2026-12-11",
+  "ver": "2026-12-12",
   "n": "Hibachi",
   "tk": "HEAT ?",
   "cat": "Perp DEX",
@@ -2187,14 +2237,14 @@
  },
  {
   "id": "perpl",
-  "ver": "2026-12-11",
+  "ver": "2026-12-12",
   "n": "Perpl",
   "tk": "—",
   "cat": "Perp DEX",
   "ch": "Monad",
   "ring": 4,
   "st": "Fermeture annoncée",
-  "dueS": "Aucune date",
+  "dueS": "17 déc.",
   "sub": [
    1,
    6,
@@ -2211,16 +2261,18 @@
   "pts": "Saison 1 lancée le 10 juin 2026 : 50 000 points par semaine, snapshot le mercredi. Le 10 déc. 2026, Perpl a annoncé sa fermeture progressive ; le sort des points n'est pas précisé.",
   "ppt": null,
   "due": null,
-  "dueTxt": "Fermeture annoncée le 10 déc. 2026 · calendrier non publié",
+  "dueTxt": "Fin du trading et des dépôts le 17 déc. 2026 · app fermée le 3 janv. 2027 · retraits via la page de récupération jusqu'au 31 janv. 2027",
   "cost": "Capital de trading, frais et gas : chaque ordre est on-chain",
-  "sum": "Le carnet d'ordres de perps entièrement on-chain de Monad, soutenu par Dragonfly. Le 10 déc. 2026, l'équipe a annoncé la fermeture progressive de la plateforme (« wind down »).",
+  "sum": "Le carnet d'ordres de perps entièrement on-chain de Monad, soutenu par Dragonfly. Le 10 déc. 2026, l'équipe a annoncé la fermeture progressive de la plateforme (« wind down ») : fin du trading le 17 déc., retraits possibles jusqu'au 31 janv. 2027.",
   "todo": [
    "Ne plus déposer sur Perpl",
-   "Fermer tes positions et retirer tes fonds",
-   "Suivre @perpltrade pour le calendrier de fermeture et le sort des points"
+   "Fermer tes positions avant la fin du trading, le 17 déc. 2026 : les ordres ouverts seront annulés et les positions restantes soldées au dernier prix mark",
+   "Retirer tes fonds sur app.perpl.xyz avant le 3 janv. 2027, puis uniquement via recovery.perpl.xyz jusqu'au 31 janv. 2027",
+   "Suivre @perpltrade pour le sort des points"
   ],
   "risks": [
-   "Plateforme en fermeture depuis l'annonce du 10 déc. 2026 : calendrier de retrait non publié",
+   "Plateforme en fermeture : trading arrêté le 17 déc. 2026, page de récupération fermée le 31 janv. 2027",
+   "Perpl n'écrit jamais en message privé et ne demande aucune signature pour migrer ou réclamer des fonds : méfie-toi des faux sites de récupération",
    "Sort des points de la saison 1 non précisé",
    "Aucun token annoncé : les points n'ont pas de valeur garantie",
    "L'équipe peut changer les règles et les pondérations à tout moment",
@@ -2236,6 +2288,10 @@
     "https://app.perpl.xyz"
    ],
    [
+    "Page de récupération",
+    "https://recovery.perpl.xyz"
+   ],
+   [
     "X : @perpltrade",
     "https://x.com/perpltrade"
    ]
@@ -2244,6 +2300,18 @@
    [
     "Perpl (X) — annonce de la fermeture, 10 déc. 2026",
     "https://x.com/perpltrade/status/2131060345720520971"
+   ],
+   [
+    "Docs Perpl — Rescue Mode (recovery.perpl.xyz)",
+    "https://docs.perpl.xyz/exchange/rescue-ui.md"
+   ],
+   [
+    "The Defiant — fin du trading le 17 déc.",
+    "https://thedefiant.io/news/defi/monad-perps-exchange-perpl-to-end-trading-dec-17"
+   ],
+   [
+    "DeFi Prime — calendrier de fermeture et de retrait",
+    "https://defiprime.com/perpl-shutdown-withdrawal-deadlines"
    ],
    [
     "Docs Perpl — points de la saison 1",
@@ -2345,7 +2413,7 @@
  },
  {
   "id": "ekiden",
-  "ver": "2026-12-11",
+  "ver": "2026-12-12",
   "n": "Ekiden",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2477,7 +2545,7 @@
     "https://www.rootdata.com/projects/detail/inteltrade?k=MjYxNzI%3D"
    ]
   ],
-  "ver": "2026-12-11"
+  "ver": "2026-12-12"
  },
  {
   "id": "42space",
@@ -2501,7 +2569,7 @@
   "allocTxt": "Ni token ni allocation annoncés : les 42 Points ne donnent aucun droit garanti.",
   "valo": "—",
   "valoTxt": "Aucune valorisation publiée.",
-  "pts": "42 Points distribués chaque semaine, du jeudi 00:00 au mercredi 23:59 UTC : le volume de trading compte le plus (achats et ventes, gagnants ou perdants), puis les positions gardées jusqu'au règlement du marché. Des bonus se cumulent (mindshare, activité des filleuls…) et 15 % des points de la semaine vont au pool bonus Blitz.",
+  "pts": "42 Points distribués chaque semaine, du jeudi 00:00 au mercredi 23:59 UTC : le volume de trading compte le plus (achats et ventes, gagnants ou perdants), puis les positions gardées jusqu'au règlement du marché. Des bonus se cumulent (mindshare, activité des filleuls…) et 15 % des points de la semaine vont au pool bonus Blitz. Depuis le 8 déc. 2026, 10 % des 42 Points de la semaine vont aussi aux 300 Agentic Passes les mieux classés : chaque trade éligible rapporte de la Charge, à dépenser pour « Empower » un pass.",
   "ppt": null,
   "due": null,
   "dueTxt": "Aucune date",
@@ -2543,10 +2611,14 @@
     "https://www.42.space/"
    ],
    [
+    "42 (X) — lancement d'Empower, 8 déc. 2026",
+    "https://x.com/42space/status/2130177767404896763"
+   ],
+   [
     "Crypto Briefing — Binance Wallet lance Event Rush, propulsé par 42.space",
     "https://cryptobriefing.com/binance-wallet-debuts-event-rush-dapp-on-chain-sports-news-trading/"
    ]
   ],
-  "ver": "2026-12-11"
+  "ver": "2026-12-12"
  }
 ]

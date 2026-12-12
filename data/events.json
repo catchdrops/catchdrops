@@ -2,12 +2,16 @@
 {"d": "2026-12-08T00:00:00Z", "n": "Saturn", "t": "Snapshot des Orbital Points, saison 2", "x": "Selon Cryptolaxy, relayé par Bittime", "k": "snap", "dateOnly": 1},
 {"d": "2026-12-10T00:00:00Z", "n": "Velvet Capital", "t": "Snapshot des Gems, epoch 13", "x": "Selon Cryptolaxy, relayé par Bittime", "k": "snap", "dateOnly": 1},
 {"d": "2026-12-15T00:00:00Z", "n": "Abstract", "t": "Arrêt du réseau", "x": "Retire tes fonds avant cette date via le Migration Hub (migrate.abs.xyz) ou le bridge natif ; un retrait vers Ethereum peut prendre jusqu'à 24 h", "k": "warn", "dateOnly": 1},
-{"d": "2026-12-21T23:59:00Z", "n": "Arcus", "t": "Fin de la compétition RWA", "x": "20 000 $ en USDG et 20 000 points ; au moins 100 000 $ de volume taker sur les perps RWA", "p": "arcus", "k": "snap"},
+{"d": "2026-12-17T00:00:00Z", "n": "Perpl", "t": "Fin du trading et des dépôts", "x": "Ordres annulés et positions soldées au dernier prix mark : ferme tes positions et retire tes fonds", "p": "perpl", "k": "warn", "dateOnly": 1},
+{"d": "2026-12-21T23:59:00Z", "n": "Arcus", "t": "Fin de la compétition RWA", "x": "15 gagnants se partagent 20 000 $ en USDG et 20 000 points ; au moins 100 000 $ de volume taker sur les perps RWA ; versement prévu le 30 déc.", "p": "arcus", "k": "snap"},
 {"d": "2026-12-25T00:00:00Z", "n": "BULK", "t": "Fin de BULKmas et versement des 100 000 USDC", "x": "Au prorata des AURA de trading gagnés depuis le 5 déc. ; au moins 100 000 $ de volume", "p": "bulk", "k": "snap", "dateOnly": 1},
-{"d": "2026-12-27T00:00:00Z", "n": "Lighter", "t": "Fin du blocage des LIT de l'équipe et des investisseurs", "x": "Selon Tokenomist : 50 % de l'offre, débloqués ensuite sur 3 ans", "p": "lighter", "k": "warn", "dateOnly": 1},
+{"d": "2026-12-27T00:00:00Z", "n": "Lighter", "t": "Fin du blocage des LIT de l'équipe et des investisseurs", "x": "Date selon Tokenomist (30 déc. selon Arkham ; Lighter n'a pas publié de date exacte) : 50 % de l'offre, débloqués ensuite sur 3 ans", "p": "lighter", "k": "warn", "dateOnly": 1},
 {"d": "2026-12-28T13:30:00Z", "n": "Ondo Perps", "t": "Fin du claim de la saison 1", "x": "Uniquement via le portail de l'Ondo Foundation ; versement le 7 janv. 2027", "p": "ondoperps", "k": "claim"},
 {"d": "2026-12-31T08:00:00Z", "n": "StandX", "t": "Fin du claim DUSD", "x": "Les montants non réclamés sont perdus", "p": "standx", "k": "claim"},
 {"d": "2026-12-31T23:59:00Z", "n": "Extended", "t": "Fin de la signature des conditions", "x": "Après le TGE, les XTEN sont envoyés au fil des signatures", "p": "extended", "k": "claim"},
 {"d": "2026-12-31T23:59:00Z", "n": "Variational", "t": "TGE de VAR attendu (T4 2026)", "x": "Date exacte non publiée ; le fondateur vise toujours la fin de l'année", "p": "variational", "k": "tge", "approx": 1},
-{"d": "2027-01-22T00:00:00Z", "n": "Grass", "t": "Fin du claim du Stage 2 (USDC)", "x": "Partage de bande passante d'octobre 2024 à juin 2026", "p": "grass", "k": "claim", "dateOnly": 1}
+{"d": "2027-01-03T00:00:00Z", "n": "Perpl", "t": "Fermeture de l'app", "x": "Ensuite, les retraits ne passent plus que par recovery.perpl.xyz", "p": "perpl", "k": "warn", "dateOnly": 1},
+{"d": "2027-01-22T00:00:00Z", "n": "Grass", "t": "Fin du claim du Stage 2 (USDC)", "x": "Partage de bande passante d'octobre 2024 à juin 2026", "p": "grass", "k": "claim", "dateOnly": 1},
+{"d": "2027-01-31T00:00:00Z", "n": "Perpl", "t": "Fermeture de la page de récupération", "x": "Dernier délai pour retirer tes fonds via recovery.perpl.xyz", "p": "perpl", "k": "warn", "dateOnly": 1},
+{"d": "2027-02-27T00:00:00Z", "n": "Variational", "t": "Fin de l'inscription à l'airdrop VAR", "x": "Inscription et signature des conditions dans l'app Omni ; sans inscription, l'allocation est perdue", "p": "variational", "k": "claim"}
 ]
