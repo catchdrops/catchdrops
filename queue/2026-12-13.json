@@ -26,7 +26,8 @@
   "cat": "auto",
   "text": "⏰ In 36h: Network shutdown (Abstract)\n\nWithdraw your funds before this date via the Migration Hub (migrate.abs.xyz) or the native bridge; a withdrawal to Ethereum can take up to 24h\n\nFull details on catchdrops 👇\nhttps://catchdrops.xyz/",
   "slot": "19:30",
-  "status": "ready",
-  "img": "queue/img/cd-2026-12-15-abstract.png"
+  "status": "posted",
+  "img": "queue/img/cd-2026-12-15-abstract.png",
+  "tweet": "dry-a45cb9eb52"
  }
 ]
