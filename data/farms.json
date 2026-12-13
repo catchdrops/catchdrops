@@ -56,7 +56,7 @@
     "https://x.com/predictdotfun/status/2115089547528950108"
    ]
   ],
-  "ver": "2026-12-12"
+  "ver": "2026-12-13"
  },
  {
   "id": "extended",
@@ -131,7 +131,7 @@
    ]
   ],
   "preset": "extended",
-  "ver": "2026-12-12"
+  "ver": "2026-12-13"
  },
  {
   "id": "standx",
@@ -158,11 +158,11 @@
   "todo": [
    "Réclamer ton DUSD avant le 31 déc. 2026, 08:00 UTC",
    "Fermer tes positions avant le 15 janv. 2027 : celles qui restent seront fermées d'office",
-   "Retirer tes fonds ou demander le rachat du DUSD avant le 31 janv. 2027"
+   "Retirer tes fonds ou demander le rachat du DUSD avant le 31 janv. 2027 : un rachat demandé est bloqué 7 jours et ne peut plus être annulé"
   ],
   "risks": [
    "Montants non réclamés perdus",
-   "Plateforme en fermeture : plus de rendement ni de nouveaux dépôts depuis le 15 oct. 2026"
+   "Plateforme en fermeture : plus de rendement depuis le 15 oct. 2026, trading en réduction seule depuis le 20 oct."
   ],
   "links": [
    [
@@ -176,14 +176,23 @@
     "https://crypto.news/standx-to-shut-down-perpetual-futures-exchange-cancels-planned-token-launch/"
    ],
    [
-    "Bittime — airdrops de novembre 2026",
-    "https://www.bittime.com/en/blog/airdrop-november-2026"
+    "StandX — avis de fermeture sur le site officiel",
+    "https://standx.com/"
    ],
    [
-    "CoinStats — échéances de la semaine 46",
-    "https://coinstats.app/news/30f8939d3ff646cacea7f5f367723cc2827a6d9f9d2a4d9607f99fac93be6c32_The-most-profitable-crypto-airdrops-of-the-week-week-46-deadlines/"
+    "Docs StandX — rachat du DUSD (7 jours de blocage)",
+    "https://docs.standx.com/docs/dusd-solutions/redeeming-dusd"
+   ],
+   [
+    "AMBCrypto — calendrier de fermeture de StandX",
+    "https://ambcrypto.com/standx-founded-by-ex-binance-futures-head-announces-shutdown-details/"
+   ],
+   [
+    "Coinranking — claim jusqu'au 31 déc., 08:00 UTC",
+    "https://coinranking.com/news/standx-opens-dusd-airdrop-claims-until-december-31-cancels"
    ]
-  ]
+  ],
+  "ver": "2026-12-13"
  },
  {
   "id": "grass",
@@ -227,11 +236,15 @@
     "https://www.grass.io/learn/how-your-stage-2-rewards-allocation-works/"
    ],
    [
+    "Grass (X) — ouverture des claims du Stage 2",
+    "https://x.com/grass/status/2080076856049737884"
+   ],
+   [
     "Bitrue — airdrops d'octobre 2026",
     "https://www.bitrue.com/blog/best-airdrop-october"
    ]
   ],
-  "ver": "2026-12-11"
+  "ver": "2026-12-13"
  },
  {
   "id": "variational",
@@ -319,7 +332,7 @@
    ]
   ],
   "preset": "variational",
-  "ver": "2026-12-12"
+  "ver": "2026-12-13"
  },
  {
   "id": "ethena",
@@ -358,15 +371,19 @@
   ],
   "src": [
    [
-    "Airdrop.promo — fin de la saison 6",
-    "https://airdrop.promo/airdrops/ethena/"
+    "Ethena (X) — plus aucune incitation en tokens après le 30 sept. 2026",
+    "https://x.com/ethena/status/2103758327142641925"
+   ],
+   [
+    "Crypto Briefing — fin des incitations en ENA pour l'USDe",
+    "https://cryptobriefing.com/ethena-ends-usde-token-incentives/"
    ],
    [
     "KuCoin — claim de la saison 5",
     "https://www.kucoin.com/blog/how-to-claim-ethena-season-5-airdrop"
    ]
   ],
-  "ver": "2026-12-08"
+  "ver": "2026-12-13"
  },
  {
   "id": "lighter",
@@ -458,7 +475,7 @@
     "https://x.com/arkham/status/2044349118148149422"
    ]
   ],
-  "ver": "2026-12-12"
+  "ver": "2026-12-13"
  },
  {
   "id": "reya",
@@ -526,7 +543,7 @@
     "https://mpost.io/reya-labs-raises-10m-in-funding-to-enhance-development-of-trading-optimized-layer-2-reya-network"
    ]
   ],
-  "ver": "2026-12-12"
+  "ver": "2026-12-13"
  },
  {
   "id": "arc",
@@ -593,7 +610,7 @@
     "https://www.kucoin.com/news/flash/circle-releases-arc-white-paper-10-billion-initial-supply-60-allocated-to-ecosystem-mainnet-expected-in-summer-2026"
    ]
   ],
-  "ver": "2026-12-12"
+  "ver": "2026-12-13"
  },
  {
   "id": "opensea",
@@ -659,7 +676,7 @@
     "https://www.datawallet.com/crypto/top-crypto-airdrops"
    ]
   ],
-  "ver": "2026-12-12"
+  "ver": "2026-12-13"
  },
  {
   "id": "ink",
@@ -694,7 +711,7 @@
    "Rester actif sur Ink (Nado, Tydro) : Kraken prévoit l'airdrop INK pour ses clients actifs et les participants de l'écosystème, sans règle publiée"
   ],
   "risks": [
-   "Saison 1 indisponible au Royaume-Uni",
+   "Ink Points indisponibles au Royaume-Uni",
    "Points sans valeur garantie"
   ],
   "links": [
@@ -725,6 +742,10 @@
     "https://support.kraken.com/articles/ink-points"
    ],
    [
+    "Blog Kraken — Ink Points, indisponibles au Royaume-Uni (13 avr. 2026)",
+    "https://blog.kraken.com/product/pro/introducing-ink-points"
+   ],
+   [
     "Eco — Ink Points expliqués",
     "https://eco.com/support/en/articles/15210565-kraken-ink-points-explained-2026-how-to-earn-and-redeem"
    ],
@@ -741,7 +762,7 @@
     "https://tr.tradingview.com/news/the_block:646d7f883094b:0-kraken-incubated-ethereum-l2-ink-rolls-out-tydro-a-white-label-instance-of-aave-v3-that-supports-the-ink-token"
    ]
   ],
-  "ver": "2026-12-12"
+  "ver": "2026-12-13"
  },
  {
   "id": "apyx",
@@ -809,7 +830,7 @@
     "https://cryptorank.io/drophunting/apyx-activity1111"
    ]
   ],
-  "ver": "2026-12-12"
+  "ver": "2026-12-13"
  },
  {
   "id": "edgex",
@@ -831,8 +852,8 @@
   "fundTxt": "Incubé par Amber Group ; tour stratégique en février 2026 avec Circle Ventures.",
   "alloc": "Genesis 25 % distribué",
   "allocTxt": "1 Md EDGE · 25 % d'airdrop genesis et jusqu'à 5 % de saison pre-TGE, le 31 mars 2026 · points plafonnés à 7,31 M · 5,14 % de l'offre rachetés avec les revenus.",
-  "valo": "EDGE ≈ 0,26 $",
-  "valoTxt": "Lancé à ≈ 0,66 $ (FDV ≈ 660 M$), ≈ 0,26 $ au 24 nov. 2026.",
+  "valo": "EDGE ≈ 0,17 $",
+  "valoTxt": "Lancé à ≈ 0,66 $ (FDV ≈ 660 M$), ≈ 0,17 $ le 13 déc. 2026 (CoinGecko).",
   "pts": "Depuis le TGE : programme Trade to Earn permanent (une part des frais de trading rendue en USDC et en EDGE bloqués), mystery boxes et campagnes ponctuelles.",
   "ppt": null,
   "due": null,
@@ -844,7 +865,7 @@
   ],
   "risks": [
    "Controverse sur la distribution en avril 2026",
-   "Token −60 % depuis le lancement"
+   "Token ≈ −74 % depuis le lancement"
   ],
   "links": [
    [
@@ -862,6 +883,10 @@
     "https://pro.edgex.exchange/en-US/news/article/edgex-trade-to-earn-real-time-rewards"
    ],
    [
+    "CoinGecko — cours d'EDGE",
+    "https://www.coingecko.com/en/coins/edgex"
+   ],
+   [
     "AirdropAlert — revue edgeX",
     "https://airdropalert.com/blogs/edgex-review/"
    ],
@@ -870,7 +895,7 @@
     "https://thedefiant.io/news/defi/amber-group-backed-perp-dex-edgex-to-launch-token-on-march-31"
    ]
   ],
-  "ver": "2026-12-12"
+  "ver": "2026-12-13"
  },
  {
   "id": "paradex",
@@ -892,8 +917,8 @@
   "fundTxt": "Non repris ici.",
   "alloc": "Genesis 25 % distribué",
   "allocTxt": "25 % de DIME aux détenteurs de XP le 5 mars 2026, dont 20 % pour la saison 2. La saison 3 continue.",
-  "valo": "DIME ≈ 0,01 $ (FDV ≈ 10–12 M$)",
-  "valoTxt": "FDV ≈ 43 M$ au lancement, plus haut à 0,072 $, ≈ 0,010–0,012 $ ensuite (1 Md de tokens).",
+  "valo": "DIME ≈ 0,017 $ (FDV ≈ 17 M$)",
+  "valoTxt": "FDV ≈ 43 M$ au lancement, plus haut à 0,072 $, ≈ 0,010–0,012 $ ensuite, ≈ 0,017 $ le 13 déc. 2026 selon CoinGecko (1 Md de tokens).",
   "pts": "XP saison 3 depuis le 1er fév. 2026, sans date de fin : 4 M d'XP répartis chaque mercredi pour le trading (spot, perps RWA, options), la liquidité et la participation à la communauté.",
   "ppt": null,
   "due": null,
@@ -905,7 +930,7 @@
    "Comparer avec les perp DEX encore sans token"
   ],
   "risks": [
-   "DIME −85 % depuis son plus haut",
+   "DIME ≈ −76 % depuis son plus haut",
    "Liquidité faible"
   ],
   "links": [
@@ -930,9 +955,13 @@
    [
     "DropsTab — prix DIME",
     "https://dropstab.com/coins/paradex"
+   ],
+   [
+    "CoinGecko — cours du DIME",
+    "https://www.coingecko.com/en/coins/paradex"
    ]
   ],
-  "ver": "2026-12-12"
+  "ver": "2026-12-13"
  },
  {
   "id": "pacifica",
@@ -965,7 +994,7 @@
   "todo": [
    "Déposer de l'USDC et trader régulièrement",
    "Préférer la constance au volume artificiel : auto-trading et sybils exclus",
-   "Le parrainage se débloque après 10 000 $ de volume cumulé",
+   "Le parrainage se débloque après 10 000 $ de volume cumulé : 10 % des points de tes filleuls te reviennent, et eux gagnent 5 % de points en plus",
    "Suivre le snapshot hebdomadaire du jeudi",
    "Calendrier de l'Avent jusqu'au 25 déc. : une récompense par jour en restant actif sur les perps, le spot, Print et Neptune"
   ],
@@ -985,6 +1014,10 @@
     "https://docs.pacifica.fi/programs/points-program"
    ],
    [
+    "Pacifica — parrainage",
+    "https://pacifica.gitbook.io/docs/referral-and-affiliate-program"
+   ],
+   [
     "Pacifica — événements (calendrier de l'Avent)",
     "https://app.pacifica.fi/events"
    ],
@@ -1001,7 +1034,7 @@
     "https://defillama.com/protocol/pacifica"
    ]
   ],
-  "ver": "2026-12-11"
+  "ver": "2026-12-13"
  },
  {
   "id": "ostium",
@@ -1082,7 +1115,7 @@
    ]
   ],
   "preset": "ostium",
-  "ver": "2026-12-12"
+  "ver": "2026-12-13"
  },
  {
   "id": "symbiotic",
@@ -1140,7 +1173,7 @@
     "https://docs.symbiotic.fi/points-season2"
    ]
   ],
-  "ver": "2026-12-12"
+  "ver": "2026-12-13"
  },
  {
   "id": "hyperevm",
@@ -1162,8 +1195,8 @@
   "fundTxt": "Aucun VC : genesis 100 % communautaire en 2024.",
   "alloc": "38,888 % à venir",
   "allocTxt": "31 % distribués au genesis (nov. 2024) · 38,888 % réservés aux émissions et récompenses futures.",
-  "valo": "HYPE ≈ 67–73 $",
-  "valoTxt": "HYPE ≈ 67–73 $ mi-novembre 2026, plus haut à 97,96 $ le 23 sept. 2026. FDV ≈ 4 fois la capitalisation ; ≈ 9 % d'offre nouvelle estimée sur 12 mois, contre ≈ 61 % pour LIT (Madaba, 29 nov. 2026).",
+  "valo": "HYPE ≈ 60 $",
+  "valoTxt": "HYPE ≈ 60 $ les 8 et 9 déc. 2026, ≈ 38 % sous son plus haut de 97,96 $ du 23 sept. 2026. FDV ≈ 4 fois la capitalisation ; ≈ 9 % d'offre nouvelle estimée sur 12 mois, contre ≈ 61 % pour LIT (Madaba, 29 nov. 2026).",
   "pts": "La documentation ne décrit aucune phase de points après novembre 2024 ; les apps HyperEVM ont leurs propres programmes.",
   "ppt": null,
   "due": null,
@@ -1195,8 +1228,12 @@
     "https://eco.com/support/en/articles/15039718-hyperliquid-airdrop-hype-genesis-facts-and-season-2-status"
    ],
    [
-    "CoinTurk — prix en novembre",
-    "https://en.coin-turk.com/?p=257495"
+    "Cointelegraph — HYPE à 60,38 $ (9 déc. 2026)",
+    "https://cointelegraph.com/news/hyperliquid-fees-record-hype-price-decline"
+   ],
+   [
+    "crypto.news — HYPE à 59,80 $ (8 déc. 2026)",
+    "https://crypto.news/hyperliquid-record-revenue-hype-price-decline/"
    ],
    [
     "Kinetiq — mainnet public d'Elysium (9 nov. 2026)",
@@ -1207,7 +1244,7 @@
     "https://x.com/0xMadaba/status/2127038509034663969"
    ]
   ],
-  "ver": "2026-12-12"
+  "ver": "2026-12-13"
  },
  {
   "id": "polymarket",
@@ -1275,7 +1312,7 @@
     "https://www.theblock.co/post/376048/polymarket-cmo-confirms-poly-token-airdrop-plans"
    ]
   ],
-  "ver": "2026-12-12"
+  "ver": "2026-12-13"
  },
  {
   "id": "base",
@@ -1334,7 +1371,7 @@
     "https://www.base.org/blog"
    ]
   ],
-  "ver": "2026-12-12"
+  "ver": "2026-12-13"
  },
  {
   "id": "metamask",
@@ -1397,7 +1434,7 @@
  },
  {
   "id": "risex",
-  "ver": "2026-12-11",
+  "ver": "2026-12-13",
   "n": "RISEx",
   "tk": "—",
   "cat": "Perp DEX",
@@ -1418,7 +1455,7 @@
   "allocTxt": "Tous les points RISE distribués chaque semaine vont aux utilisateurs de RISEx. La part de l'offre du futur token réservée aux points n'est pas publiée.",
   "valo": "n.d.",
   "valoTxt": "Pas de valorisation publique. Activité : ≈ 2,8 Md$ de volume perp sur 30 jours et ≈ 21,6 M$ de TVL (DefiLlama, 27 nov. 2026).",
-  "pts": "Programme Ignite depuis le 20 juil. 2026 : 200 000 points RISE par semaine, distribués le mardi. La saison 0 avait distribué 1,5 M de points.",
+  "pts": "Programme Ignite depuis le 20 juil. 2026 : 200 000 points RISE par semaine, distribués le mardi. La saison 0 a crédité des points rétroactifs aux premiers utilisateurs le 23 juil. 2026, sans total officiel publié.",
   "ppt": null,
   "due": null,
   "dueTxt": "Aucune date de TGE · Ignite dure au plus tard jusqu'au T2 2027",
@@ -1427,6 +1464,7 @@
   "todo": [
    "Bridger de l'USDC vers RISE Chain et trader chaque semaine",
    "Vérifier ton solde après la distribution du mardi",
+   "Parrainer : 10 % des points de tes filleuls en plus",
    "Privilégier un volume organique : les programmes de points écartent souvent le volume artificiel"
   ],
   "risks": [
@@ -1454,7 +1492,7 @@
     "https://docs.risechain.com/docs/risex/rewards/points"
    ],
    [
-    "Decrypt — RISEx",
+    "Communiqué Chainwire (Decrypt) — RISEx",
     "https://decrypt.co/374238"
    ],
    [
@@ -1469,7 +1507,7 @@
  },
  {
   "id": "arcus",
-  "ver": "2026-12-12",
+  "ver": "2026-12-13",
   "n": "Arcus",
   "tk": "—",
   "cat": "Perp DEX",
@@ -1623,7 +1661,7 @@
  },
  {
   "id": "decibel",
-  "ver": "2026-12-12",
+  "ver": "2026-12-13",
   "n": "Decibel",
   "tk": "—",
   "cat": "Perp DEX",
@@ -1698,7 +1736,7 @@
  },
  {
   "id": "nado",
-  "ver": "2026-12-12",
+  "ver": "2026-12-13",
   "n": "Nado",
   "tk": "INK",
   "cat": "Perp DEX",
@@ -1780,7 +1818,7 @@
  },
  {
   "id": "xstocks",
-  "ver": "2026-12-10",
+  "ver": "2026-12-13",
   "n": "xStocks",
   "tk": "—",
   "cat": "RWA",
@@ -1798,25 +1836,25 @@
   "fund": null,
   "fundTxt": "Émis par Backed Finance, que Kraken a racheté (accord annoncé le 2 déc. 2025).",
   "alloc": "Non annoncée",
-  "allocTxt": "Aucun token, aucune allocation et aucun ratio annoncés ; xStocks dit seulement que la participation « compte » en fin de saison.",
+  "allocTxt": "Aucun token, aucune allocation et aucun ratio annoncés par Kraken ou xStocks.",
   "valo": "n.d.",
-  "valoTxt": "Pas de token. Plus de 10 Md$ de volume cumulé, en bourse et onchain, six mois après le lancement (Kraken).",
-  "pts": "xPoints depuis le 17 mars 2026 : détention x1, prêt x5, liquidité x7 ; +20 % à vie pour les wallets inscrits tôt.",
+  "valoTxt": "Pas de token. Plus de 25 Md$ de volume total (plateformes centralisées et DEX, émissions et rachats compris) dès février 2026, moins de huit mois après le lancement (Kraken).",
+  "pts": "xPoints depuis le 17 mars 2026, pour l'usage onchain des xStocks : la simple détention rapporte le moins, le prêt davantage, la liquidité le plus. Le barème chiffré n'est affiché que dans l'app xStocks.",
   "ppt": null,
   "due": null,
   "dueTxt": "Aucune date",
   "cost": "Capital placé en actions tokenisées",
   "sum": "Les actions et ETF tokenisés de Kraken (131 actifs), à garder en self-custody et à utiliser en DeFi ; les xPoints récompensent leur usage onchain.",
   "todo": [
-   "Relier ton wallet Solana sur xstocks.fi/points pour le bonus de 20 %",
+   "Relier ton wallet Solana sur xstocks.fi/points pour suivre tes xPoints",
    "Détenir des xStocks (SPYx, QQQx…) dans ce wallet",
    "Détenir ou trader des xStocks sur Kraken ne rapporte pas de xPoints pour l'instant : garde-les dans ton wallet",
-   "Monter en multiplicateur : prêt sur Kamino, puis liquidité sur Raydium, Orca ou Byreal",
+   "Pour plus de xPoints : prêt (Kamino, Jupiter Lend), puis liquidité (Raydium, Orca, Byreal)",
    "Garder une activité régulière pour le xBoost"
   ],
   "risks": [
    "Aucun token confirmé",
-   "Interdit aux résidents américains, restrictions selon les pays",
+   "Inaccessible aux États-Unis (et aux US persons), au Canada, au Royaume-Uni et en Australie, ainsi que dans les pays sous sanctions",
    "Pas de droits d'actionnaire : exposition au prix seulement",
    "Prêt et liquidité : pertes temporaires et liquidations possibles"
   ],
@@ -1840,6 +1878,22 @@
     "https://support.kraken.com/articles/xstocks-points-program-faq"
    ],
    [
+    "Kraken — 25 Md$ de volume total (19 févr. 2026)",
+    "https://blog.kraken.com/product/xstocks/25-billion-in-total-transaction-volume"
+   ],
+   [
+    "Jupiter Lend (X) — prêter ses xStocks rapporte des xPoints plus vite que les détenir",
+    "https://x.com/jup_lend/status/2057249202057707647"
+   ],
+   [
+    "Raydium (X) — xPoints pour la liquidité sur les pools xStocks",
+    "https://x.com/Raydium/status/2033954799180517695"
+   ],
+   [
+    "KuCoin (ChainCatcher) — la liquidité rapporte le plus de xPoints",
+    "https://www.kucoin.com/news/flash/xstocks-launches-xpoints-program-offers-highest-rewards-for-liquidity-providers-on-byreal"
+   ],
+   [
     "Airdrops.io — xStocks",
     "https://airdrops.io/xstocks/"
    ],
@@ -1851,7 +1905,7 @@
  },
  {
   "id": "onre",
-  "ver": "2026-12-12",
+  "ver": "2026-12-13",
   "n": "OnRe",
   "tk": "—",
   "cat": "Rendement",
@@ -1916,6 +1970,10 @@
     "https://docs.onre.finance/onyc-in-defi/onre-points-program"
    ],
    [
+    "OnRe — site officiel (rendement affiché de l'ONyc)",
+    "https://www.onre.finance/"
+   ],
+   [
     "OnRe — annonce du 11 sept. 2025",
     "https://www.onre.finance/blog/onre-introduces-points-program-rewarding-onyc-participation-across-defi"
    ],
@@ -1931,7 +1989,7 @@
  },
  {
   "id": "phygitals",
-  "ver": "2026-12-11",
+  "ver": "2026-12-13",
   "n": "Phygitals",
   "tk": "—",
   "cat": "RWA",
@@ -1952,7 +2010,7 @@
   "allocTxt": "Aucun token officiel : des tickers ont été évoqués ($PHYGTL, $PKMN), sans annonce de lancement.",
   "valo": "n.d.",
   "valoTxt": "Pas de token. Plus de 250 M$ de volume et 520 000 unités vendues (FinanceFeeds, août 2026).",
-  "pts": "Points sur chaque achat, packs comme marketplace (le Rookie Pack à 25 $ rapporte 2 500 points) ; chaque semaine, le top 10 du classement se partage plus de 1 000 $ de bons d'achat de packs.",
+  "pts": "Points sur chaque achat, packs comme marketplace ; chaque semaine, le top 10 du classement se partage plus de 1 000 $ de bons d'achat de packs.",
   "ppt": null,
   "due": null,
   "dueTxt": "Aucune date",
@@ -1961,8 +2019,8 @@
   "todo": [
    "Connecter un wallet Solana et déposer de l'USDC",
    "Acheter des packs ou des cartes sur le marketplace : chaque achat rapporte des points",
-   "Garder, revendre ou faire racheter les cartes",
-   "Parrainer : 1 % de royalties versées chaque trimestre"
+   "Garder, revendre ou faire racheter les cartes : le rachat immédiat se fait à 85–90 % de leur valeur de marché",
+   "Parrainer : récompenses à la discrétion de Phygitals (crédits, remises…), montant et conditions variables ; les crédits ne sont pas transférables, n'ont pas de valeur monétaire et peuvent expirer"
   ],
   "risks": [
    "Ouvrir un pack, c'est payer un tirage au sort : tu peux perdre une partie de ta mise",
@@ -1984,6 +2042,10 @@
    [
     "Phygitals — comment ça marche",
     "https://www.phygitals.com/how-it-works"
+   ],
+   [
+    "Docs Phygitals — règles du parrainage",
+    "https://docs.phygitals.com/logistics-and-legal/user-agreements/referral-programme-guidelines"
    ],
    [
     "Airdrops.io — Phygitals",
@@ -2009,7 +2071,7 @@
  },
  {
   "id": "ondoperps",
-  "ver": "2026-12-11",
+  "ver": "2026-12-13",
   "n": "Ondo Perps",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2036,7 +2098,7 @@
    "Placer des ordres à moins de 0,25 % du prix moyen pour la cagnotte USDC de liquidité"
   ],
   "risks": [
-   "Interdit aux résidents américains et à certaines juridictions",
+   "Interdit aux résidents américains ; les points Ondo sont aussi fermés au Panama et dans d'autres juridictions non éligibles",
    "Les points ne donnent droit à aucun token ni paiement garanti",
    "Méfie-toi des faux portails de claim : un seul lien officiel",
    "Récompenses de la saison 1 non réclamées avant la date limite perdues"
@@ -2080,7 +2142,7 @@
  },
  {
   "id": "bulk",
-  "ver": "2026-12-12",
+  "ver": "2026-12-13",
   "n": "BULK",
   "tk": "BULK",
   "cat": "Perp DEX",
@@ -2115,6 +2177,7 @@
   "risks": [
    "Aucun contrat ni date de TGE : la part de 30 % ne repose que sur des annonces de l'équipe",
    "Taux de conversion AURA → BULK non publié",
+   "BULKmas : le top 3 des playoffs et les market makers whitelistés n'y ont pas droit, et les comptes signalés pour wash trading ou sybil sont exclus",
    "Coût réel = frais + risque de liquidation"
   ],
   "links": [
@@ -2164,7 +2227,7 @@
  },
  {
   "id": "hibachi",
-  "ver": "2026-12-12",
+  "ver": "2026-12-13",
   "n": "Hibachi",
   "tk": "HEAT ?",
   "cat": "Perp DEX",
@@ -2237,7 +2300,7 @@
  },
  {
   "id": "perpl",
-  "ver": "2026-12-12",
+  "ver": "2026-12-13",
   "n": "Perpl",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2337,7 +2400,7 @@
  },
  {
   "id": "txflow",
-  "ver": "2026-12-11",
+  "ver": "2026-12-13",
   "n": "TxFlow",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2358,7 +2421,7 @@
   "allocTxt": "Pas de part d'investisseurs annoncée, ce qui laisse plus de place à la communauté ; la conversion des points n'est pas publiée.",
   "valo": "n.d.",
   "valoTxt": "Pas de valorisation publique. ≈ 46,5 M$ déposés (DefiLlama, 9 déc. 2026).",
-  "pts": "Saison 1 depuis le 12 oct. 2026 : 1,25 M de points par semaine pour les traders et jusqu'à 152 000 pour les parrainages, crédités le mardi.",
+  "pts": "Saison 1 depuis le 12 oct. 2026 : 1,25 M de points par semaine pour les traders et jusqu'à 152 000 pour les parrainages, crédités le mardi. Saison 0 : 10 769 544 points versés le 27 oct. 2026 aux utilisateurs actifs avant le 12 oct.",
   "ppt": null,
   "due": null,
   "dueTxt": "Aucune date de TGE · la saison 1 se termine au plus tard au T1 2027",
@@ -2367,7 +2430,8 @@
   "todo": [
    "Récupérer un code d'accès sur le Discord officiel ou via un lien d'invitation",
    "Trader chaque semaine avant le crédit du mardi",
-   "Garder un volume organique : les points viennent du trading réel"
+   "Garder un volume organique : un minimum de trading réel par epoch est requis, et le wash trading ou les comptes multiples rapportent moins de points, voire aucun",
+   "Le spot et les marchés de prédiction ne rapportent pas de points en saison 1"
   ],
   "risks": [
    "Nouvelle L1 encore peu éprouvée",
@@ -2394,12 +2458,16 @@
     "https://docs.txflow.com/points/how-points-work"
    ],
    [
+    "Docs TxFlow — points de la saison 0",
+    "https://docs.txflow.com/points/season-0-points"
+   ],
+   [
     "Airdrops.io — saison 1 de TxFlow",
     "https://airdrops.io/txflow/"
    ],
    [
-    "Decrypt — lancement de TxFlow L1",
-    "https://decrypt.co/362902/bitcoin-ethereum-metaverse-tokens-sink-further-after-holiday-crypto-rally"
+    "Communiqué sponsorisé (Decrypt) — lancement du mainnet TxFlow L1",
+    "https://decrypt.co/362902/txflow-l1-mainnet-launch-marks-a-new-phase-for-multi-application-on-chain-finance"
    ],
    [
     "CoinMarketCap — TxFlow",
@@ -2413,7 +2481,7 @@
  },
  {
   "id": "ekiden",
-  "ver": "2026-12-12",
+  "ver": "2026-12-13",
   "n": "Ekiden",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2545,7 +2613,7 @@
     "https://www.rootdata.com/projects/detail/inteltrade?k=MjYxNzI%3D"
    ]
   ],
-  "ver": "2026-12-12"
+  "ver": "2026-12-13"
  },
  {
   "id": "42space",
@@ -2619,6 +2687,6 @@
     "https://cryptobriefing.com/binance-wallet-debuts-event-rush-dapp-on-chain-sports-news-trading/"
    ]
   ],
-  "ver": "2026-12-12"
+  "ver": "2026-12-13"
  }
 ]

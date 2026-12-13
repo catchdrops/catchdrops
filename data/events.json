@@ -11,7 +11,9 @@
 {"d": "2026-12-31T23:59:00Z", "n": "Extended", "t": "Fin de la signature des conditions", "x": "Après le TGE, les XTEN sont envoyés au fil des signatures", "p": "extended", "k": "claim"},
 {"d": "2026-12-31T23:59:00Z", "n": "Variational", "t": "TGE de VAR attendu (T4 2026)", "x": "Date exacte non publiée ; le fondateur vise toujours la fin de l'année", "p": "variational", "k": "tge", "approx": 1},
 {"d": "2027-01-03T00:00:00Z", "n": "Perpl", "t": "Fermeture de l'app", "x": "Ensuite, les retraits ne passent plus que par recovery.perpl.xyz", "p": "perpl", "k": "warn", "dateOnly": 1},
+{"d": "2027-01-15T00:00:00Z", "n": "StandX", "t": "Fermeture d'office des positions", "x": "Les positions encore ouvertes seront soldées au prix mark et les ordres restants annulés", "p": "standx", "k": "warn", "dateOnly": 1},
 {"d": "2027-01-22T00:00:00Z", "n": "Grass", "t": "Fin du claim du Stage 2 (USDC)", "x": "Partage de bande passante d'octobre 2024 à juin 2026", "p": "grass", "k": "claim", "dateOnly": 1},
 {"d": "2027-01-31T00:00:00Z", "n": "Perpl", "t": "Fermeture de la page de récupération", "x": "Dernier délai pour retirer tes fonds via recovery.perpl.xyz", "p": "perpl", "k": "warn", "dateOnly": 1},
+{"d": "2027-01-31T00:00:00Z", "n": "StandX", "t": "Fin des retraits et des rachats de DUSD", "x": "Un rachat demandé est bloqué 7 jours : ne t'y prends pas au dernier moment", "p": "standx", "k": "warn", "dateOnly": 1},
 {"d": "2027-02-27T00:00:00Z", "n": "Variational", "t": "Fin de l'inscription à l'airdrop VAR", "x": "Inscription et signature des conditions dans l'app Omni ; sans inscription, l'allocation est perdue", "p": "variational", "k": "claim"}
 ]
