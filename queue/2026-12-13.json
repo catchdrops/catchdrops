@@ -1,0 +1,21 @@
+[
+ {
+  "id": "fiche-arc-20261213",
+  "type": "fiche",
+  "cat": "auto",
+  "farm": "arc",
+  "text": "📌 Airdrop of the day: Arc (Circle)\n\nCircle's L1 for stablecoins: gas in USDC, sub-second finality. Circle minted 10B ARC…\n\nCatchdrops score: 60/100 · tier B\nToken minted, launch undecided\n\nAllocation, funding, valuation and farming plan 👇\nhttps://catchdrops.xyz/arc/",
+  "slot": "11:30",
+  "status": "ready",
+  "img": "queue/img/fiche-arc-20261213.png"
+ },
+ {
+  "id": "digest-20261213",
+  "type": "digest",
+  "cat": "auto",
+  "text": "🆕 5 new tokenless protocols spotted this week (TVL ≥ $3M):\n\n• Twyne · Lending · $8.7M\n• ZeroFi · DEX · $4.3M\n• InitiaDEX · DEX · $3.4M\n• Verus Market · DEX · $3.1M\n• PoWH3D · Farm · $3M\n\nThe full directory 👇\nhttps://catchdrops.xyz/#annuaire",
+  "slot": "16:30",
+  "status": "ready",
+  "img": "queue/img/digest-20261213.png"
+ }
+]
