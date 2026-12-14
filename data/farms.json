@@ -18,7 +18,7 @@
   "pts": "La saison 2 des Predict Points est en cours : points pour la liquidité (ordres limites proches du prix), les positions ouvertes et les prédictions. Aucune allocation ni date de fin annoncée.",
   "ppt": null,
   "due": null,
-  "dueTxt": "Claim de la saison 1 ouvert depuis le 11 déc. 2026, 9 h UTC, sans date de fin publiée · aucune date pour la saison 2",
+  "dueTxt": "Claim de la saison 1 ouvert depuis le 11 déc. 2026, 9 h UTC, date de fin à confirmer · aucune date pour la saison 2",
   "cost": "Variable : liquidité et trading",
   "sum": "Marché de prédiction sur BNB Chain, partenaire de Binance. Le TGE de PREDICT et le claim de la saison 1 ont eu lieu le 11 déc. 2026 ; la saison 2 de points est en cours.",
   "todo": [
@@ -30,6 +30,7 @@
    "Marchés de prédiction : tu peux perdre ta mise",
    "Ordres fictifs (spoofing) : les points du trader sont remis à zéro",
    "Incident du 27 oct. 2026 : ≈ 400 000 USDT transférés sans autorisation depuis les wallets de quelques utilisateurs ; selon l'enquête préliminaire, le site de documentation API, hébergé par un tiers, serait en cause",
+   "Distribution du PREDICT fermée aux pays où elle est interdite, dont les États-Unis, le Canada et la Chine",
    "Faux sites de claim : ne réclamer que sur predict.fun"
   ],
   "links": [
@@ -44,6 +45,10 @@
     "https://predict.fun/points"
    ],
    [
+    "Docs Predict.fun — avertissement juridique sur la distribution du token",
+    "https://docs.predict.fun/predict-legal-disclaimer"
+   ],
+   [
     "Predict.fun (X) — TGE et claim de la saison 1 le 11 déc. 2026, 9 h UTC",
     "https://x.com/predictdotfun/status/2130671378827468807"
    ],
@@ -56,7 +61,7 @@
     "https://x.com/predictdotfun/status/2115089547528950108"
    ]
   ],
-  "ver": "2026-12-13"
+  "ver": "2026-12-14"
  },
  {
   "id": "extended",
@@ -407,7 +412,7 @@
   "allocTxt": "Programme de points avec Robinhood : pool de 11 M LIT (≈ 26 M$ à 2,34 $). 25 % de l'allocation écosystème restent réservés aux futures saisons.",
   "valo": "LIT ≈ 2,34 $ (FDV ≈ 2,3 Md$)",
   "valoTxt": "LIT ≈ 2,34 $ au 24 nov. 2026 (1 Md de tokens) ; lancé à ≈ 2,3–2,7 $ le 30 déc. 2025. FDV ≈ 4 fois la capitalisation ; ≈ 9,5 fois les revenus annuels à la capitalisation et 37,5 fois à la FDV (Madaba, 29 nov. 2026).",
-  "pts": "Points sur les perps Lighter depuis le 10 août 2026, versés chaque vendredi et convertis en LIT depuis le pool de 11 M : boost linéaire de x1 à x2 selon la part de ton volume passée par Robinhood Wallet plutôt que par une autre app, et x2,5 sur les points hebdomadaires pour une position couverte. Saisons 1 et 2 terminées (≈ 20 LIT par point en déc. 2025).",
+  "pts": "Points sur les perps Lighter depuis le 10 août 2026, versés chaque vendredi et convertis en LIT depuis le pool de 11 M : boost linéaire de x1 à x2 selon la part de ton volume passée par Robinhood Wallet plutôt que par une autre app, et x2,5 sur les points hebdomadaires pour une position couverte, limité à une paire de sens par marché présent sur les deux plateformes (depuis le 11 déc. 2026, 0 h UTC, le sens est fixé heure par heure). Saisons 1 et 2 terminées (≈ 20 LIT par point en déc. 2025).",
   "ppt": null,
   "due": null,
   "dueTxt": "Programme en cours",
@@ -421,7 +426,8 @@
   "risks": [
    "Interdit notamment aux États-Unis, au Royaume-Uni, au Canada, à Singapour, en Suisse et aux Émirats arabes unis",
    "Conversion points → LIT selon les conditions de Lighter",
-   "Fin du blocage d'un an des LIT de l'équipe (26 %) et des investisseurs (24 %), puis 3 ans de déblocage linéaire ; Lighter ne donne pas de date exacte : 27 déc. 2026 selon Tokenomist, 30 déc. selon Arkham ; ≈ 61 % d'offre nouvelle sur 12 mois selon Madaba"
+   "Fin du blocage d'un an des LIT de l'équipe (26 %) et des investisseurs (24 %), puis 3 ans de déblocage linéaire ; Lighter ne donne pas de date exacte : 27 déc. 2026 selon Tokenomist, 30 déc. selon Arkham ; ≈ 61 % d'offre nouvelle sur 12 mois selon Madaba",
+   "Incident du 16 nov. 2026 : fuite de la clé API du compte d'un trader, retraits suspendus quelques heures (mode Guardian) ; selon Lighter, le protocole et ses contrats n'ont pas été touchés"
   ],
   "links": [
    [
@@ -445,6 +451,14 @@
    [
     "Lighter (X) — 1 an de blocage puis 3 ans de déblocage linéaire",
     "https://x.com/Lighter_xyz/status/2005862687331303804"
+   ],
+   [
+    "Lighter (X) — incident du 16 nov. 2026 (clé API d'un trader)",
+    "https://x.com/Lighter_xyz/status/2122311006604984497"
+   ],
+   [
+    "Lighter (X) — retraits rétablis le 16 nov. 2026",
+    "https://x.com/Lighter_xyz/status/2122394646164758654"
    ],
    [
     "Robinhood — pool de 11 M LIT pour Lighter",
@@ -475,7 +489,7 @@
     "https://x.com/arkham/status/2044349118148149422"
    ]
   ],
-  "ver": "2026-12-13"
+  "ver": "2026-12-14"
  },
  {
   "id": "reya",
@@ -543,7 +557,7 @@
     "https://mpost.io/reya-labs-raises-10m-in-funding-to-enhance-development-of-trading-optimized-layer-2-reya-network"
    ]
   ],
-  "ver": "2026-12-13"
+  "ver": "2026-12-14"
  },
  {
   "id": "arc",
@@ -567,7 +581,7 @@
   "allocTxt": "10 Md ARC frappés à la genèse en sept. 2026 · 60 % à l'écosystème selon le livre blanc · ni date ni règles d'airdrop publiées.",
   "valo": "3 Md$ FDV (prévente)",
   "valoTxt": "FDV de 3 Md$ lors de la prévente de mai 2026.",
-  "pts": "Pas de points publics ; mainnet depuis le 16 sept. 2026, testnet depuis octobre 2025.",
+  "pts": "Pas de programme de points pour l'usage du réseau ; Architects, le programme communautaire d'Arc, fonctionne par paliers de points, sans lien annoncé avec ARC. Mainnet depuis le 16 sept. 2026, testnet depuis octobre 2025.",
   "ppt": null,
   "due": null,
   "dueTxt": "Aucune date de distribution",
@@ -598,6 +612,10 @@
     "https://www.arc.io/arc-token-whitepaper"
    ],
    [
+    "Arc — programme communautaire Architects : paliers de points",
+    "https://community.arc.io/public/resources/architects-tiers-and-benefits"
+   ],
+   [
     "KuCoin — prévente de 222 M$ à 3 Md$",
     "https://www.kucoin.com/news/flash/circle-launches-arc-blockchain-with-222m-presale-and-3b-valuation"
    ],
@@ -610,7 +628,7 @@
     "https://www.kucoin.com/news/flash/circle-releases-arc-white-paper-10-billion-initial-supply-60-allocated-to-ecosystem-mainnet-expected-in-summer-2026"
    ]
   ],
-  "ver": "2026-12-13"
+  "ver": "2026-12-14"
  },
  {
   "id": "opensea",
@@ -961,7 +979,7 @@
     "https://www.coingecko.com/en/coins/paradex"
    ]
   ],
-  "ver": "2026-12-13"
+  "ver": "2026-12-14"
  },
  {
   "id": "pacifica",
@@ -1034,7 +1052,7 @@
     "https://defillama.com/protocol/pacifica"
    ]
   ],
-  "ver": "2026-12-13"
+  "ver": "2026-12-14"
  },
  {
   "id": "ostium",
@@ -1115,7 +1133,7 @@
    ]
   ],
   "preset": "ostium",
-  "ver": "2026-12-13"
+  "ver": "2026-12-14"
  },
  {
   "id": "symbiotic",
@@ -1173,7 +1191,7 @@
     "https://docs.symbiotic.fi/points-season2"
    ]
   ],
-  "ver": "2026-12-13"
+  "ver": "2026-12-14"
  },
  {
   "id": "hyperevm",
@@ -1244,7 +1262,7 @@
     "https://x.com/0xMadaba/status/2127038509034663969"
    ]
   ],
-  "ver": "2026-12-13"
+  "ver": "2026-12-14"
  },
  {
   "id": "polymarket",
@@ -1434,7 +1452,7 @@
  },
  {
   "id": "risex",
-  "ver": "2026-12-13",
+  "ver": "2026-12-14",
   "n": "RISEx",
   "tk": "—",
   "cat": "Perp DEX",
@@ -1507,7 +1525,7 @@
  },
  {
   "id": "arcus",
-  "ver": "2026-12-13",
+  "ver": "2026-12-14",
   "n": "Arcus",
   "tk": "—",
   "cat": "Perp DEX",
@@ -1818,7 +1836,7 @@
  },
  {
   "id": "xstocks",
-  "ver": "2026-12-13",
+  "ver": "2026-12-14",
   "n": "xStocks",
   "tk": "—",
   "cat": "RWA",
@@ -1905,7 +1923,7 @@
  },
  {
   "id": "onre",
-  "ver": "2026-12-13",
+  "ver": "2026-12-14",
   "n": "OnRe",
   "tk": "—",
   "cat": "Rendement",
@@ -2142,7 +2160,7 @@
  },
  {
   "id": "bulk",
-  "ver": "2026-12-13",
+  "ver": "2026-12-14",
   "n": "BULK",
   "tk": "BULK",
   "cat": "Perp DEX",
@@ -2227,7 +2245,7 @@
  },
  {
   "id": "hibachi",
-  "ver": "2026-12-13",
+  "ver": "2026-12-14",
   "n": "Hibachi",
   "tk": "HEAT ?",
   "cat": "Perp DEX",
@@ -2300,7 +2318,7 @@
  },
  {
   "id": "perpl",
-  "ver": "2026-12-13",
+  "ver": "2026-12-14",
   "n": "Perpl",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2400,7 +2418,7 @@
  },
  {
   "id": "txflow",
-  "ver": "2026-12-13",
+  "ver": "2026-12-14",
   "n": "TxFlow",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2481,7 +2499,7 @@
  },
  {
   "id": "ekiden",
-  "ver": "2026-12-13",
+  "ver": "2026-12-14",
   "n": "Ekiden",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2687,6 +2705,6 @@
     "https://cryptobriefing.com/binance-wallet-debuts-event-rush-dapp-on-chain-sports-news-trading/"
    ]
   ],
-  "ver": "2026-12-13"
+  "ver": "2026-12-14"
  }
 ]
