@@ -61,7 +61,7 @@
     "https://x.com/predictdotfun/status/2115089547528950108"
    ]
   ],
-  "ver": "2026-12-14"
+  "ver": "2026-12-15"
  },
  {
   "id": "extended",
@@ -78,7 +78,7 @@
   "alloc": "30 % aux points",
   "allocTxt": "1 Md XTEN · 30 % aux points (100 % débloqué au TGE) · 20 % écosystème · 50 % fondateurs, équipe et investisseurs (lock 12 mois). ≈ 32,9 % en circulation au TGE.",
   "valo": "FDV ≈ 140 M$",
-  "valoTxt": "XTEN ≈ 0,14 $ le 1er déc. 2026 (entre 0,109 et 0,151 $ sur 24 h), soit une FDV de ≈ 140 M$ ; marque de pré-lancement à 0,160 $ le 29 nov. L'émetteur a racheté 10 M XTEN (≈ 1,25 M$) du 30 nov. au 9 déc. pour le stake des validateurs ; le reste d'un budget de 7,5 M$ sert à racheter puis brûler des XTEN, au plus tard jusqu'au 30 avr. 2027 (programme discrétionnaire). Circle s'est engagé le 10 déc. à acheter 7,5 M$ de XTEN sur deux ans, par mensualités, bloqués deux ans.",
+  "valoTxt": "XTEN ≈ 0,14 $ le 1er déc. 2026 (entre 0,109 et 0,151 $ sur 24 h), soit une FDV de ≈ 140 M$ ; marque de pré-lancement à 0,160 $ le 29 nov. L'émetteur a racheté 10 M XTEN (≈ 1,25 M$) du 30 nov. au 9 déc. pour le stake des validateurs ; le reste d'un budget de 7,5 M$ sert à racheter puis brûler des XTEN, au plus tard jusqu'au 30 avr. 2027 (programme discrétionnaire) : 2,48 M XTEN rachetés du 9 au 14 déc. pour ≈ 362 000 $ (0,146 $ en moyenne), aucun encore brûlé, ≈ 5,89 M$ de budget restant. Circle s'est engagé le 10 déc. à acheter 7,5 M$ de XTEN sur deux ans, par mensualités, bloqués deux ans.",
   "pts": "Programme Xpoints clos le 5 nov. 2026 : ≈ 70 M de points, soit ≈ 4,29 XTEN par point.",
   "ppt": [
    0.47,
@@ -136,7 +136,7 @@
    ]
   ],
   "preset": "extended",
-  "ver": "2026-12-13"
+  "ver": "2026-12-15"
  },
  {
   "id": "standx",
@@ -197,7 +197,7 @@
     "https://coinranking.com/news/standx-opens-dusd-airdrop-claims-until-december-31-cancels"
    ]
   ],
-  "ver": "2026-12-13"
+  "ver": "2026-12-15"
  },
  {
   "id": "grass",
@@ -249,7 +249,7 @@
     "https://www.bitrue.com/blog/best-airdrop-october"
    ]
   ],
-  "ver": "2026-12-13"
+  "ver": "2026-12-15"
  },
  {
   "id": "variational",
@@ -337,7 +337,7 @@
    ]
   ],
   "preset": "variational",
-  "ver": "2026-12-13"
+  "ver": "2026-12-15"
  },
  {
   "id": "ethena",
@@ -388,7 +388,7 @@
     "https://www.kucoin.com/blog/how-to-claim-ethena-season-5-airdrop"
    ]
   ],
-  "ver": "2026-12-13"
+  "ver": "2026-12-15"
  },
  {
   "id": "lighter",
@@ -489,7 +489,7 @@
     "https://x.com/arkham/status/2044349118148149422"
    ]
   ],
-  "ver": "2026-12-14"
+  "ver": "2026-12-15"
  },
  {
   "id": "reya",
@@ -557,7 +557,7 @@
     "https://mpost.io/reya-labs-raises-10m-in-funding-to-enhance-development-of-trading-optimized-layer-2-reya-network"
    ]
   ],
-  "ver": "2026-12-14"
+  "ver": "2026-12-15"
  },
  {
   "id": "arc",
@@ -628,7 +628,7 @@
     "https://www.kucoin.com/news/flash/circle-releases-arc-white-paper-10-billion-initial-supply-60-allocated-to-ecosystem-mainnet-expected-in-summer-2026"
    ]
   ],
-  "ver": "2026-12-14"
+  "ver": "2026-12-15"
  },
  {
   "id": "opensea",
@@ -694,7 +694,7 @@
     "https://www.datawallet.com/crypto/top-crypto-airdrops"
    ]
   ],
-  "ver": "2026-12-13"
+  "ver": "2026-12-15"
  },
  {
   "id": "ink",
@@ -780,7 +780,7 @@
     "https://tr.tradingview.com/news/the_block:646d7f883094b:0-kraken-incubated-ethereum-l2-ink-rolls-out-tydro-a-white-label-instance-of-aave-v3-that-supports-the-ink-token"
    ]
   ],
-  "ver": "2026-12-13"
+  "ver": "2026-12-15"
  },
  {
   "id": "apyx",
@@ -848,7 +848,7 @@
     "https://cryptorank.io/drophunting/apyx-activity1111"
    ]
   ],
-  "ver": "2026-12-13"
+  "ver": "2026-12-15"
  },
  {
   "id": "edgex",
@@ -913,7 +913,7 @@
     "https://thedefiant.io/news/defi/amber-group-backed-perp-dex-edgex-to-launch-token-on-march-31"
    ]
   ],
-  "ver": "2026-12-13"
+  "ver": "2026-12-15"
  },
  {
   "id": "paradex",
@@ -979,7 +979,7 @@
     "https://www.coingecko.com/en/coins/paradex"
    ]
   ],
-  "ver": "2026-12-14"
+  "ver": "2026-12-15"
  },
  {
   "id": "pacifica",
@@ -1052,7 +1052,7 @@
     "https://defillama.com/protocol/pacifica"
    ]
   ],
-  "ver": "2026-12-14"
+  "ver": "2026-12-15"
  },
  {
   "id": "ostium",
@@ -1133,7 +1133,7 @@
    ]
   ],
   "preset": "ostium",
-  "ver": "2026-12-14"
+  "ver": "2026-12-15"
  },
  {
   "id": "symbiotic",
@@ -1191,7 +1191,7 @@
     "https://docs.symbiotic.fi/points-season2"
    ]
   ],
-  "ver": "2026-12-14"
+  "ver": "2026-12-15"
  },
  {
   "id": "hyperevm",
@@ -1262,7 +1262,7 @@
     "https://x.com/0xMadaba/status/2127038509034663969"
    ]
   ],
-  "ver": "2026-12-14"
+  "ver": "2026-12-15"
  },
  {
   "id": "polymarket",
@@ -1330,7 +1330,7 @@
     "https://www.theblock.co/post/376048/polymarket-cmo-confirms-poly-token-airdrop-plans"
    ]
   ],
-  "ver": "2026-12-13"
+  "ver": "2026-12-15"
  },
  {
   "id": "base",
@@ -1389,7 +1389,7 @@
     "https://www.base.org/blog"
    ]
   ],
-  "ver": "2026-12-13"
+  "ver": "2026-12-15"
  },
  {
   "id": "metamask",
@@ -1448,11 +1448,11 @@
     "https://blockvar.com/en/opportunities/metamask-rewards/"
    ]
   ],
-  "ver": "2026-12-12"
+  "ver": "2026-12-15"
  },
  {
   "id": "risex",
-  "ver": "2026-12-14",
+  "ver": "2026-12-15",
   "n": "RISEx",
   "tk": "—",
   "cat": "Perp DEX",
@@ -1525,7 +1525,7 @@
  },
  {
   "id": "arcus",
-  "ver": "2026-12-14",
+  "ver": "2026-12-15",
   "n": "Arcus",
   "tk": "—",
   "cat": "Perp DEX",
@@ -1679,7 +1679,7 @@
  },
  {
   "id": "decibel",
-  "ver": "2026-12-13",
+  "ver": "2026-12-15",
   "n": "Decibel",
   "tk": "—",
   "cat": "Perp DEX",
@@ -1754,7 +1754,7 @@
  },
  {
   "id": "nado",
-  "ver": "2026-12-13",
+  "ver": "2026-12-15",
   "n": "Nado",
   "tk": "INK",
   "cat": "Perp DEX",
@@ -1836,7 +1836,7 @@
  },
  {
   "id": "xstocks",
-  "ver": "2026-12-14",
+  "ver": "2026-12-15",
   "n": "xStocks",
   "tk": "—",
   "cat": "RWA",
@@ -1923,7 +1923,7 @@
  },
  {
   "id": "onre",
-  "ver": "2026-12-14",
+  "ver": "2026-12-15",
   "n": "OnRe",
   "tk": "—",
   "cat": "Rendement",
@@ -2007,7 +2007,7 @@
  },
  {
   "id": "phygitals",
-  "ver": "2026-12-13",
+  "ver": "2026-12-15",
   "n": "Phygitals",
   "tk": "—",
   "cat": "RWA",
@@ -2089,7 +2089,7 @@
  },
  {
   "id": "ondoperps",
-  "ver": "2026-12-13",
+  "ver": "2026-12-15",
   "n": "Ondo Perps",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2160,7 +2160,7 @@
  },
  {
   "id": "bulk",
-  "ver": "2026-12-14",
+  "ver": "2026-12-15",
   "n": "BULK",
   "tk": "BULK",
   "cat": "Perp DEX",
@@ -2245,7 +2245,7 @@
  },
  {
   "id": "hibachi",
-  "ver": "2026-12-14",
+  "ver": "2026-12-15",
   "n": "Hibachi",
   "tk": "HEAT ?",
   "cat": "Perp DEX",
@@ -2318,7 +2318,7 @@
  },
  {
   "id": "perpl",
-  "ver": "2026-12-14",
+  "ver": "2026-12-15",
   "n": "Perpl",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2418,7 +2418,7 @@
  },
  {
   "id": "txflow",
-  "ver": "2026-12-14",
+  "ver": "2026-12-15",
   "n": "TxFlow",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2499,7 +2499,7 @@
  },
  {
   "id": "ekiden",
-  "ver": "2026-12-14",
+  "ver": "2026-12-15",
   "n": "Ekiden",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2631,7 +2631,7 @@
     "https://www.rootdata.com/projects/detail/inteltrade?k=MjYxNzI%3D"
    ]
   ],
-  "ver": "2026-12-13"
+  "ver": "2026-12-15"
  },
  {
   "id": "42space",
@@ -2705,6 +2705,6 @@
     "https://cryptobriefing.com/binance-wallet-debuts-event-rush-dapp-on-chain-sports-news-trading/"
    ]
   ],
-  "ver": "2026-12-14"
+  "ver": "2026-12-15"
  }
 ]
