@@ -61,7 +61,7 @@
     "https://x.com/predictdotfun/status/2115089547528950108"
    ]
   ],
-  "ver": "2026-12-15"
+  "ver": "2026-12-16"
  },
  {
   "id": "extended",
@@ -136,7 +136,7 @@
    ]
   ],
   "preset": "extended",
-  "ver": "2026-12-15"
+  "ver": "2026-12-16"
  },
  {
   "id": "standx",
@@ -197,7 +197,7 @@
     "https://coinranking.com/news/standx-opens-dusd-airdrop-claims-until-december-31-cancels"
    ]
   ],
-  "ver": "2026-12-15"
+  "ver": "2026-12-16"
  },
  {
   "id": "grass",
@@ -249,7 +249,7 @@
     "https://www.bitrue.com/blog/best-airdrop-october"
    ]
   ],
-  "ver": "2026-12-15"
+  "ver": "2026-12-16"
  },
  {
   "id": "variational",
@@ -337,7 +337,7 @@
    ]
   ],
   "preset": "variational",
-  "ver": "2026-12-15"
+  "ver": "2026-12-16"
  },
  {
   "id": "ethena",
@@ -489,7 +489,7 @@
     "https://x.com/arkham/status/2044349118148149422"
    ]
   ],
-  "ver": "2026-12-15"
+  "ver": "2026-12-16"
  },
  {
   "id": "reya",
@@ -557,7 +557,7 @@
     "https://mpost.io/reya-labs-raises-10m-in-funding-to-enhance-development-of-trading-optimized-layer-2-reya-network"
    ]
   ],
-  "ver": "2026-12-15"
+  "ver": "2026-12-16"
  },
  {
   "id": "arc",
@@ -628,7 +628,7 @@
     "https://www.kucoin.com/news/flash/circle-releases-arc-white-paper-10-billion-initial-supply-60-allocated-to-ecosystem-mainnet-expected-in-summer-2026"
    ]
   ],
-  "ver": "2026-12-15"
+  "ver": "2026-12-16"
  },
  {
   "id": "opensea",
@@ -694,7 +694,7 @@
     "https://www.datawallet.com/crypto/top-crypto-airdrops"
    ]
   ],
-  "ver": "2026-12-15"
+  "ver": "2026-12-16"
  },
  {
   "id": "ink",
@@ -780,7 +780,7 @@
     "https://tr.tradingview.com/news/the_block:646d7f883094b:0-kraken-incubated-ethereum-l2-ink-rolls-out-tydro-a-white-label-instance-of-aave-v3-that-supports-the-ink-token"
    ]
   ],
-  "ver": "2026-12-15"
+  "ver": "2026-12-16"
  },
  {
   "id": "apyx",
@@ -848,7 +848,7 @@
     "https://cryptorank.io/drophunting/apyx-activity1111"
    ]
   ],
-  "ver": "2026-12-15"
+  "ver": "2026-12-16"
  },
  {
   "id": "edgex",
@@ -913,7 +913,7 @@
     "https://thedefiant.io/news/defi/amber-group-backed-perp-dex-edgex-to-launch-token-on-march-31"
    ]
   ],
-  "ver": "2026-12-15"
+  "ver": "2026-12-16"
  },
  {
   "id": "paradex",
@@ -979,7 +979,7 @@
     "https://www.coingecko.com/en/coins/paradex"
    ]
   ],
-  "ver": "2026-12-15"
+  "ver": "2026-12-16"
  },
  {
   "id": "pacifica",
@@ -1052,7 +1052,7 @@
     "https://defillama.com/protocol/pacifica"
    ]
   ],
-  "ver": "2026-12-15"
+  "ver": "2026-12-16"
  },
  {
   "id": "ostium",
@@ -1133,7 +1133,7 @@
    ]
   ],
   "preset": "ostium",
-  "ver": "2026-12-15"
+  "ver": "2026-12-16"
  },
  {
   "id": "symbiotic",
@@ -1191,7 +1191,7 @@
     "https://docs.symbiotic.fi/points-season2"
    ]
   ],
-  "ver": "2026-12-15"
+  "ver": "2026-12-16"
  },
  {
   "id": "hyperevm",
@@ -1262,7 +1262,7 @@
     "https://x.com/0xMadaba/status/2127038509034663969"
    ]
   ],
-  "ver": "2026-12-15"
+  "ver": "2026-12-16"
  },
  {
   "id": "polymarket",
@@ -1330,7 +1330,7 @@
     "https://www.theblock.co/post/376048/polymarket-cmo-confirms-poly-token-airdrop-plans"
    ]
   ],
-  "ver": "2026-12-15"
+  "ver": "2026-12-16"
  },
  {
   "id": "base",
@@ -1389,7 +1389,7 @@
     "https://www.base.org/blog"
    ]
   ],
-  "ver": "2026-12-15"
+  "ver": "2026-12-16"
  },
  {
   "id": "metamask",
@@ -1448,11 +1448,11 @@
     "https://blockvar.com/en/opportunities/metamask-rewards/"
    ]
   ],
-  "ver": "2026-12-15"
+  "ver": "2026-12-16"
  },
  {
   "id": "risex",
-  "ver": "2026-12-15",
+  "ver": "2026-12-16",
   "n": "RISEx",
   "tk": "—",
   "cat": "Perp DEX",
@@ -1525,7 +1525,7 @@
  },
  {
   "id": "arcus",
-  "ver": "2026-12-15",
+  "ver": "2026-12-16",
   "n": "Arcus",
   "tk": "—",
   "cat": "Perp DEX",
@@ -1679,7 +1679,7 @@
  },
  {
   "id": "decibel",
-  "ver": "2026-12-15",
+  "ver": "2026-12-16",
   "n": "Decibel",
   "tk": "—",
   "cat": "Perp DEX",
@@ -1754,13 +1754,13 @@
  },
  {
   "id": "nado",
-  "ver": "2026-12-15",
+  "ver": "2026-12-16",
   "n": "Nado",
   "tk": "INK",
   "cat": "Perp DEX",
   "ch": "Ink",
   "ring": 3,
-  "st": "Points terminés · INK non confirmé",
+  "st": "Points terminés · INK sans date",
   "dueS": "Aucune date",
   "sub": [
    6,
@@ -1772,7 +1772,7 @@
   "fund": null,
   "fundTxt": "Non communiqué. Protocole phare d'Ink, la L2 de Kraken.",
   "alloc": "Part d'INK non publiée",
-  "allocTxt": "Aucune source officielle ne relie les points Nado à l'airdrop INK (offre fixe de 1 Md), que Kraken prévoit pour ses clients actifs et les participants de l'écosystème. Aucun token NADO n'est annoncé.",
+  "allocTxt": "Nado a écrit le 20 janv. 2026 que ses points serviront à déterminer les allocations de l'airdrop INK (offre fixe de 1 Md), que Kraken prévoit pour ses clients actifs et les participants de l'écosystème. Sa doc API propose une requête ink_airdrop qui renvoie le montant alloué à une adresse. Ni pondération, ni date, ni part réservée à Nado ne sont publiées, et aucun token NADO n'est annoncé.",
   "valo": "n.d.",
   "valoTxt": "Pas de valorisation publique pour INK. ≈ 44 M$ de TVL (DefiLlama, 27 nov. 2026).",
   "pts": "Programme de points terminé : la saison 2 (du 21 mai au 13 nov. 2026, de 300 000 à 950 000 points par semaine selon le volume) a fait sa dernière distribution le 13 nov. Aucune saison 3 annoncée ; les points restent visibles dans l'app.",
@@ -1780,14 +1780,14 @@
   "due": null,
   "dueTxt": "Aucune date pour le TGE d'INK",
   "cost": "Capital de trading et frais",
-  "sum": "DEX à carnet d'ordres (spot, perps, marge unifiée) et protocole phare d'Ink, la L2 de Kraken. Son programme de points s'est terminé le 13 nov. 2026, et aucun lien officiel avec l'airdrop INK n'est publié.",
+  "sum": "DEX à carnet d'ordres (spot, perps, marge unifiée) et protocole phare d'Ink, la L2 de Kraken. Son programme de points s'est terminé le 13 nov. 2026. Selon Nado, ces points serviront à répartir l'airdrop INK, sans pondération ni date publiées.",
   "todo": [
    "Plus de points à gagner depuis le 13 nov. 2026 : vérifier ton total dans l'app Nado",
    "Suivre @nadohq et les annonces d'Ink sur INK",
    "Garder le même wallet"
   ],
   "risks": [
-   "Aucune source officielle ne confirme l'éligibilité des utilisateurs de Nado à INK",
+   "Seul Nado relie ses points à l'airdrop INK (janv. 2026) : ni Kraken ni Ink ne l'ont confirmé",
    "Programme de points terminé : aucune conversion des points annoncée",
    "Pondération entre Nado, Kraken Pro et Tydro non publiée",
    "TGE d'INK sans date : la fenêtre de l'été 2026 évoquée par un conseiller d'Ink est passée",
@@ -1811,6 +1811,14 @@
    [
     "Docs Nado — saison 2 (terminée)",
     "https://docs.nado.xyz/incentives-and-rewards/points/season-2-live"
+   ],
+   [
+    "Nado — fin de la Private Alpha (20 janv. 2026) : les points serviront à l'airdrop INK",
+    "https://www.nado.xyz/articles/private-alpha-ends"
+   ],
+   [
+    "Docs Nado (API) — requête ink_airdrop",
+    "https://docs.nado.xyz/developer-resources/api/archive-indexer/ink-airdrop"
    ],
    [
     "Blog Kraken — airdrop INK via Kraken Drops",
@@ -1923,7 +1931,7 @@
  },
  {
   "id": "onre",
-  "ver": "2026-12-15",
+  "ver": "2026-12-16",
   "n": "OnRe",
   "tk": "—",
   "cat": "Rendement",
@@ -2007,7 +2015,7 @@
  },
  {
   "id": "phygitals",
-  "ver": "2026-12-15",
+  "ver": "2026-12-16",
   "n": "Phygitals",
   "tk": "—",
   "cat": "RWA",
@@ -2089,7 +2097,7 @@
  },
  {
   "id": "ondoperps",
-  "ver": "2026-12-15",
+  "ver": "2026-12-16",
   "n": "Ondo Perps",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2160,7 +2168,7 @@
  },
  {
   "id": "bulk",
-  "ver": "2026-12-15",
+  "ver": "2026-12-16",
   "n": "BULK",
   "tk": "BULK",
   "cat": "Perp DEX",
@@ -2245,7 +2253,7 @@
  },
  {
   "id": "hibachi",
-  "ver": "2026-12-15",
+  "ver": "2026-12-16",
   "n": "Hibachi",
   "tk": "HEAT ?",
   "cat": "Perp DEX",
@@ -2318,7 +2326,7 @@
  },
  {
   "id": "perpl",
-  "ver": "2026-12-15",
+  "ver": "2026-12-16",
   "n": "Perpl",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2499,7 +2507,7 @@
  },
  {
   "id": "ekiden",
-  "ver": "2026-12-15",
+  "ver": "2026-12-16",
   "n": "Ekiden",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2631,7 +2639,7 @@
     "https://www.rootdata.com/projects/detail/inteltrade?k=MjYxNzI%3D"
    ]
   ],
-  "ver": "2026-12-15"
+  "ver": "2026-12-16"
  },
  {
   "id": "42space",
@@ -2705,6 +2713,6 @@
     "https://cryptobriefing.com/binance-wallet-debuts-event-rush-dapp-on-chain-sports-news-trading/"
    ]
   ],
-  "ver": "2026-12-15"
+  "ver": "2026-12-16"
  }
 ]
