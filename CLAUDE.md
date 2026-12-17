@@ -4,6 +4,18 @@ Lis ce fichier en premier. Il résume ce qui a été construit et décidé avec 
 
 Le dépôt est **public** : n'écris jamais ici de secret, de mot de passe ni d'information privée.
 
+## Reprise sur un autre compte Claude
+
+Le propriétaire a transféré le projet sur un autre compte Claude en décembre 2026. Si c'est ta première session sur ce compte, vérifie ces points avec lui, dans cet ordre :
+
+1. **Accès au dépôt** : il faut pouvoir pousser sur catchdrops/catchdrops. Le dépôt appartient au compte GitHub « catchdrops » : le plus simple est que ce compte Claude soit connecté à ce compte GitHub. Sinon, le propriétaire ajoute l'autre compte GitHub en collaborateur, avec droits d'écriture.
+2. **Veille quotidienne** : recrée la tâche planifiée avec la consigne de `docs/veille-quotidienne.md` (même nom, même horaire). Ensuite, rappelle-lui de supprimer l'ancienne tâche sur l'ancien compte, sinon deux veilles publient chaque matin.
+3. **Plan de lancement** : il a un export Word, « Plan de lancement catchdrops.docx ». S'il le dépose, importe-le en doc Claude pour qu'il le retrouve dans ses artifacts.
+4. **Aperçu privé du site** : régénère-le si besoin avec `python scripts/build.py --preview`, puis publie-le en artifact.
+5. **Navigateur intégré** : ses connexions (Brevo…) sont peut-être à refaire sur ce compte. Il se connecte lui-même.
+
+Tout le reste ne dépend pas de Claude et continue de tourner : le site, les robots GitHub, les secrets GitHub, Brevo, Umami, OVH, Search Console.
+
 ## Le projet
 
 - catchdrops.xyz : radar d'airdrops crypto, publié en anglais sur GitHub Pages. Il contient des programmes de points notés de S à C, des échéances, des testnets, un annuaire et un portefeuille de points.
@@ -88,8 +100,8 @@ Le dépôt est **public** : n'écris jamais ici de secret, de mot de passe ni d'
 | Umami Cloud (offre gratuite Hobby) | Actif. L'identifiant du site est dans `config.json`. Événements suivis : ref-click, out-click, share-x, link-copy, fiche-open, csv-export, newsletter-signup. |
 | Brevo (offre gratuite, 300 e-mails par jour) | Liste « Newsletter catchdrops » (id 2) et formulaire dont l'URL est dans `config.json`. Double opt-in avec le modèle n°3, en anglais. Après confirmation, l'abonné revient sur `/?subscribed=1`. Le domaine n'est pas encore authentifié : DKIM et DMARC restent à ajouter chez OVH. |
 | CoinGecko | API gratuite. Le secret `COINGECKO_API_KEY` est optionnel. |
-| Tâche planifiée Claude | « Veille catchdrops : mise à jour des fiches », tous les jours à 7 h 47 (heure de Paris). |
-| Plan de lancement | Doc Claude « Plan de lancement catchdrops », dans ses artifacts. Il existe aussi un aperçu privé du site (build `--preview`). |
+| Tâche planifiée Claude | « Veille catchdrops : mise à jour des fiches », tous les jours à 7 h 47 (heure de Paris). Consigne exacte : `docs/veille-quotidienne.md`. |
+| Plan de lancement | Doc Claude « Plan de lancement catchdrops », créé sur l'ancien compte et exporté en Word pour le transfert. Il existe aussi un aperçu privé du site (build `--preview`). |
 
 **Secrets GitHub attendus** (il les ajoute lui-même) :
 - `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_SECRET` et `X_BEARER_TOKEN` : posts, radar et annonces.
