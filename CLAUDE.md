@@ -1,0 +1,136 @@
+# catchdrops : mémoire du projet pour Claude
+
+Lis ce fichier en premier. Il résume ce qui a été construit et décidé avec le propriétaire, pour reprendre le travail dans n'importe quelle session. Détails techniques : `docs/SETUP.md`. Veille quotidienne : `AGENT.md`, mais c'est la consigne de la tâche planifiée qui fait foi (elle publie directement sur `main`, sans pull request).
+
+Le dépôt est **public** : n'écris jamais ici de secret, de mot de passe ni d'information privée.
+
+## Le projet
+
+- catchdrops.xyz : radar d'airdrops crypto, publié en anglais sur GitHub Pages. Il contient des programmes de points notés de S à C, des échéances, des testnets, un annuaire et un portefeuille de points.
+- Compte X : @catchdrops. E-mail : contact@catchdrops.xyz.
+- Le propriétaire est francophone : réponds-lui en français, en le tutoyant. Il préfère que tu fasses les choses à sa place quand c'est possible, avec des explications simples.
+
+## Règles du propriétaire (non négociables)
+
+- **Secrets** : jamais de clé API, de token ou de mot de passe dans le chat, le code ou un commit. Il les ajoute lui-même dans les secrets GitHub.
+- **Connexions** : ne te connecte jamais à sa place. Dans le navigateur intégré, il se connecte lui-même, par la carte de connexion sécurisée quand elle existe. Ses sessions (Brevo…) y restent ouvertes d'une session Claude à l'autre.
+- **Arnaques** : « il y a des scammers ». Vérifie chaque lien, compte X, date ou montant sur la source officielle : site, documentation, blog, ou compte X lié depuis le site. Les agrégateurs servent seulement à repérer. N'invente jamais un lien ou un compte.
+- **Parrainage** : uniquement ses liens (`data/refs.json`), toujours signalés comme tels. Ne les modifie qu'avec un lien qu'il te donne. Le domaine du lien doit correspondre à un domaine officiel du projet.
+- **Wallets** : ne demande jamais de signature de wallet, nulle part.
+- **Gratuit** : les infos de sécurité restent gratuites, jamais réservées à l'offre Pro.
+- **Newsletter** : consentement explicite (case non cochée) et double opt-in.
+- **Anti-bot** : ne contourne jamais un contrôle anti-bot (Cloudflare, captcha). Arrête-toi et préviens-le.
+- **Suppressions** : suppression définitive seulement s'il la demande explicitement.
+- **Design** : rien qui ressemble à une Pokéball ou à l'univers Nintendo.
+- **Pas de conseil** juridique ni financier : rappelle-le quand c'est pertinent.
+
+## Architecture
+
+- **Sources** : le site part de `site/template.html` (textes en français, traduits au build). Les données sont dans `data/*.json` (en français). La traduction anglaise est dans `i18n/en.json`.
+- **Build** : `python scripts/build.py` génère `dist/` :
+  - l'accueil ;
+  - une page par fiche, avec son image d'aperçu ;
+  - les pages thématiques (airdrops, claim, calendar, testnets, no-token-protocols, et une page par catégorie dès 3 fiches) ;
+  - `privacy/`, `newsletter/` ;
+  - `sitemap.xml`, `robots.txt`, `llms.txt`.
+- **Scripts** :
+  - `update_data.py` : DefiLlama, logos manquants, cours CoinGecko vers `data/market.json` ;
+  - `seo.py` : pages, aperçus, sitemap, titres ;
+  - `newsletter.py` : lettre hebdo vers `build/newsletter-email.html` ;
+  - `alerts.py` : alertes Telegram ;
+  - `indexnow.py` ;
+  - `posts.py` et `xapi.py` : posts X ;
+  - `radar.py`, `news.py` ;
+  - `check.py` : garde-fou ;
+  - `i18n.py`.
+- **Robots GitHub Actions** :
+  - `site.yml` tourne toutes les heures, et à chaque push sur `data/`, `site/`, `scripts/`, `i18n/`, `assets/` ou `config.json`. Étapes : données, build, contrôle, IndexNow, alertes, déploiement.
+  - `posts.yml` : 4 créneaux par jour. Il tourne à blanc tant que la variable `DRY_RUN` n'est pas `false`.
+  - `radar.yml` et `news.yml` : seulement si les variables `RADAR` / `NEWS` valent `true`.
+  - `approve.yml` : validation des posts par `/publier` dans une issue.
+- **Score** :
+  - 5 notes `sub` : certitude du token, générosité, valeur, délai, coût et risque.
+  - Poids : 3, 2, 2, 1,5 et 1,5.
+  - Plafond à 30 si l'équipe dit qu'il n'y aura pas de token.
+  - Tiers : S à partir de 80, A à partir de 65, B à partir de 50, C en dessous.
+- **Anneaux** (`ring`) :
+  - 0 : action ou claim ;
+  - 1 : paiement attendu ;
+  - 2 : token confirmé sans date ;
+  - 3 : points sans token ;
+  - 4 : spéculatif.
+
+## Pièges connus
+
+- **Pousser** : fais toujours `git pull --rebase` avant `git push`, car le robot commite toutes les heures.
+- **Tests** : `test_radar`, `test_news`, `test_market` et `test_seo` écrivent dans `data/` ou `config.json`. Lance-les sur une copie (`cp -r . /tmp/kitcopy`).
+- **Traduction** :
+  - Chaque nouveau texte français doit avoir sa traduction dans `i18n/en.json` : indentation 1, `ensure_ascii=False`, retour à la ligne final conservé.
+  - Les noms propres vont dans `__keep__`.
+  - `build.py` doit afficher « 0 texte(s) sans traduction anglaise ».
+  - Le contrôle ne repère pas les textes sans deux mots consécutifs (« il y a {0} min », « 0 € ») : ajoute-les à la main. Dans les textes HTML, garde `&nbsp;` tel quel.
+- **CSS en Python** : dans une chaîne Python formatée avec `%`, un `%` de CSS s'écrit `%%`. Un build a déjà cassé à cause de ça.
+- **YAML** : un nom d'étape qui contient « : » doit être entre guillemets.
+- **Logos des nouvelles fiches** : ils sont récupérés par l'exécution horaire du robot, pas au push. Pour les avoir tout de suite : `gh api -X POST repos/catchdrops/catchdrops/actions/workflows/site.yml/dispatches -f ref=main`. GraphQL n'est pas disponible depuis Claude, donc passe par `gh api` en REST.
+- **Réseau** : le réseau de la session bloque catchdrops.xyz, cloud.umami.is et sibforms.com. Pour vérifier le site en ligne, utilise le navigateur intégré.
+- **Aperçu local** : `(cd dist && python3 -m http.server 8765)`. La version d'aperçu, avec l'offre Pro visible et les logos intégrés, se génère avec `python scripts/build.py --preview`.
+- **Commits** : messages en français, terminés par les lignes d'attribution que ta session indique.
+
+## Services et comptes (aucun secret ici)
+
+| Service | État |
+|---|---|
+| GitHub Pages + Actions | Dépôt public, donc gratuit. |
+| Domaine catchdrops.xyz (OVH) | Renouvellement d'environ 16 € par an. |
+| Google Search Console | Propriété vérifiée (balise meta dans `config.json`). Sitemap envoyé. |
+| Bing Webmaster Tools | À faire (import depuis Search Console). |
+| IndexNow | Actif. Clé publique dans `config.json`. |
+| Umami Cloud (offre gratuite Hobby) | Actif. L'identifiant du site est dans `config.json`. Événements suivis : ref-click, out-click, share-x, link-copy, fiche-open, csv-export, newsletter-signup. |
+| Brevo (offre gratuite, 300 e-mails par jour) | Liste « Newsletter catchdrops » (id 2) et formulaire dont l'URL est dans `config.json`. Double opt-in avec le modèle n°3, en anglais. Après confirmation, l'abonné revient sur `/?subscribed=1`. Le domaine n'est pas encore authentifié : DKIM et DMARC restent à ajouter chez OVH. |
+| CoinGecko | API gratuite. Le secret `COINGECKO_API_KEY` est optionnel. |
+| Tâche planifiée Claude | « Veille catchdrops : mise à jour des fiches », tous les jours à 7 h 47 (heure de Paris). |
+| Plan de lancement | Doc Claude « Plan de lancement catchdrops », dans ses artifacts. Il existe aussi un aperçu privé du site (build `--preview`). |
+
+**Secrets GitHub attendus** (il les ajoute lui-même) :
+- `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_SECRET` et `X_BEARER_TOKEN` : posts, radar et annonces.
+- `TELEGRAM_BOT_TOKEN` et `TELEGRAM_CHAT_ID` : alertes.
+- `COINGECKO_API_KEY` : optionnel.
+- Une clé API Brevo sera nécessaire pour l'envoi automatique de la newsletter. Cette étape n'est pas encore écrite.
+
+## État au 17 décembre 2026
+
+**Fait** :
+- site en anglais et 37 fiches notées ;
+- une page par fiche et des pages thématiques (référencement) ;
+- cours des tokens et portefeuille de points ;
+- mesure d'audience, Search Console et IndexNow ;
+- newsletter Brevo et générateur de la lettre hebdomadaire ;
+- page confidentialité ;
+- alertes Telegram prêtes ;
+- accueil allégé ;
+- plan de lancement ;
+- offre unique « Gratuit ou Pro » : la page Pro est cachée et son prix reste à définir.
+
+**À faire** (en attente du propriétaire) :
+1. Nom de l'éditeur pour la page confidentialité, à mettre dans `config.json`, champ `legal.publisher`.
+2. Bot Telegram (créé avec @BotFather) et secrets `TELEGRAM_BOT_TOKEN` et `TELEGRAM_CHAT_ID`.
+3. X : compte développeur, crédits, clés en secrets, puis `DRY_RUN` à `false`. Ajouter `RADAR` et `NEWS` s'il veut ces robots.
+4. Brevo :
+   - DKIM et DMARC chez OVH : il se connecte, tu fais la configuration dans le navigateur intégré ;
+   - ensuite, avec la clé API, écrire l'envoi automatique du lundi.
+5. Liens de parrainage manquants : Perpl, TxFlow, Ekiden, 42.space…
+6. Bing Webmaster Tools.
+7. Offre Pro : prix, paiement et lancement. Le vérificateur d'airdrops non réclamés reste aussi à faire.
+8. Dérouler le plan de lancement.
+
+Candidats repérés mais pas ajoutés, faute de source officielle : Opinion (saison 2), Space, Dexari, Limitless.
+
+## Budget (prix vérifiés en décembre 2026)
+
+- Aujourd'hui : environ 0 € par mois, plus le domaine.
+- Si les robots X sont activés :
+  - posts : environ 2 $ par mois avec `"link": "bio"`, environ 24 $ par mois avec un lien dans chaque post (4 par jour) ;
+  - radar : 15 à 40 $ par mois ;
+  - annonces officielles : 13 à 26 $ par mois.
+- Au-delà d'environ 300 abonnés : Brevo Starter, 9 $ par mois.
+- Au-delà de 100 000 événements par mois : Umami Pro, 20 $ par mois.
