@@ -9,5 +9,15 @@
   "status": "posted",
   "img": "queue/img/fiche-apyx-20261218.png",
   "tweet": "dry-e61b010837"
+ },
+ {
+  "id": "fiche-ostium-20261218",
+  "type": "fiche",
+  "cat": "auto",
+  "farm": "ostium",
+  "text": "📌 Airdrop of the day: Ostium\n\nPerps on real-world assets (gold, oil, indices, FX) on Arbitrum, over $53B in cumulative volume; ostium.com now…\n\nCatchdrops score: 54/100 · tier B\nPoints, no token\n\nAllocation, funding, valuation and farming plan 👇\nhttps://catchdrops.xyz/ostium/",
+  "slot": "19:30",
+  "status": "ready",
+  "img": "queue/img/fiche-ostium-20261218.png"
  }
 ]
