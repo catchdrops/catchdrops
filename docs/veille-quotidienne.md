@@ -16,8 +16,13 @@ Préparation
 1. Si le dépôt n'est pas déjà cloné dans ta session, ajoute-le (catchdrops/catchdrops, accès push) puis clone-le. Fais ensuite `git pull --rebase`.
 2. Lis AGENT.md (procédure de veille et interdits) et docs/SETUP.md : ils décrivent les fichiers data/*.json, la traduction (données rédigées en français dans data/, traduction anglaise dans i18n/en.json, site publié en anglais uniquement) et les commandes.
 
+Ordre de priorité (le nombre de recherches web d'une passe est limité)
+1. D'abord les fiches et les testnets qui ont une échéance dans les 14 prochains jours (dueS, due ou événement de data/events.json), puis les fiches en ring 0 et 1.
+2. Ensuite les autres fiches, en commençant par celles dont `ver` est le plus ancien : d'une passe à l'autre, toutes finissent ainsi par être revérifiées.
+3. Garde environ un quart des recherches pour les candidats et les testnets. Si les recherches s'épuisent, publie ce qui a été vérifié et liste dans le résumé les fiches non revérifiées.
+
 Veille (en suivant AGENT.md)
-- Pour chaque fiche de data/farms.json et chaque testnet de data/testnets.json : vérifier le statut (saison en cours, points, snapshot, claim, TGE, règles, incidents) uniquement sur les sources officielles du projet : site, documentation, blog, compte X officiel listé dans data/x_handles.json. Les agrégateurs (airdrops.io, airdropalert, etc.) servent seulement à repérer ; ils ne suffisent jamais seuls pour une date ou un chiffre.
+- Pour chaque fiche de data/farms.json et chaque testnet de data/testnets.json, dans l'ordre de priorité ci-dessus : vérifier le statut (saison en cours, points, snapshot, claim, TGE, règles, incidents) uniquement sur les sources officielles du projet : site, documentation, blog, compte X officiel listé dans data/x_handles.json. Les agrégateurs (airdrops.io, airdropalert, etc.) servent seulement à repérer ; ils ne suffisent jamais seuls pour une date ou un chiffre.
 - Mettre à jour les champs concernés (st, dueS, due, dueTxt, pts, alloc, allocTxt, valo, valoTxt, todo, risks, src, et ring ou sub si le statut change) et mettre `ver` à la date du jour pour chaque fiche vérifiée.
 - Ajouter ou corriger les échéances confirmées dans data/events.json et retirer les événements passés depuis plus de 7 jours.
 - Programme terminé et claim clos : passer la fiche en ring 4 ou la retirer, et le noter dans le résumé.
@@ -34,5 +39,5 @@ Publication
 Commit en français intitulé « Veille du AAAA-MM-JJ », qui liste chaque changement avec sa source, terminé par les lignes d'attribution que ta session indique pour les commits. Puis `git pull --rebase && git push origin main` : le site se redéploie tout seul. Une information douteuse ou contradictoire ne se publie pas : note-la dans le résumé.
 
 Fin
-Un résumé court : ce qui a changé, les nouvelles fiches éventuelles, et ce qui reste à vérifier.
+Un résumé court : ce qui a changé, les nouvelles fiches éventuelles, les fiches non revérifiées, et ce qui reste à vérifier.
 ```
