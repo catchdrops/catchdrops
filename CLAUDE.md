@@ -6,7 +6,7 @@ Le dépôt est **public** : n'écris jamais ici de secret, de mot de passe ni d'
 
 ## Reprise sur un autre compte Claude
 
-Le propriétaire a transféré le projet sur un autre compte Claude en décembre 2026. Si c'est ta première session sur ce compte, vérifie ces points avec lui, dans cet ordre :
+Le propriétaire a transféré le projet sur un autre compte Claude en décembre 2026. **La reprise est faite (18 décembre 2026)** : GitHub est relié au nouveau compte, la veille y a été recréée, le plan de lancement est un doc Claude et l'aperçu privé a été republié. Ne recrée pas la veille : vérifie plutôt la liste des tâches planifiées. Reste au propriétaire : supprimer l'ancienne veille sur l'ancien compte, et se reconnecter à Brevo dans le navigateur intégré le jour où il le faut. Pour mémoire, les étapes de la reprise :
 
 1. **Accès au dépôt** : il faut pouvoir pousser sur catchdrops/catchdrops. Le dépôt appartient au compte GitHub « catchdrops » : le plus simple est que ce compte Claude soit connecté à ce compte GitHub. Sinon, le propriétaire ajoute l'autre compte GitHub en collaborateur, avec droits d'écriture.
 2. **Veille quotidienne** : recrée la tâche planifiée avec la consigne de `docs/veille-quotidienne.md` (même nom, même horaire). Ensuite, rappelle-lui de supprimer l'ancienne tâche sur l'ancien compte, sinon deux veilles publient chaque matin.
@@ -44,7 +44,9 @@ Tout le reste ne dépend pas de Claude et continue de tourner : le site, les rob
   - une page par fiche, avec son image d'aperçu ;
   - les pages thématiques (airdrops, claim, calendar, testnets, no-token-protocols, et une page par catégorie dès 3 fiches) ;
   - `privacy/`, `newsletter/` ;
-  - `sitemap.xml`, `robots.txt`, `llms.txt`.
+  - `sitemap.xml`, `robots.txt`, `llms.txt` ;
+  - deux pages de fond, `methodology/` (méthode de notation et de vérification) et `past-airdrops/` (airdrops passés comparés) ;
+  - `404.html` (adresses absolues, jamais référencée) et `fonts/` (polices servies par le site).
 - **Scripts** :
   - `update_data.py` : DefiLlama, logos manquants, cours CoinGecko vers `data/market.json` ;
   - `seo.py` : pages, aperçus, sitemap, titres ;
@@ -54,7 +56,8 @@ Tout le reste ne dépend pas de Claude et continue de tourner : le site, les rob
   - `posts.py` et `xapi.py` : posts X ;
   - `radar.py`, `news.py` ;
   - `check.py` : garde-fou ;
-  - `i18n.py`.
+  - `i18n.py` ;
+  - `fonts.py` : polices Geist, Geist Mono et Silkscreen servies par le site (`site/fonts/`, licence OFL).
 - **Robots GitHub Actions** :
   - `site.yml` tourne toutes les heures, et à chaque push sur `data/`, `site/`, `scripts/`, `i18n/`, `assets/` ou `config.json`. Étapes : données, build, contrôle, IndexNow, alertes, déploiement.
   - `posts.yml` : 4 créneaux par jour. Il tourne à blanc tant que la variable `DRY_RUN` n'est pas `false`.
@@ -87,6 +90,9 @@ Tout le reste ne dépend pas de Claude et continue de tourner : le site, les rob
 - **Réseau** : le réseau de la session bloque catchdrops.xyz, cloud.umami.is et sibforms.com. Pour vérifier le site en ligne, utilise le navigateur intégré.
 - **Aperçu local** : `(cd dist && python3 -m http.server 8765)`. La version d'aperçu, avec l'offre Pro visible et les logos intégrés, se génère avec `python scripts/build.py --preview`.
 - **Commits** : messages en français, terminés par les lignes d'attribution que ta session indique.
+- **Polices** : elles sont servies par le site. Ne remets pas de lien vers Google Fonts : sa feuille de style bloquait l'affichage de chaque page (environ 0,8 s sur mobile).
+- **Titres des pages** : `seo.fit_title` les garde sous 60 caractères (Google coupe au-delà). Quand le statut d'une fiche dit que le farming est fini (« terminé », « fermeture », « démenti », « pas de saison »…), le titre annonce « What's Next » au lieu de « How to Farm ».
+- **Performance de l'accueil** : les cartes et les sections du bas sont rendues à la demande (`content-visibility`). Mesuré le 18 décembre 2026 : découper le démarrage en petites tâches ou retarder l'animation du haut de page faisait baisser le score Lighthouse ; ne pas réessayer sans mesurer.
 
 ## Services et comptes (aucun secret ici)
 
@@ -121,7 +127,8 @@ Tout le reste ne dépend pas de Claude et continue de tourner : le site, les rob
 - alertes Telegram prêtes ;
 - accueil allégé ;
 - plan de lancement ;
-- offre unique « Gratuit ou Pro » : la page Pro est cachée et son prix reste à définir.
+- offre unique « Gratuit ou Pro » : la page Pro est cachée et son prix reste à définir ;
+- le 18 décembre : pages Méthode et Airdrops passés, page 404, polices servies par le site, titres raccourcis, contrastes du calendrier de l'accueil.
 
 **À faire** (en attente du propriétaire) :
 1. Nom de l'éditeur pour la page confidentialité, à mettre dans `config.json`, champ `legal.publisher`.
@@ -130,10 +137,11 @@ Tout le reste ne dépend pas de Claude et continue de tourner : le site, les rob
 4. Brevo :
    - DKIM et DMARC chez OVH : il se connecte, tu fais la configuration dans le navigateur intégré ;
    - ensuite, avec la clé API, écrire l'envoi automatique du lundi.
-5. Liens de parrainage manquants : Perpl, TxFlow, Ekiden, 42.space…
+5. Liens de parrainage manquants : TxFlow, Ekiden, 42.space… (plus la peine pour Perpl, qui ferme).
 6. Bing Webmaster Tools.
 7. Offre Pro : prix, paiement et lancement. Le vérificateur d'airdrops non réclamés reste aussi à faire.
 8. Dérouler le plan de lancement.
+9. Piste pour l'accueil (score Lighthouse mobile autour de 71) : ne construire les vues Annuaire, Tableau de bord et Guide qu'au moment où on les ouvre.
 
 Candidats repérés mais pas ajoutés, faute de source officielle : Opinion (saison 2), Space, Dexari, Limitless.
 

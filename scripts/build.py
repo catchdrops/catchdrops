@@ -4,6 +4,7 @@ Le site est rédigé en français ; il est publié en anglais uniquement, tradui
   dist/index.html       le site (anglais)
   dist/<id>/index.html  une page par fiche, avec son image d'aperçu dist/og/<id>.png (voir seo.py)
   dist/sitemap.xml, dist/robots.txt, dist/og.png
+  dist/fonts/           polices servies par le site (voir fonts.py)
   dist/fr/index.html    redirection vers l'accueil (ancienne adresse de la version française)
   build/source-fr.html  source française, non publiée (contrôle : python scripts/i18n.py missing)
 Mesure d'audience : config.json → analytics.umami_website_id (vide = aucun script ajouté)."""
@@ -19,6 +20,7 @@ import sys
 import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fonts  # noqa: E402
 import i18n  # noqa: E402
 import seo  # noqa: E402
 from common import CONSTS, LOGO_ALIASES, OBJ_DEFAULT, config, load, path  # noqa: E402
@@ -140,6 +142,8 @@ def main():
         en = en.replace("</head>", ana + "</head>", 1)
     en = en.replace("<!--__FICHE_INDEX__-->", seo.fiche_index(load("farms", []), t), 1)
     en = en.replace("<!--__NEWSLETTER__-->", seo.newsletter_html(cfg, "home"), 1)
+    assert en.count("<!--__FONTS__-->") == 1, "template invalide : emplacement des polices"
+    en = en.replace("<!--__FONTS__-->", fonts.head(inline=a.preview), 1)  # aperçu privé : polices intégrées à la page
     os.makedirs(path("dist", "fr"), exist_ok=True)
     open(path("dist", "index.html"), "w", encoding="utf-8").write(en)
     open(path("dist", "fr", "index.html"), "w", encoding="utf-8").write(redirect_page(cfg))
@@ -150,6 +154,7 @@ def main():
         open(path("dist", "CNAME"), "w").write(dom + "\n")
     fav, fav_svg = favicon_of(fr)
     npages, imgs, sigs = seo.build(cfg, tm, path("dist"), analytics=ana, favicon=fav, favicon_svg=fav_svg)
+    fonts.copy(path("dist"))
     import newsletter
     newsletter.build(cfg, tm, path("dist"))  # dist/newsletter/ : la lettre du lundi, prête pour Brevo
     key = str(cfg.get("indexnow_key") or "").strip()

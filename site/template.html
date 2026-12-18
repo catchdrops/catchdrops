@@ -7,9 +7,7 @@
 <meta name="description" content="Radar des airdrops crypto : programmes de points notés, annuaire des protocoles sans token, levées de fonds, valorisations, estimateur de valeur des points, calendrier des claims et archives des airdrops passés.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' shape-rendering='crispEdges'%3E%3Cpath d='M3 1h8v1h1v1h1v8h-1v1h-1v1h-8v-1h-1v-1h-1v-8h1v-1h1z' fill='%233dffb0'/%3E%3Cpath d='M3 12h8v1h-8zM12 3h1v8h-1zM11 11h1v1h-1z' fill='%231fbf8a'/%3E%3Cpath d='M4 2h3v1h-3zM2 4h1v3h-1zM3 3h1v1h-1z' fill='%23d9fff0'/%3E%3Cpath d='M6 2h2v2h-2zM5 4h4v2h-4zM4 6h6v3h-6zM5 9h4v1h-4z' fill='%2306070b'/%3E%3Cpath d='M5 6h1v2h-1z' fill='%233dffb0'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#06070b">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Silkscreen&display=swap" rel="stylesheet">
+<!--__FONTS__-->
 <style>
 /* VOICE   degen-grade dashboard, crisp and dense, in the spirit of the two references the person picked
    IDEA    a night sky where airdrops fall: coins rain onto the 38 past drops, green if they held, pink if not
@@ -274,7 +272,7 @@ dialog::backdrop{background:rgba(2,3,6,.8)}
 .ct{font-weight:600;font-size:16px}
 .ct .who{color:var(--mute);font-weight:500}
 .cx{color:var(--mute);font-size:14px;margin-top:2px}
-.cal li.past{opacity:.45}
+.cal li.past .cd1,.cal li.past .ct,.cal li.past .cnt{color:var(--mute)}.cal li.past .cnt{border-color:var(--line)}.cal li.past .cd1 small,.cal li.past .who,.cal li.past .cx{color:var(--dim)}
 .cal li .cd1{color:var(--k,var(--ink))}
 .lk{background:none;border:0;padding:0;margin-top:4px;color:var(--mint);font:600 13px Geist,sans-serif;cursor:pointer;min-height:30px}
 .tba{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -708,6 +706,9 @@ h1,h2{font-weight:700;letter-spacing:-.035em}
 .pgt{font:600 12.5px "Geist Mono",monospace;color:var(--cyan);white-space:nowrap}.pgt.done{color:var(--mint)}
 .pc.started{border-color:rgba(61,255,176,.2)}
 .pc{transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s,box-shadow .25s}
+/* rendu à la demande : les cartes et les sections hors écran ne sont mises en page et dessinées qu'en approchant de l'écran (mobile) */
+#cards .pc{content-visibility:auto;contain-intrinsic-size:auto 380px}
+#testnets,#tiers,#calendrier,#howto{content-visibility:auto;contain-intrinsic-size:auto 1600px}
 .pc:hover{border-color:color-mix(in srgb,var(--tc,#3dffb0) 40%,transparent);box-shadow:0 18px 50px -26px color-mix(in srgb,var(--tc,#3dffb0) 65%,transparent)}
 .kweek{color:inherit;text-decoration:none;transition:border-color .2s,background .2s}.kweek:hover{border-color:rgba(61,255,176,.35);background:var(--card2)}
 .hotw{margin-top:22px}
@@ -856,7 +857,7 @@ html.fdrawer,html.fdrawer body{overflow:hidden}
 <a class="skip" href="#farms">Aller aux programmes</a>
 <header class="top" id="top">
  <div class="topin">
-  <a class="logo" href="#radar" aria-label="catchdrops, accueil">
+  <a class="logo" href="#radar">
    <svg width="28" height="28" viewBox="0 0 14 14" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 1h8v1h1v1h1v8h-1v1h-1v1h-8v-1h-1v-1h-1v-8h1v-1h1z" fill="#3dffb0"/><path d="M3 12h8v1h-8zM12 3h1v8h-1zM11 11h1v1h-1z" fill="#1fbf8a"/><path d="M4 2h3v1h-3zM2 4h1v3h-1zM3 3h1v1h-1z" fill="#d9fff0"/><path d="M6 2h2v2h-2zM5 4h4v2h-4zM4 6h6v3h-6zM5 9h4v1h-4z" fill="#06070b"/><path d="M5 6h1v2h-1z" fill="#3dffb0"/></svg>
    <span>catchdrops<span class="x">.xyz</span></span>
   </a>
@@ -1683,7 +1684,7 @@ function renderHist() {
   $("#hTbl tbody").innerHTML = rows.map(h => "<tr>"
     + '<td data-l="Projet" class="first"><b>' + esc(h.n) + '</b><span class="tk">' + esc(h.t) + "</span>" + (h.note ? '<span class="sub">' + esc(h.note) + "</span>" : "") + "</td>"
     + '<td data-l="Date" class="nw">' + esc(monthFmt(h.d)) + "</td>"
-    + '<td data-l="Tokens" class="num">' + esc(h.tok) + "</td>"
+    + '<td data-l="Tokens" class="num">' + esc(LANG === "en" ? String(h.tok).replace(",", ".").replace(/ ?Md$/, "B").replace(/ M$/, "M") : h.tok) + "</td>"
     + '<td data-l="% offre" class="num">' + (h.p != null ? esc(fmtN(h.p, 2) + PCT + "") : "—") + "</td>"
     + '<td data-l="Lancement" class="num">' + (h.l != null ? esc(mark(h) + moneyM(h.l)) : "—") + "</td>"
     + '<td data-l="Plus haut" class="num">' + (h.a != null ? esc(mark(h) + moneyM(h.a)) + (h.ath ? '<span class="sub">le jour du lancement</span>' : "") : "—") + "</td>"

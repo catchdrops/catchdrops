@@ -57,9 +57,11 @@ def card(inner, border=LINE):
             '<tr><td style="padding:16px 18px">%s</td></tr></table></td></tr>') % (CARD, border, inner)
 
 
-def btn(label, url, primary=True):
-    return ('<a href="%s" style="display:inline-block;padding:10px 16px;border-radius:10px;font:600 14px %s;text-decoration:none;%s">%s</a>'
-            % (esc(url), FONT, "background:%s;color:%s" % (MINT, BG) if primary else "border:1px solid #2a303c;color:%s" % INK, esc(label)))
+def btn(label, url, primary=True, sponsored=False):
+    """sponsored : lien de parrainage, marqué rel="sponsored" (consigne de Google pour les liens rémunérés ; sans effet dans un e-mail)."""
+    return ('<a href="%s"%s style="display:inline-block;padding:10px 16px;border-radius:10px;font:600 14px %s;text-decoration:none;%s">%s</a>'
+            % (esc(url), ' rel="sponsored noopener"' if sponsored else "", FONT,
+               "background:%s;color:%s" % (MINT, BG) if primary else "border:1px solid #2a303c;color:%s" % INK, esc(label)))
 
 
 def build(cfg=None, tm=None, dist=None):
@@ -155,7 +157,7 @@ def build(cfg=None, tm=None, dist=None):
                                  MONO, "#2a303c", i + 1, FONT, INK, esc(t(p["n"])),
                                  (' <span style="font:600 12px %s;color:%s">%s %s</span>' % (MONO, MINT, esc(mk["sym"]), esc(seo.money(mk["p"])))) if mk else "",
                                  FONT, MUTE, esc(seo.clip(t(p.get("sum", "")), 170)), btn("Read the guide", page(p), False),
-                                 ('&nbsp;&nbsp;' + btn("Join with our link", r["url"], True)) if ref else "",
+                                 ('&nbsp;&nbsp;' + btn("Join with our link", r["url"], True, sponsored=True)) if ref else "",
                                  FONT, seo.TIER_COL.get(tier, MINT), sc, MONO, MUTE, tier)))
 
     if movers:

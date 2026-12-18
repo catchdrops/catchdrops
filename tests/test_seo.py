@@ -53,9 +53,11 @@ try:
     hubs = [h for h, _ in seo.HUBS] + [c[0] for c in seo.cats({"farms": farms, "t": lambda x: i18n.tr_value(x, tm) if x else x})]
     assert "perp-dex-airdrops" in hubs
     assert "<loc>%s</loc>" % site in sm and all("<loc>%s%s/</loc>" % (site, u) in sm for u in [p["id"] for p in farms] + hubs)
-    assert sm.count("<url>") == len(farms) + len(hubs) + 1
+    extra = [s for s, _ in seo.EXTRA]  # pages de fond : airdrops passés, méthode
+    assert all("<loc>%s%s/</loc>" % (site, s) in sm for s in extra) and "/404" not in sm
+    assert sm.count("<url>") == len(farms) + len(hubs) + len(extra) + 1
     month = __import__("datetime").datetime.now().strftime("%B %Y")
-    for h in hubs:  # pages thématiques : en anglais, datées du mois, reliées aux fiches
+    for h in hubs + extra:  # pages thématiques et pages de fond : en anglais, reliées aux fiches
         page = open(os.path.join(ROOT, "dist", h, "index.html"), encoding="utf-8").read()
         assert '<link rel="canonical" href="%s%s/">' % (site, h) in page and "BreadcrumbList" in page, h
         txt = text_of(page)
@@ -70,7 +72,12 @@ try:
     idx = open(os.path.join(ROOT, "dist", "index.html"), encoding="utf-8").read()
     assert 'property="og:image" content="%sog.png"' % site in idx and 'property="og:title"' in idx and "__FICHE_INDEX__" not in idx
     fidx = re.findall(r'<nav class="fidx"[^>]*>(.*?)</nav>', idx, re.S)[0]
-    assert len(fidx.split("</a>")) - 1 == len(farms) + len(hubs) + 1 and "privacy/" in fidx and 'href="airdrops/"' in fidx
+    assert len(fidx.split("</a>")) - 1 == len(farms) + len(hubs) + len(extra) + 1 and "privacy/" in fidx and 'href="airdrops/"' in fidx
+    assert 'href="methodology/"' in fidx and 'href="past-airdrops/"' in fidx
+    # polices servies par le site (plus de Google Fonts) ; page 404 jamais référencée, avec des adresses absolues
+    assert "fonts.googleapis.com" not in idx and os.path.getsize(os.path.join(ROOT, "dist", "fonts", "geist-latin.woff2")) > 10000
+    nf = open(os.path.join(ROOT, "dist", "404.html"), encoding="utf-8").read()
+    assert 'content="noindex"' in nf and 'rel="canonical"' not in nf and 'href="../' not in nf and 'href="/airdrops/"' in nf
     assert re.search(r"<title>Crypto Airdrops [A-Z][a-z]+ \d{4}: ", idx) and '"@type": "WebSite"' in idx and '"@type": "Organization"' in idx
     # IndexNow : clé publiée, toutes les adresses au premier passage, aucune au second (rien n'a changé)
     key = json.loads(cfg0).get("indexnow_key")

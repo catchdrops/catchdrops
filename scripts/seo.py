@@ -14,6 +14,7 @@ import math
 import os
 import re
 
+import fonts
 import i18n
 from common import load, logo_key, path, score
 
@@ -24,10 +25,9 @@ except ImportError:  # sans Pillow : pages et sitemap quand même, sans images d
 
 TIER_COL = {"claim": "#ff5c7a", "S": "#ffc65c", "A": "#3dffb0", "B": "#a78bfa", "C": "#646c7e"}
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-         '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">\n')
+FONTS = fonts.head(("Geist", "Geist Mono"))  # servies par le site (dist/fonts/), plus par Google Fonts
 SOCIAL = re.compile(r"^(x|twitter)\.com$")
-RESERVED = {"fr", "og", "logos", "assets"}
+RESERVED = {"fr", "og", "logos", "assets", "fonts", "methodology", "past-airdrops"}
 
 
 def pages_of(farms):
@@ -373,7 +373,7 @@ a{color:var(--mint)}.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
 .crumbs{margin:22px 0 14px;font-size:14px;color:var(--mute)}.crumbs a{color:var(--mute);text-decoration:none}.crumbs a:hover{color:var(--mint)}
 .hero{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px}.hero img{width:76px;height:76px;border-radius:20px;flex:none}
 .meta{margin:0 0 4px;color:var(--mute);font-size:14px}h1{margin:0;font-size:clamp(30px,5.4vw,46px);line-height:1.08;letter-spacing:-.035em}
-.tk{display:inline-block;margin-left:10px;padding:2px 11px;border:1px solid rgba(61,255,176,.4);border-radius:999px;color:var(--mint);font:600 15px "Geist Mono",monospace;vertical-align:middle;letter-spacing:0}
+.tk{display:inline-block;margin-left:2px;padding:2px 11px;border:1px solid rgba(61,255,176,.4);border-radius:999px;color:var(--mint);font:600 15px "Geist Mono",monospace;vertical-align:middle;letter-spacing:0}
 .st{display:inline-flex;align-items:center;gap:9px;margin:8px 0 0;font-weight:500}.st i,.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
 .score{margin-left:auto;text-align:right}.score b{display:block;font-size:52px;line-height:1;letter-spacing:-.05em}.score span{color:var(--mute);font-size:14px}
 .sum,.intro{font-size:19px;line-height:1.55;margin:20px 0}.intro{color:#d3d8e2;max-width:760px}
@@ -417,12 +417,30 @@ RING_ANSWER = {
 }
 KIND = {"snap": "Snapshot", "claim": "Claim", "tge": "TGE", "warn": "Warning"}
 HUBS = [("airdrops", "All airdrops"), ("claim", "Claim now"), ("calendar", "Calendar"), ("testnets", "Testnets"), ("no-token-protocols", "No-token protocols")]
+# pages de fond : liées depuis le pied de page, l'accueil et les pastilles des pages thématiques, mais pas depuis le menu du haut
+EXTRA = [("past-airdrops", "Past airdrops"), ("methodology", "How we score")]
+HIST_ASOF = "Nov 24, 2026"  # date des montants de data/hist.json (même date que la colonne de l'accueil, site/template.html) : à changer ensemble
+# statut d'une fiche (en français dans data/farms.json) qui dit que le farming est fini : le titre ne promet plus « How to Farm »
+ENDED = re.compile(r"terminé|fermeture|fermé|démenti|pas de saison|\bclos\b|annulé", re.I)
 
 
 def month(ctx):
     d = ctx["now"]
     return "%s %d" % (["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November",
                        "December"][d.month - 1], d.year)
+
+
+def month_s(ctx):
+    d = ctx["now"]
+    return "%s %d" % (MONTHS[d.month - 1], d.year)
+
+
+def fit_title(*titles, n=60):
+    """Premier titre d'au plus n caractères (Google coupe les titres plus longs dans ses résultats), sinon le plus court."""
+    for t in titles:
+        if len(t) <= n:
+            return t
+    return min(titles, key=len)
 
 
 def logo_url(ctx, name):
@@ -456,7 +474,8 @@ def ranked(ps):
     return sorted(ps, key=lambda p: (score(p)[0] is not None, -(score(p)[0] or 0), p.get("n", "")))
 
 
-def page(ctx, slug, title, desc, main, img="", kind="website", ld=None, active=""):
+def page(ctx, slug, title, desc, main, img="", kind="website", ld=None, active="", robots=""):
+    """robots : « noindex » pour une page à ne pas référencer (elle n'a alors pas d'adresse canonique)."""
     cfg, site = ctx["cfg"], ctx["site"]
     url = site + slug + "/"
     name = cfg.get("site_name", "catchdrops")
@@ -464,18 +483,20 @@ def page(ctx, slug, title, desc, main, img="", kind="website", ld=None, active="
         {"@type": "ListItem", "position": 1, "name": name, "item": site}] + (ld or [])}]
     nav = "".join('<a href="../%s/"%s>%s</a>' % (s, ' aria-current="page"' if s == active else "", esc(l)) for s, l in HUBS)
     idx = " ".join('<a href="../%s/">%s</a>' % (esc(p["id"]), esc(ctx["t"](p["n"]))) for p in sorted(ctx["farms"], key=lambda p: ctx["t"](p["n"]).lower()))
-    hubs = " ".join('<a href="../%s/">%s</a>' % (s, esc(l)) for s, l in HUBS + [(s, c + " airdrops") for s, c, _ in cats(ctx)])
+    hubs = " ".join('<a href="../%s/">%s</a>' % (s, esc(l)) for s, l in HUBS + [(s, c + " airdrops") for s, c, _ in cats(ctx)] + EXTRA[:1])
+    head = ('<meta name="robots" content="%s">\n' % esc(robots)) if robots else '<link rel="canonical" href="%s">\n' % esc(url)
     return ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-            '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n%s%s'
+            '<title>%s</title>\n<meta name="description" content="%s">\n%s%s%s'
             '<meta name="theme-color" content="#06070b">\n%s<style>%s</style>\n%s%s</head>\n<body>\n'
             '<header class="top"><div class="wrap"><a class="brand" href="../">%s<span>%s</span></a><nav class="nav" aria-label="Airdrop pages">%s</nav>'
             '<a class="btn pri" href="../%s">Open the live radar</a></div></header>\n<main class="wrap">\n%s%s</main>\n'
             '<footer><div class="wrap"><h4>Airdrop pages</h4><nav class="idx">%s</nav><h4>Airdrop guides</h4><nav class="idx">%s</nav>'
             '<p><b>%s</b>: the crypto airdrop radar. Every page shows the date it was last checked. Not financial advice.</p>'
             '<p>Some “Join” links are referral links: catchdrops may earn a reward if you sign up with them. They never change scores or rankings.</p>'
-            '<p>Logos belong to their respective projects and are only used to identify them. Follow <a href="https://x.com/%s" rel="noopener">@%s</a> · %s · <a href="../privacy/">Privacy and legal</a></p>'
+            '<p>Logos belong to their respective projects and are only used to identify them. Follow <a href="https://x.com/%s" rel="noopener">@%s</a> · %s · '
+            '<a href="../methodology/">How we score</a> · <a href="../privacy/">Privacy and legal</a></p>'
             '</div></footer>\n</body>\n</html>\n') % (
-        esc(title), esc(desc), esc(url), meta_tags(title, desc, url, img or site + "og.png", cfg, kind),
+        esc(title), esc(desc), head, meta_tags(title, desc, url, img or site + "og.png", cfg, kind),
         ('<link rel="icon" href="%s">\n' % esc(ctx["favicon"])) if ctx["favicon"] else "", FONTS, CSS, ctx["analytics"],
         "".join('<script type="application/ld+json">%s</script>\n' % json.dumps(x, ensure_ascii=False).replace("</", "<\\/") for x in lds),
         MARK_SVG, esc(name), nav, ("#" + ctx["hash"]) if ctx.get("hash") else "", main, newsletter_html(cfg, slug), hubs, idx, esc(name),
@@ -519,13 +540,13 @@ def fiche_table(ctx, ps, ranks=True, due=False):
 
 
 def hub_links(ctx, skip=""):
-    items = [(s, l) for s, l in HUBS if s != skip] + [(s, c + " airdrops") for s, c, _ in cats(ctx) if s != skip]
+    items = [(s, l) for s, l in HUBS if s != skip] + [(s, c + " airdrops") for s, c, _ in cats(ctx) if s != skip] + [x for x in EXTRA[:1] if x[0] != skip]
     return '<div class="hubs">%s</div>\n' % "".join('<a href="../%s/">%s</a>' % (s, esc(l)) for s, l in items)
 
 
 METHOD = ('<p class="note">How the score works: 3 × token certainty + 2 × expected generosity + 2 × expected value + 1.5 × timing + 1.5 × cost and risk, '
           'each rated out of 10, so the maximum is 100. Capped at 30 when the team says no token is planned. Tiers: S ≥ 80, A ≥ 65, B ≥ 50, C below. '
-          '<a href="../#methode">Full method</a></p>\n')
+          '<a href="../methodology/">Full method</a></p>\n')
 
 
 def is_claim(p):
@@ -536,7 +557,8 @@ def hub_airdrops(ctx):
     farms, m = ctx["farms"], month(ctx)
     claim = sorted((p for p in farms if is_claim(p)), key=lambda p: p.get("due") or "9999")
     rest = ranked([p for p in farms if not is_claim(p)])
-    title = "Crypto Airdrops %s: %d Live Programs Ranked by Score" % (m, len(farms))
+    title = fit_title("Crypto Airdrops %s: %d Live Programs Ranked by Score" % (m, len(farms)), "Crypto Airdrops %s: %d Programs Ranked by Score" % (m, len(farms)),
+                "Crypto Airdrops %s: %d Programs Ranked" % (m, len(farms)))
     desc = clip("All %d crypto airdrops and points programs we track, verified on official sources and scored out of 100: what to claim now, "
                 "what to farm next and every deadline. Updated hourly." % len(farms), 158)
     main = (crumbs(("Airdrops", "")) + '<h1>Crypto airdrops, ranked</h1>\n<p class="intro">Every airdrop and points program on the catchdrops radar, '
@@ -550,7 +572,8 @@ def hub_airdrops(ctx):
 def hub_claim(ctx):
     farms, m, t = ctx["farms"], month(ctx), ctx["t"]
     claim = sorted((p for p in farms if is_claim(p)), key=lambda p: p.get("due") or "9999")
-    title = "Airdrops to Claim Now (%s): Deadlines and Official Links" % m
+    title = fit_title("Airdrops to Claim Now (%s): Deadlines and Official Links" % m, "Airdrops to Claim Now: Deadlines & Official Links (%s)" % month_s(ctx),
+                "Airdrops to Claim Now (%s)" % m)
     desc = "Crypto airdrops you can claim right now, with each deadline and the official claim site, checked on official sources and updated hourly."
     rows = []
     for p in claim:
@@ -593,7 +616,7 @@ def hub_calendar(ctx):
         name = ('<a href="../%s/">%s</a>' % (esc(p["id"]), esc(t(p["n"])))) if p else esc(t(n))
         rows.append('<tr><td class="num">%s</td><td><div class="pn"><span>%s</span></div></td><td>%s</td><td>%s%s</td></tr>' % (
             esc(day(d)), name, esc(k), esc(what), ('<span class="sub">%s</span>' % esc(note)) if note else ""))
-    title = "Airdrop Calendar %s: Snapshots, Claims and TGE Dates" % m
+    title = fit_title("Airdrop Calendar %s: Snapshots, Claims and TGE Dates" % m, "Airdrop Calendar %s: Snapshots, Claims & TGEs" % m, "Airdrop Calendar %s" % m)
     desc = "Upcoming crypto airdrop dates: snapshots, claim openings and deadlines, TGEs and network shutdowns, checked on official sources and updated hourly."
     main = (crumbs(("Airdrops", "../airdrops/"), ("Calendar", "")) + "<h1>Airdrop calendar</h1>\n"
             '<p class="intro">Every upcoming date we track: snapshots, claim windows, TGEs and shutdowns. Dates come from official announcements; '
@@ -612,12 +635,13 @@ def hub_testnets(ctx):
         lk = " · ".join('<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>' % (esc(l[1]), esc(t(l[0]))) for l in links if isinstance(l, list) and len(l) > 1)
         dl = "".join("<dt>%s</dt><dd>%s</dd>" % (k, esc(t(x[f]))) for k, f in (("Reward", "reward"), ("Where it stands", "next"), ("Cost", "cost"), ("Funding", "fund")) if x.get(f))
         cards.append('<section class="card tn" id="%s"><p class="meta">%s</p><h2 style="margin:0">%s%s</h2><p class="st"><i style="background:%s"></i>%s</p><p>%s</p><dl>%s</dl>%s%s%s</section>' % (
-            esc(x.get("id", "")), esc(t(x.get("type", ""))), esc(t(x["n"])), ('<span class="tk">%s</span>' % esc(x["tk"])) if x.get("tk") else "",
+            esc(x.get("id", "")), esc(t(x.get("type", ""))), esc(t(x["n"])), (' <span class="tk">%s</span>' % esc(x["tk"])) if x.get("tk") else "",
             TIER_COL["A"] if x.get("st") == "conf" else TIER_COL["B"] if x.get("st") == "live" else TIER_COL["C"], esc(t(x.get("stl", ""))), esc(t(x.get("sum", ""))), dl,
             ("<h3>How to take part</h3><ol>%s</ol>" % "".join("<li>%s</li>" % esc(t(s)) for s in x.get("steps") or [])) if x.get("steps") else "",
             ('<p class="note">%s</p>' % esc(t(x["warn"]))) if x.get("warn") else "", ('<p>%s</p>' % lk) if lk else ""))
     note = ctx["tn_note"]
-    title = "Testnet Airdrops %s: %d Testnets Worth Farming" % (m, len(tn))
+    title = fit_title("Testnet Airdrops %s: %d Testnets Worth Farming" % (m, len(tn)), "Testnet Airdrops %s: %d Testnets to Farm" % (m, len(tn)),
+                "Testnet Airdrops %s" % m)
     desc = "Crypto testnets that may reward early users with an airdrop: status, expected reward, cost and the steps to take, checked on official sources."
     main = (crumbs(("Airdrops", "../airdrops/"), ("Testnets", "")) + "<h1>Testnet airdrops</h1>\n"
             '<p class="intro">Testnets let you try a network before its launch, often for free. Some reward their early users with an airdrop: '
@@ -634,7 +658,8 @@ def hub_notoken(ctx):
         xh = ('<a href="https://x.com/%s" target="_blank" rel="nofollow noopener noreferrer">@%s</a>' % (esc(r[5]), esc(r[5]))) if r[5] and re.fullmatch(r"\w{1,15}", str(r[5])) else ""
         rows.append('<tr><td class="num hide-s">%d</td><td><div class="pn"><span>%s<span class="sub">%s</span></span></div></td><td class="hide-s">%s<span class="sub">%s</span></td><td class="num">%s</td><td class="hide-s">%s</td></tr>' % (
             i + 1, esc(r[1]), " · ".join(x for x in (site, xh) if x), esc(r[2]), esc(str(r[4]).replace("/", ", ")), esc(money((r[3] or 0) * 1e6)), esc(r[8] if len(r) > 8 and r[8] else "—")))
-    title = "Protocols Without a Token (%s): %d Potential Airdrops by TVL" % (m, len(db))
+    title = fit_title("Protocols Without a Token (%s): %d Potential Airdrops by TVL" % (m, len(db)),
+                "Protocols Without a Token: %d Potential Airdrops (%s)" % (len(db), month_s(ctx)), "Protocols Without a Token (%s)" % month_s(ctx))
     desc = clip("%d DeFi protocols with real deposits and no token yet, ranked by TVL from DefiLlama data: where the next airdrops often come from. "
                 "No airdrop is guaranteed." % len(db), 158)
     main = (crumbs(("Airdrops", "../airdrops/"), ("No-token protocols", "")) + "<h1>Protocols without a token</h1>\n"
@@ -648,7 +673,8 @@ def hub_notoken(ctx):
 
 def hub_cat(ctx, slug, cat, ps):
     m = month(ctx)
-    title = "%s Airdrops %s: %d Programs Ranked by Score" % (cat, m, len(ps))
+    title = fit_title("%s Airdrops %s: %d Programs Ranked by Score" % (cat, m, len(ps)), "%s Airdrops (%s): %d Programs Ranked by Score" % (cat, month_s(ctx), len(ps)),
+                "%s Airdrops %s: %d Programs Ranked" % (cat, m, len(ps)))
     desc = clip("The %d %s airdrops and points programs on the catchdrops radar, verified on official sources, scored out of 100 and updated hourly."
                 % (len(ps), cat), 158)
     main = (crumbs(("Airdrops", "../airdrops/"), (cat, "")) + "<h1>%s airdrops</h1>\n" % esc(cat)
@@ -678,7 +704,15 @@ def fiche_html(p, ctx):
     tk = p.get("tk") if p.get("tk") and p["tk"] != "—" and "?" not in p["tk"] else ""
     ver = day(p["ver"]).split(" ")[0] + " " + str(p["ver"])[:4] if p.get("ver") else month(ctx)
     nm = name + (" (%s)" % tk if tk and tk.lower() not in name.lower() else "")
-    title = ("%s Airdrop Claim: Deadline & How to Claim Safely (%s)" if claim else "%s Airdrop: Status, Score & How to Farm (%s)") % (nm, ver)
+    if claim:
+        title = fit_title("%s Airdrop Claim: Deadline & How to Claim Safely (%s)" % (nm, ver), "%s Airdrop Claim: Deadline & How to Claim (%s)" % (nm, ver),
+                    "%s Airdrop Claim: Deadline & How to Claim" % name, "%s Airdrop Claim (%s)" % (name, ver))
+    elif ENDED.search(str(p.get("st", ""))):  # farming fini (points terminés, fermeture, démenti…) : le titre parle de la suite
+        title = fit_title("%s Airdrop: Status, Score & What's Next (%s)" % (nm, ver), "%s Airdrop: Status & What's Next (%s)" % (nm, ver),
+                    "%s Airdrop: Status & What's Next (%s)" % (name, ver), "%s Airdrop Status (%s)" % (name, ver))
+    else:
+        title = fit_title("%s Airdrop: Status, Score & How to Farm (%s)" % (nm, ver), "%s Airdrop: Score & How to Farm (%s)" % (nm, ver),
+                    "%s Airdrop: Score & How to Farm (%s)" % (name, ver), "%s Airdrop: How to Farm (%s)" % (name, ver), "%s Airdrop (%s)" % (name, ver))
     desc = clip("%s %s." % (t(p.get("sum", "")), st if claim else "%s · score %s/100, tier %s" % (st, sc, tier)), 158)
     img = site + "og/" + p["id"] + ".png" if ctx["images"] else ""
     mk = ctx["market"].get(p["id"])
@@ -716,7 +750,7 @@ def fiche_html(p, ctx):
             + '<div class="hero">%s<div><p class="meta">%s</p><h1>%s airdrop%s</h1><p class="st"><i style="background:%s"></i>%s</p></div><div class="score">%s</div></div>\n' % (
                 ('<img src="%s" alt="%s logo" width="76" height="76">' % (lg, esc(name))) if lg else "",
                 esc(" · ".join(x for x in (t(p.get("cat", "")), t(p.get("ch", ""))) if x and x != "—")), esc(name),
-                ('<span class="tk">%s</span>' % esc(p["tk"])) if p.get("tk") and p["tk"] != "—" else "", col, esc(st),
+                (' <span class="tk">%s</span>' % esc(p["tk"])) if p.get("tk") and p["tk"] != "—" else "", col, esc(st),
                 ("<b style=\"color:%s\">%s</b><span>out of 100 · tier %s</span>" % (col, sc, tier)) if not claim else
                 ('<b style="color:%s;font-size:26px">Action needed</b><span>%s</span>' % (col, esc(when(p["due"]) if p.get("due") else t(p.get("dueS", ""))))))
             + '<p class="sum">%s</p>\n%s%s' % (esc(t(p.get("sum", ""))), mkt, ref)
@@ -725,7 +759,7 @@ def fiche_html(p, ctx):
             + '<div class="cols"><section><h2>How to qualify for the %s airdrop</h2><ol>%s</ol></section><section><h2>%s airdrop risks</h2><ul>%s</ul></section></div>\n' % (
                 esc(name), li(p.get("todo")), esc(name), li(p.get("risks")))
             + ('<p class="note">Score %s/100, tier %s. ' % (sc, tier) if not claim else '<p class="note">') + 'How we score: 3 × token certainty + 2 × expected generosity + '
-            '2 × expected value + 1.5 × timing + 1.5 × cost and risk, each out of 10. <a href="../#methode">Full method</a></p>\n'
+            '2 × expected value + 1.5 × timing + 1.5 × cost and risk, each out of 10. <a href="../methodology/">Full method</a></p>\n'
             + '<div class="cols"><section><h2>Official links</h2><ul>%s</ul><p class="note">Always check the address before you connect a wallet.</p></section>'
               '<section><h2>Sources</h2><ul class="src">%s</ul><p class="note">%s</p></section></div>\n' % (
                 links or "<li>No verified link here yet: go through the official X account and docs.</li>", src, ("Last verified: " + day(p["ver"])) if p.get("ver") else "")
@@ -742,14 +776,14 @@ def fiche_html(p, ctx):
 def fiche_index(farms, t, cfg=None):
     """Liens du pied de page de l'accueil : pages thématiques puis toutes les fiches (exploration par les moteurs de recherche)."""
     ctx = {"farms": pages_of(farms), "t": t}
-    hubs = " ".join('<a href="%s/"><b>%s</b></a>' % (s, esc(l)) for s, l in HUBS + [(s, c + " airdrops") for s, c, _ in cats(ctx)])
+    hubs = " ".join('<a href="%s/"><b>%s</b></a>' % (s, esc(l)) for s, l in HUBS + [(s, c + " airdrops") for s, c, _ in cats(ctx)] + EXTRA)
     return hubs + " " + " ".join('<a href="%s/">%s</a>' % (esc(p["id"]), esc(t(p["n"]))) for p in sorted(ctx["farms"], key=lambda p: t(p["n"]).lower())) + ' <a href="privacy/"><b>Privacy and legal</b></a>'
 
 
 def home_meta(farms, cfg, now):
     """Titre, description et données structurées de l'accueil (réécrits à chaque construction : le mois reste à jour)."""
     m = month({"now": now})
-    title = "Crypto Airdrops %s: Live Tracker & Calendar · %s" % (m, cfg.get("site_name", "catchdrops"))
+    title = fit_title("Crypto Airdrops %s: Live Tracker & Calendar · %s" % (m, cfg.get("site_name", "catchdrops")), "Crypto Airdrops %s: Live Tracker & Calendar" % m)
     desc = clip("%d crypto airdrops tracked live: points programs scored out of 100, claim deadlines, TGE calendar and token prices, "
                 "updated hourly. Free, no sign-up." % len(farms), 160)
     site = cfg.get("site_url", "").rstrip("/") + "/"
@@ -801,6 +835,129 @@ def privacy_page(ctx):
     title = "Privacy and Legal Notice · catchdrops"
     desc = "How catchdrops handles your data: cookie-free audience measurement, newsletter with double opt-in, nothing sold. Plus legal notice and disclaimers."
     return title, desc, main, [ld_item(2, "Privacy and legal", ctx["site"] + "privacy/")]
+
+
+def methodology_page(ctx):
+    """Méthode : comment les programmes sont notés et vérifiés (mêmes règles que la carte « Méthode » de l'accueil), en anglais.
+    Page de confiance pour les lecteurs et les moteurs : qui publie, d'où viennent les données, comment marche le parrainage."""
+    cfg, t = ctx["cfg"], ctx["t"]
+    contact = cfg.get("contact", "contact@catchdrops.xyz")
+    pub = str((cfg.get("legal") or {}).get("publisher") or "").strip()
+    crit = [("Token certainty", "× 3", "How likely it is that a token and an airdrop will actually happen."),
+            ("Expected generosity", "× 2", "How large the share set aside for users is likely to be."),
+            ("Expected value", "× 2", "What that share could be worth, given the valuation and the token supply."),
+            ("Timing", "× 1.5", "How soon the reward is expected."),
+            ("Cost and risk", "× 1.5", "What farming costs in fees, capital at risk and time. The higher the rating, the cheaper and safer.")]
+    rings = [r for r in (load("rings", []) or []) if isinstance(r, str)]
+    main = (crumbs(("How we score", "")) + "<h1>How we score crypto airdrops</h1>\n"
+            '<p class="intro">Every program on catchdrops is checked on official sources and scored out of 100 with the same five criteria. '
+            "Here is exactly how it works, so you can judge each score for yourself. Nothing here is financial advice.</p>\n"
+            + "<h2>The score, out of 100</h2>\n<p>Each program gets five ratings out of 10. The score is their weighted sum, so the maximum is 100:</p>\n"
+            + '<div class="scroll"><table class="tbl"><thead><tr><th>Criterion</th><th>Weight</th><th>What it rates</th></tr></thead><tbody>%s</tbody></table></div>\n'
+            % "".join('<tr><td><b>%s</b></td><td class="num">%s</td><td>%s</td></tr>' % c for c in crit)
+            + "<p>The score is capped at 30 when the team says no token is planned.</p>\n"
+            + "<h2>Tiers</h2>\n<ul><li><b>S</b>: 80 or more</li><li><b>A</b>: 65 or more</li><li><b>B</b>: 50 or more</li><li><b>C</b>: below 50</li></ul>\n"
+            "<p>Programs where farming is over and only a claim is left are not scored: they are listed apart, with their deadline, on "
+            '<a href="../claim/">Airdrops to claim now</a>.</p>\n'
+            + (("<h2>The five rings of the radar</h2>\n<p>The radar places each program on a ring, from the most urgent to the most speculative:</p>\n<ul>%s</ul>\n"
+                % "".join("<li><b>Ring %d</b> · %s</li>" % (i, esc(t(r))) for i, r in enumerate(rings))) if rings else "")
+            + "<h2>Potential and difficulty</h2>\n<p>Potential is the average of the generosity and value ratings: high from 7/10, medium from 5/10. "
+            "Difficulty is 10 minus the cost and risk rating, plus the weekly time the guide asks for divided by 5: easy up to 4, medium up to 6, "
+            "hard above. These are rough guides, not promises.</p>\n"
+            + "<h2>Value per point</h2>\n<p>$ per point = FDV × share of the supply allocated to the airdrop ÷ total points. FDVs come from pre-markets, "
+            "Polymarket, the latest funding round, or assumptions stated on the program's page.</p>\n"
+            + "<h2>Sources and checks</h2>\n<ul>"
+            "<li>Links, X accounts, dates and amounts only come from official sources: the project's website, docs, blog, or the X account linked from its website.</li>"
+            "<li>Aggregators only help us spot new programs. They are never enough on their own for a date or a figure.</li>"
+            "<li>We re-check programs on official sources every day, starting with the closest deadlines. Every program page shows the date it was "
+            "last verified and lists its sources.</li>"
+            "<li>Doubtful or contradictory information is not published until an official source confirms it.</li>"
+            "<li>Token prices are refreshed every hour. TVL figures come from DefiLlama.</li></ul>\n"
+            + '<h2>Other data on the site</h2>\n<ul><li><a href="../no-token-protocols/">Protocols without a token</a>: DeFi protocols tracked by DefiLlama '
+            "(public API) with at least $3M in TVL as of Nov 27, 2026, excluding the programs we already score. Their airdrop status is not checked by catchdrops.</li>"
+            '<li><a href="../past-airdrops/">Past airdrops</a>: amounts from AirdropAlert as of %s; “≈” marks a catchdrops estimate from public prices.</li></ul>\n' % HIST_ASOF
+            + "<h2>Referral links</h2>\n<p>Some “Join” links are referral links: catchdrops may earn a reward if you sign up with them, at no extra cost to you. "
+            "They are always labelled, they must point to the project's official domain, and they never change a score or a ranking.</p>\n"
+            + "<h2>Who is behind catchdrops</h2>\n<p>catchdrops.xyz is published by %s. Spotted a mistake or a suspicious link? Write to "
+            '<a href="mailto:%s">%s</a>: every report is checked against official sources. More in our <a href="../privacy/">privacy and legal notice</a>.</p>\n'
+            % (esc(pub) if pub else "the catchdrops team", esc(contact), esc(contact))
+            + '<p class="note">catchdrops gives information, not investment advice. Airdrops are never guaranteed, and crypto assets are risky.</p>\n')
+    title = fit_title("How We Score Crypto Airdrops: Method & Sources · %s" % cfg.get("site_name", "catchdrops"), "How We Score Crypto Airdrops: Method & Sources")
+    desc = clip("How catchdrops checks and scores every crypto airdrop: five criteria rated out of 10, tiers from S to C, official sources only "
+                "and clear referral rules.", 158)
+    return title, desc, main, [ld_item(2, "How we score", ctx["site"] + "methodology/")]
+
+
+def tok_en(s):
+    """Quantité de tokens écrite à la française dans data/hist.json (« 1,16 Md », « 310 M ») → anglais (« 1.16B », « 310M »)."""
+    s = str(s or "").strip()
+    m = re.fullmatch(r"([\d\s.,]+)\s*(Md|M|k)?", s)
+    if not m:
+        return s
+    return m.group(1).replace(" ", "").replace(",", ".") + {"Md": "B", "M": "M", "k": "K"}.get(m.group(2) or "", "")
+
+
+def past_page(ctx):
+    """Les airdrops passés (data/hist.json, montants AirdropAlert) et ceux de 2026 vus on-chain (data/b26.json), en anglais.
+    Aucune date de construction dans la page : son empreinte ne change que si les données changent (IndexNow)."""
+    t = ctx["t"]
+    hist = [h for h in (load("hist", []) or []) if isinstance(h, dict) and h.get("n")]
+    b26 = [b for b in (load("b26", []) or []) if isinstance(b, list) and len(b) >= 4]
+    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+    def mon(d):
+        try:
+            y, m = str(d).split("-")[:2]
+            return "%s %s" % (MONTHS[int(m) - 1], y)
+        except (ValueError, IndexError):
+            return str(d or "")
+
+    def usd_m(v, h):  # montants en millions de dollars ; « ≈ » : calcul catchdrops à partir des prix publics
+        return ("≈ " if h.get("calc") else "") + money(v * 1e6) if num(v) else "—"
+
+    hist.sort(key=lambda h: (-(h.get("a") if num(h.get("a")) else h.get("l") if num(h.get("l")) else -1), h["n"]))
+    rows, both, down = [], 0, 0
+    for h in hist:
+        l, x = h.get("l"), h.get("x")
+        ch = (x / l - 1) * 100 if num(l) and num(x) and l else None
+        if ch is not None:
+            both += 1
+            down += ch < 0
+        rows.append('<tr><td><b>%s</b> <span class="note">%s</span>%s</td><td class="num">%s</td><td class="num hide-s">%s</td><td class="num hide-s">%s</td>'
+                    '<td class="num">%s</td><td class="num">%s%s</td><td class="num">%s</td><td class="num %s">%s</td><td class="num hide-s">%s%s</td></tr>' % (
+                        esc(h["n"]), esc(h.get("t", "")), ('<span class="sub">%s</span>' % esc(t(h["note"]))) if h.get("note") else "",
+                        esc(mon(h.get("d"))), esc(tok_en(h.get("tok"))), esc(("%.2f" % h["p"]).rstrip("0").rstrip(".") + "%") if num(h.get("p")) else "—",
+                        esc(usd_m(l, h)), esc(usd_m(h.get("a"), h)), '<span class="sub">on launch day</span>' if h.get("ath") and num(h.get("a")) else "",
+                        esc(usd_m(x, h)), "" if ch is None else "dn" if ch < 0 else "up", esc(pct(ch)) if ch is not None else "—",
+                        esc(money(h["w"])) if num(h.get("w")) else "—", '<span class="sub">estimated</span>' if h.get("est") and num(h.get("w")) else ""))
+    top = [h["n"] for h in hist[:3]]
+    b_rows = "".join('<tr><td><b>%s</b><span class="sub">%s</span></td><td class="num">%s</td><td class="num %s">%s</td></tr>' % (
+        esc(b[0]), esc(" · ".join(x for x in (t(b[1]), t(b[4]) if len(b) > 4 and b[4] else "") if x)), esc(money(b[2] * 1e6)) if num(b[2]) else "—",
+        "dn" if num(b[3]) and b[3] < 0 else "up", esc(pct(b[3])) if num(b[3]) else "—") for b in b26)
+    main = (crumbs(("Past airdrops", "")) + "<h1>Past crypto airdrops, compared</h1>\n"
+            '<p class="intro">The %d biggest airdrops so far, ranked by their value at peak: the tokens given, the share of the supply, and what they were '
+            "worth at launch, at their peak and on %s.%s</p>\n" % (len(hist), HIST_ASOF, (" %d of the %d airdrops with both figures were worth less on that day than at launch." % (down, both)) if both else "")
+            + hub_links(ctx, "past-airdrops")
+            + '<div class="scroll"><table class="tbl"><thead><tr><th>Airdrop</th><th>Date</th><th class="hide-s">Tokens</th><th class="hide-s">%% of supply</th>'
+            "<th>At launch</th><th>Peak</th><th>%s</th><th>Since launch</th><th class=\"hide-s\">Per wallet at peak</th></tr></thead><tbody>%s</tbody></table></div>\n" % (esc(HIST_ASOF), "".join(rows))
+            + '<p class="note">Amounts from AirdropAlert as of %s; “≈” marks a catchdrops estimate from public prices. Rows without amounts are major airdrops '
+            "listed for reference, with no value tracked in this snapshot. Past airdrops say nothing about future ones. Not financial advice.</p>\n" % HIST_ASOF
+            + (("<h2>2026 airdrops seen on-chain</h2>\n"
+                '<div class="scroll"><table class="tbl"><thead><tr><th>Token</th><th>Value at claim</th><th>Change vs first week</th></tr></thead><tbody>%s</tbody></table></div>\n'
+                '<p class="note">Bitquery, January to September 2026, on Ethereum, BNB Chain, Base and Arbitrum.</p>\n' % b_rows) if b_rows else "")
+            + '<p class="note">Looking for airdrops you can still farm or claim? See <a href="../airdrops/">all live airdrops, ranked</a> and '
+            '<a href="../claim/">airdrops to claim now</a>. How we work: <a href="../methodology/">our method</a>.</p>\n')
+    title = fit_title("Biggest Crypto Airdrops Ever: %d Past Airdrops Compared" % len(hist), "Past Crypto Airdrops: %d Airdrops Compared" % len(hist))
+    desc = clip("The %d biggest crypto airdrops so far, including %s: share of supply, value at launch, at peak and on %s, and per wallet."
+                % (len(hist), " and ".join(top[:2]), HIST_ASOF), 158)
+    return title, desc, main, [ld_item(2, "Past airdrops", ctx["site"] + "past-airdrops/")]
+
+
+def notfound_page(ctx):
+    """Page 404 de GitHub Pages (dist/404.html) : servie à n'importe quelle adresse inconnue, donc liens absolus (voir build)."""
+    main = (crumbs(("Page not found", "")) + '<h1>Page not found</h1>\n<p class="intro">There is nothing at this address. The program may have ended or moved: '
+            "the pages below are kept up to date.</p>\n" + hub_links(ctx) + '<p class="cta"><a class="btn pri" href="../">Open the live radar</a></p>\n')
+    return "Page Not Found · %s" % ctx["cfg"].get("site_name", "catchdrops"), "This page does not exist on catchdrops.", main
 
 def signatures(ctx, pages):
     """Empreinte du contenu utile de chaque adresse (sans les cours ni les heures) : sert à ne signaler aux moteurs que les pages qui changent."""
@@ -854,6 +1011,15 @@ def build(cfg, tm, dist, analytics="", favicon="", favicon_svg=""):
     title, desc, main, ld = privacy_page(ctx)
     os.makedirs(os.path.join(dist, "privacy"), exist_ok=True)
     open(os.path.join(dist, "privacy", "index.html"), "w", encoding="utf-8").write(page(ctx, "privacy", title, desc, main, ld=ld))
+    for slug, fn in (("past-airdrops", past_page), ("methodology", methodology_page)):  # pages de fond (EXTRA) : dans le sitemap et IndexNow
+        title, desc, main, ld = fn(ctx)
+        os.makedirs(os.path.join(dist, slug), exist_ok=True)
+        open(os.path.join(dist, slug, "index.html"), "w", encoding="utf-8").write(page(ctx, slug, title, desc, main, ld=ld))
+        members[slug] = main
+    # page 404 de GitHub Pages : servie à n'importe quelle profondeur, donc adresses absolues ; jamais référencée
+    title, desc, main = notfound_page(ctx)
+    nf = page(ctx, "404", title, desc, main, robots="noindex")
+    open(os.path.join(dist, "404.html"), "w", encoding="utf-8").write(nf.replace('href="../', 'href="/').replace('src="../', 'src="/'))
     for slug, cat, ps in cats(ctx):
         title, desc, main, ld = hub_cat(ctx, slug, cat, ps)
         ctx["hash"] = "farms"
@@ -874,7 +1040,9 @@ def build(cfg, tm, dist, analytics="", favicon="", favicon_svg=""):
             "a TGE calendar and live token prices. Updated hourly. Not financial advice." % len(farms), "", "## Main pages", ""]
     titles = {"airdrops": "All crypto airdrops ranked by score", "claim": "Airdrops to claim now, with deadlines and official links",
               "calendar": "Airdrop calendar: snapshots, claims and TGEs", "testnets": "Testnet airdrops worth farming",
-              "no-token-protocols": "DeFi protocols without a token, ranked by TVL"}
+              "no-token-protocols": "DeFi protocols without a token, ranked by TVL",
+              "past-airdrops": "Past crypto airdrops compared: value at launch, at peak and today",
+              "methodology": "How catchdrops scores and checks airdrops (method and sources)"}
     llms += ["- [%s](%s%s/)" % (titles.get(s, s), site, s) for s in members if s in titles]
     llms += ["- [%s airdrops](%s%s/)" % (c, site, s) for s, c, _ in cats(ctx)]
     llms += ["", "## Airdrop guides", ""] + ["- [%s airdrop](%s%s/): %s" % (t(p["n"]), site, p["id"], clip(t(p.get("sum", "")), 140)) for p in ranked(farms)]
