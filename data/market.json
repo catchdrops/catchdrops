@@ -1,9 +1,9 @@
 {
-"edgex": {"cg": "edgex", "sym": "EDGE", "p": 0.185795, "ch": -0.71, "mc": 65038349, "fdv": 185823853, "at": "2026-12-18T10:53:53.000Z", "src": "CoinGecko"},
-"ethena": {"cg": "ethena", "sym": "ENA", "p": 0.113927, "ch": 2.92, "mc": 1548939746, "fdv": 1709174892, "at": "2026-12-18T10:53:53.000Z", "src": "CoinGecko"},
-"extended": {"cg": "extended-2", "sym": "XTEN", "p": 0.149834, "ch": -2.21, "mc": 44944406, "fdv": 149037274, "at": "2026-12-18T10:53:53.000Z", "src": "CoinGecko"},
-"hyperevm": {"cg": "hyperliquid", "sym": "HYPE", "p": 63.43, "ch": -4.02, "mc": 14933178248, "fdv": 60147002335, "at": "2026-12-18T10:53:53.000Z", "src": "CoinGecko"},
-"lighter": {"cg": "lighter", "sym": "LIT", "p": 2.46, "ch": -0.74, "mc": 616340738, "fdv": 2420762762, "at": "2026-12-18T10:53:53.000Z", "src": "CoinGecko"},
-"paradex": {"cg": "paradex", "sym": "DIME", "p": 0.0169081, "ch": -4.89, "mc": 3096263, "fdv": 16906568, "at": "2026-12-18T10:53:53.000Z", "src": "CoinGecko"},
-"predict": {"cg": "predict-fun", "sym": "PREDICT", "p": 0.733428, "ch": 4.53, "mc": 117367889, "fdv": 733549307, "at": "2026-12-18T10:53:53.000Z", "src": "CoinGecko"}
+"edgex": {"cg": "edgex", "sym": "EDGE", "p": 0.18616466825708106, "ch": null, "mc": 65167753, "fdv": 186193579, "at": "2026-12-18T11:22:56Z", "src": "DefiLlama"},
+"ethena": {"cg": "ethena", "sym": "ENA", "p": 0.11329013410000001, "ch": null, "mc": 1540280983, "fdv": 1699620395, "at": "2026-12-18T11:52:01Z", "src": "DefiLlama"},
+"extended": {"cg": "extended-2", "sym": "XTEN", "p": 0.14960766900212324, "ch": null, "mc": 44876515, "fdv": 148812146, "at": "2026-12-18T11:22:56Z", "src": "DefiLlama"},
+"hyperevm": {"cg": "hyperliquid", "sym": "HYPE", "p": 63.691989075, "ch": null, "mc": 14994857730, "fdv": 60395431430, "at": "2026-12-18T11:52:01Z", "src": "DefiLlama"},
+"lighter": {"cg": "lighter", "sym": "LIT", "p": 2.4669999999999996, "ch": null, "mc": 618094553, "fdv": 2427651111, "at": "2026-12-18T11:52:01Z", "src": "DefiLlama"},
+"paradex": {"cg": "paradex", "sym": "DIME", "p": 0.01699774408747253, "ch": null, "mc": 3112679, "fdv": 16996204, "at": "2026-12-18T11:22:56Z", "src": "DefiLlama"},
+"predict": {"cg": "predict-fun", "sym": "PREDICT", "p": 0.7410845971776657, "ch": null, "mc": 118593147, "fdv": 741207171, "at": "2026-12-18T11:22:56Z", "src": "DefiLlama"}
 }
