@@ -489,7 +489,7 @@
     "https://x.com/arkham/status/2044349118148149422"
    ]
   ],
-  "ver": "2026-12-17"
+  "ver": "2026-12-18"
  },
  {
   "id": "reya",
@@ -557,7 +557,7 @@
     "https://mpost.io/reya-labs-raises-10m-in-funding-to-enhance-development-of-trading-optimized-layer-2-reya-network"
    ]
   ],
-  "ver": "2026-12-17"
+  "ver": "2026-12-18"
  },
  {
   "id": "arc",
@@ -628,7 +628,7 @@
     "https://www.kucoin.com/news/flash/circle-releases-arc-white-paper-10-billion-initial-supply-60-allocated-to-ecosystem-mainnet-expected-in-summer-2026"
    ]
   ],
-  "ver": "2026-12-17"
+  "ver": "2026-12-18"
  },
  {
   "id": "opensea",
@@ -694,7 +694,7 @@
     "https://www.datawallet.com/crypto/top-crypto-airdrops"
    ]
   ],
-  "ver": "2026-12-17"
+  "ver": "2026-12-18"
  },
  {
   "id": "ink",
@@ -786,7 +786,7 @@
     "https://tr.tradingview.com/news/the_block:646d7f883094b:0-kraken-incubated-ethereum-l2-ink-rolls-out-tydro-a-white-label-instance-of-aave-v3-that-supports-the-ink-token"
    ]
   ],
-  "ver": "2026-12-17"
+  "ver": "2026-12-18"
  },
  {
   "id": "apyx",
@@ -854,7 +854,7 @@
     "https://cryptorank.io/drophunting/apyx-activity1111"
    ]
   ],
-  "ver": "2026-12-17"
+  "ver": "2026-12-18"
  },
  {
   "id": "edgex",
@@ -924,7 +924,7 @@
     "https://thedefiant.io/news/defi/amber-group-backed-perp-dex-edgex-to-launch-token-on-march-31"
    ]
   ],
-  "ver": "2026-12-17"
+  "ver": "2026-12-18"
  },
  {
   "id": "paradex",
@@ -1211,7 +1211,7 @@
     "https://docs.symbiotic.fi/points-season2"
    ]
   ],
-  "ver": "2026-12-17"
+  "ver": "2026-12-18"
  },
  {
   "id": "hyperevm",
@@ -1282,7 +1282,7 @@
     "https://x.com/0xMadaba/status/2127038509034663969"
    ]
   ],
-  "ver": "2026-12-17"
+  "ver": "2026-12-18"
  },
  {
   "id": "polymarket",
@@ -1350,7 +1350,7 @@
     "https://www.theblock.co/post/376048/polymarket-cmo-confirms-poly-token-airdrop-plans"
    ]
   ],
-  "ver": "2026-12-17"
+  "ver": "2026-12-18"
  },
  {
   "id": "base",
@@ -1409,7 +1409,7 @@
     "https://www.base.org/blog"
    ]
   ],
-  "ver": "2026-12-17"
+  "ver": "2026-12-18"
  },
  {
   "id": "metamask",
@@ -1443,10 +1443,11 @@
   "todo": [
    "Ne participer qu'aux campagnes affichées dans l'app",
    "Ignorer tout « claim MASK »",
-   "Compétition perps jusqu'au 14 janv. 2027 : les 30 meilleurs traders en PnL réalisé se partagent jusqu'à 1 M$ en mUSD"
+   "Compétition perps du 8 déc. 2026 au 14 janv. 2027, 14 h UTC : opt-in aux MetaMask Rewards et au moins 1 000 $ de volume. Les 30 premiers au PnL total (positions ouvertes comprises) se partagent une cagnotte de 50 000 $ à 1 M$ en mUSD, qui grandit avec le volume de la campagne"
   ],
   "risks": [
-   "Les faux claims de « token MetaMask » sont des arnaques"
+   "Les faux claims de « token MetaMask » sont des arnaques",
+   "Perps MetaMask indisponibles notamment aux États-Unis, au Royaume-Uni, en Ontario et en Belgique"
   ],
   "links": [
    [
@@ -1460,6 +1461,10 @@
     "https://x.com/MetaMask/status/2130395416894001557"
    ],
    [
+    "Centre d'aide MetaMask — Social Perps Competition (8 déc. 2026 – 14 janv. 2027)",
+    "https://support.metamask.com/trade/metamask-rewards/how-to-participate-in-rewards/"
+   ],
+   [
     "MetaMask — What is MetaMask Rewards?",
     "https://support.metamask.io/trade/metamask-rewards/what-is-metamask-rewards/"
    ],
@@ -1468,7 +1473,7 @@
     "https://blockvar.com/en/opportunities/metamask-rewards/"
    ]
   ],
-  "ver": "2026-12-17"
+  "ver": "2026-12-18"
  },
  {
   "id": "risex",
@@ -1545,7 +1550,7 @@
  },
  {
   "id": "arcus",
-  "ver": "2026-12-17",
+  "ver": "2026-12-18",
   "n": "Arcus",
   "tk": "—",
   "cat": "Perp DEX",
@@ -1566,12 +1571,12 @@
   "allocTxt": "Arcus n'a pas de token à ce jour, selon sa FAQ, et n'en annonce aucun. Ses conditions précisent qu'un programme de points ne garantit ni TGE ni airdrop, et l'allocation des points reste à sa seule discrétion.",
   "valo": "n.d.",
   "valoTxt": "Pas de valorisation publique. ≈ 55 M$ de TVL (DefiLlama, 27 nov. 2026).",
-  "pts": "250 000 points par semaine (trading, market making, dépôts conservés, parrainage), distribués le mercredi à 15 h, heure de New York. Saison 0 du 1er juil. au 30 sept. 2026 (points encore masqués), saison 1 depuis le 1er oct., avec 2,25 M de points distribués au 9 déc. Le programme se termine au plus tard fin juin 2027.",
+  "pts": "250 000 points par semaine (trading, market making, dépôts conservés, parrainage), distribués le mercredi à 15 h, heure de New York. Saison 0 du 1er juil. au 30 sept. 2026 (points encore masqués), saison 1 depuis le 1er oct., avec 2,25 M de points distribués au 9 déc. Le programme se termine au plus tard fin juin 2027. Depuis le 16 déc. 2026, les points de parrainage dépendent d'un palier fixé selon ton percentile de points sur 30 jours.",
   "ppt": null,
   "due": null,
   "dueTxt": "Aucune date de TGE · points jusqu'à fin juin 2027 au plus tard",
   "cost": "Capital de trading et frais",
-  "sum": "L'exchange de l'équipe dYdX sur Robinhood Chain, une L2 Arbitrum Orbit : actions tokenisées au comptant et perps, en self-custody et sans KYC.",
+  "sum": "L'exchange de l'équipe dYdX sur Robinhood Chain, une L2 Arbitrum Orbit : actions tokenisées au comptant et perps, en self-custody et sans KYC. Options en alpha sur invitation depuis le 16 déc. 2026, accès complet prévu au T1 2027.",
   "todo": [
    "Bridger de l'USDC vers Robinhood Chain et trader actions tokenisées et perps",
    "Garder des dépôts sur la plateforme : ils rapportent aussi des points",
@@ -1621,6 +1626,10 @@
     "https://arcus.xyz/blog/real-world-rewards-rwa-trading-competition"
    ],
    [
+    "Blog Arcus — options en alpha (16 déc. 2026)",
+    "https://arcus.xyz/blog/options-are-live-on-arcus"
+   ],
+   [
     "AirdropAlert — Arcus",
     "https://airdropalert.com/airdrops/arcus-exchange-robinhood-chain/"
    ],
@@ -1636,7 +1645,7 @@
  },
  {
   "id": "metric",
-  "ver": "2026-12-17",
+  "ver": "2026-12-18",
   "n": "Metric",
   "tk": "—",
   "cat": "DEX spot",
@@ -1881,7 +1890,7 @@
  },
  {
   "id": "xstocks",
-  "ver": "2026-12-17",
+  "ver": "2026-12-18",
   "n": "xStocks",
   "tk": "—",
   "cat": "RWA",
@@ -2294,7 +2303,7 @@
  },
  {
   "id": "hibachi",
-  "ver": "2026-12-17",
+  "ver": "2026-12-18",
   "n": "Hibachi",
   "tk": "HEAT ?",
   "cat": "Perp DEX",
@@ -2315,7 +2324,7 @@
   "allocTxt": "Aucun token annoncé par Hibachi : le ticker HEAT ne circule que sur des agrégateurs. Ni allocation ni conversion des points publiées.",
   "valo": "n.d.",
   "valoTxt": "Pas de valorisation publique. Plus de 10 Md$ de volume cumulé depuis le lancement.",
-  "pts": "Saison régulière terminée le 30 avr. 2026, puis « Playoffs » à 1 M de points par semaine. Fin du programme le 8 nov. 2026 selon ChainCatcher, sans confirmation de Hibachi : sa documentation décrit encore les points hebdomadaires et annonce des « Postseason Points » sans date.",
+  "pts": "Saison régulière terminée le 30 avr. 2026, puis « Playoffs » à 1 M de points par semaine. Fin du programme le 8 nov. 2026 selon ChainCatcher, sans date officielle de Hibachi. Sa page de documentation « Hibachi Points » est introuvable depuis le 17 déc. 2026, même si sa FAQ parle encore de points distribués le lundi.",
   "ppt": null,
   "due": null,
   "dueTxt": "Aucune date de TGE · l'équipe se recentre sur le change (FX) en stablecoins",
@@ -2330,7 +2339,8 @@
    "Token non confirmé : le ticker HEAT vient d'agrégateurs, pas de Hibachi",
    "Aucune date de TGE ni allocation publiée",
    "Virage vers le change institutionnel : les priorités du produit bougent",
-   "Architecture ZK : activité et récompenses plus difficiles à vérifier soi-même"
+   "Architecture ZK : activité et récompenses plus difficiles à vérifier soi-même",
+   "Interface interdite aux États-Unis et au Royaume-Uni, et contourner cette restriction avec un VPN est interdit"
   ],
   "links": [
    [
@@ -2348,8 +2358,12 @@
     "https://x.com/hibachi_xyz/status/2048822266553614631"
    ],
    [
-    "Docs Hibachi — points",
-    "https://docs.hibachi.xyz/hibachi-rewards/hibachi-points"
+    "Docs Hibachi — FAQ (points du lundi, page non mise à jour)",
+    "https://docs.hibachi.xyz/faq"
+   ],
+   [
+    "Hibachi — conditions d'utilisation (États-Unis et Royaume-Uni exclus)",
+    "https://hibachi.xyz/terms"
    ],
    [
     "ChainCatcher — fin des points le 8 nov.",
@@ -2367,14 +2381,14 @@
  },
  {
   "id": "perpl",
-  "ver": "2026-12-17",
+  "ver": "2026-12-18",
   "n": "Perpl",
   "tk": "—",
   "cat": "Perp DEX",
   "ch": "Monad",
   "ring": 4,
-  "st": "Fermeture annoncée",
-  "dueS": "17 déc.",
+  "st": "Fermeture en cours",
+  "dueS": "3 janv. 2027",
   "sub": [
    1,
    6,
@@ -2396,7 +2410,7 @@
   "sum": "Le carnet d'ordres de perps entièrement on-chain de Monad, soutenu par Dragonfly. Le 10 déc. 2026, l'équipe a annoncé la fermeture progressive de la plateforme (« wind down ») : fin du trading le 17 déc., retraits possibles jusqu'au 31 janv. 2027.",
   "todo": [
    "Ne plus déposer sur Perpl",
-   "Fermer tes positions avant la fin du trading, le 17 déc. 2026 : les ordres ouverts seront annulés et les positions restantes soldées au dernier prix mark",
+   "Vérifier ton solde : selon le calendrier annoncé, les ordres encore ouverts le 17 déc. 2026 sont annulés et les positions restantes soldées au dernier prix mark",
    "Retirer tes fonds sur app.perpl.xyz avant le 3 janv. 2027, puis uniquement via recovery.perpl.xyz jusqu'au 31 janv. 2027",
    "Suivre @perpltrade pour le sort des points"
   ],
@@ -2680,7 +2694,7 @@
     "https://www.rootdata.com/projects/detail/inteltrade?k=MjYxNzI%3D"
    ]
   ],
-  "ver": "2026-12-17"
+  "ver": "2026-12-18"
  },
  {
   "id": "42space",
