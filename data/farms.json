@@ -91,7 +91,7 @@
   "sum": "Perp DEX self-custody fondé par d'anciens de Revolut, réglé sur Arc (Circle) depuis le 22 oct. 2026. XTEN est lancé depuis le 30 nov. : 300 M (30 %) vont aux détenteurs de points, débloqués à 100 %.",
   "todo": [
    "Signer les « Community Distribution Terms » dans l'app avant le 31 déc. 2026, 23:59 UTC : sans signature, ta part part au fonds écosystème",
-   "Après la signature, les XTEN arrivent au fil de l'eau sur ton compte Extended",
+   "Après la signature, les XTEN arrivent au fil de l'eau sur ton compte Extended ; un contrôle de conformité peut retarder la livraison",
    "Dans l'UE, pas de spot XTEN sur Extended au lancement (MiCA) : le claim, le staking et les transferts restent possibles",
    "Staking : 7 jours de file d'attente pour en sortir, sans récompenses pendant ce délai"
   ],
@@ -162,6 +162,7 @@
   "sum": "Perp DEX qui ferme : il a annulé son TGE le 15 oct. 2026 et reverse ses revenus et des fonds de l'équipe en un airdrop unique de DUSD.",
   "todo": [
    "Réclamer ton DUSD avant le 31 déc. 2026, 08:00 UTC",
+   "Réclamer aussi ton reste de rendement réseau (« network yield ») sur la page Network de standx.com : il n'est plus distribué",
    "Fermer tes positions avant le 15 janv. 2027 : celles qui restent seront fermées d'office",
    "Retirer tes fonds ou demander le rachat du DUSD avant le 31 janv. 2027 : un rachat demandé est bloqué 7 jours et ne peut plus être annulé"
   ],
@@ -183,6 +184,10 @@
    [
     "StandX — avis de fermeture sur le site officiel",
     "https://standx.com/"
+   ],
+   [
+    "StandX — fin du rendement réseau (page Network)",
+    "https://standx.com/network"
    ],
    [
     "Docs StandX — rachat du DUSD (7 jours de blocage)",
@@ -227,7 +232,8 @@
   ],
   "risks": [
    "Faux sites « Grass claim » très répandus",
-   "Montants non réclamés au 22 janv. 2027 conservés par Grass"
+   "Montants non réclamés au 22 janv. 2027 conservés par Grass",
+   "Grass ne t'écrit jamais en premier en message privé"
   ],
   "links": [
    [
@@ -732,7 +738,8 @@
    "Ink Points indisponibles au Royaume-Uni",
    "Points sans valeur garantie",
    "Calendrier et allocations susceptibles de changer, selon Ink",
-   "INK pourrait ne pas être disponible dans tous les pays"
+   "INK pourrait ne pas être disponible dans tous les pays",
+   "La fondation Ink ne t'enverra jamais de message privé et ne te contactera jamais en premier au sujet d'INK : méfie-toi de tout message qui s'en réclame"
   ],
   "links": [
    [
@@ -886,7 +893,8 @@
   "sum": "Le perp DEX qui a continué à payer après son airdrop, avec des montants modestes.",
   "todo": [
    "Ne viser que les campagnes ponctuelles annoncées",
-   "Copy trading on-chain du 16 déc. 2026 au 6 janv. 2027, 03:00 UTC, sur inscription : 30 % de remise sur les frais de copy trading, pertes nettes remboursées jusqu'à 100 USDC pour les 100 premiers nouveaux copieurs, et 3 000 à 10 000 USDC pour le top 10 en PnL selon le volume total, versés sous 7 jours ouvrés après la fin"
+   "Copy trading on-chain du 16 déc. 2026 au 6 janv. 2027, 03:00 UTC, sur inscription : 30 % de remise sur les frais de copy trading, pertes nettes remboursées jusqu'à 100 USDC pour les 100 premiers nouveaux copieurs, et 3 000 à 10 000 USDC pour le top 10 en PnL selon le volume total, versés sous 7 jours ouvrés après la fin",
+   "Traders d'edgeX entre le TGE et le 31 oct. 2026 : package Thanksgiving de 4 000 à 1 000 000 EDGE, débloqué par 3 à 5 % des frais de tes propres trades après un dépôt net, plus 3 % d'APR réclamable chaque jour ; aucune date de fin écrite, la page officielle n'affiche qu'un compte à rebours"
   ],
   "risks": [
    "Controverse sur la distribution en avril 2026",
@@ -910,6 +918,10 @@
    [
     "edgeX — lancement du copy trading on-chain (16 déc. 2026)",
     "https://pro.edgex.exchange/en-US/news/article/edgex"
+   ],
+   [
+    "edgeX — Thanksgiving Rewards : package EDGE (traders du TGE au 31 oct. 2026)",
+    "https://pro.edgex.exchange/en-US/event/activity-landing-pages/thanksgiving"
    ],
    [
     "CoinGecko — cours d'EDGE",
@@ -1025,7 +1037,8 @@
    "Préférer la constance au volume artificiel : auto-trading et sybils exclus",
    "Le parrainage se débloque après 10 000 $ de volume cumulé : 10 % des points de tes filleuls te reviennent, et eux gagnent 5 % de points en plus",
    "Suivre le snapshot hebdomadaire du jeudi",
-   "Calendrier de l'Avent jusqu'au 25 déc. : une récompense par jour en restant actif sur les perps, le spot, Print et Neptune"
+   "Calendrier de l'Avent jusqu'au 25 déc. : une récompense par jour en restant actif sur les perps, le spot, Print et Neptune",
+   "Campagne « Pacifica Milestones » jusqu'au 17 janv. 2027 : des points en atteignant des objectifs de volume sur les perps ou de primes sur Print ; tes trades on-chain passés peuvent t'y qualifier"
   ],
   "risks": [
    "Aucun token annoncé",
@@ -1047,7 +1060,7 @@
     "https://pacifica.gitbook.io/docs/referral-and-affiliate-program"
    ],
    [
-    "Pacifica — événements (calendrier de l'Avent)",
+    "Pacifica — événements (calendrier de l'Avent, Milestones)",
     "https://app.pacifica.fi/events"
    ],
    [
@@ -1248,7 +1261,8 @@
   ],
   "risks": [
    "Purement spéculatif",
-   "Déblocages mensuels de l'équipe"
+   "Déblocages mensuels de l'équipe",
+   "Faux « checkers » d'éligibilité (saison 2, « anniversaire » du HYPE) relayés par des comptes qui imitent Hyperliquid ou par des comptes piratés : Hyperliquid n'en a annoncé aucun, n'y connecte jamais ton wallet"
   ],
   "links": [
    [
@@ -1282,7 +1296,7 @@
     "https://x.com/0xMadaba/status/2127038509034663969"
    ]
   ],
-  "ver": "2026-12-18"
+  "ver": "2026-12-19"
  },
  {
   "id": "polymarket",
@@ -1680,7 +1694,8 @@
   "risks": [
    "Aucun token annoncé",
    "Prix d'oracle : un oracle défaillant peut fausser les prix",
-   "Audité par Zellic et Sherlock, ce qui ne garantit pas l'absence de faille"
+   "Audité par Zellic et Sherlock, ce qui ne garantit pas l'absence de faille",
+   "Metric peut modifier à sa seule discrétion les points déjà distribués"
   ],
   "links": [
    [
@@ -2089,7 +2104,7 @@
   "alloc": "Non annoncée",
   "allocTxt": "Aucun token officiel : des tickers ont été évoqués ($PHYGTL, $PKMN), sans annonce de lancement.",
   "valo": "n.d.",
-  "valoTxt": "Pas de token. Plus de 250 M$ de volume et 520 000 unités vendues (FinanceFeeds, août 2026).",
+  "valoTxt": "Pas de token. 167,9 M$ de volume échangé, 1,9 M de transactions et plus de 100 000 collectionneurs, selon le site officiel (déc. 2026).",
   "pts": "Points sur chaque achat, packs comme marketplace ; chaque semaine, le top 10 du classement se partage plus de 1 000 $ de bons d'achat de packs.",
   "ppt": null,
   "due": null,
@@ -2173,7 +2188,7 @@
   "cost": "Capital de trading et frais (0,02 % maker, 0,05 % taker)",
   "sum": "Les perps d'Ondo sur actions, ETF et matières premières, 24 h/24. Les participants de la saison 1 réclament leurs récompenses ; la saison 2 tourne déjà.",
   "todo": [
-   "Si tu as tradé avant le 30 nov. : réclamer ta saison 1 avant le 28 déc., 13 h 30 UTC, uniquement via le portail de l'Ondo Foundation",
+   "Si tu as tradé jusqu'au 30 nov. inclus : réclamer ta saison 1 avant le 28 déc., 13 h 30 UTC, uniquement via le portail de l'Ondo Foundation",
    "Trader ou garder des positions ouvertes pour les points de la saison 2",
    "Placer des ordres à moins de 0,25 % du prix moyen pour la cagnotte USDC de liquidité"
   ],
