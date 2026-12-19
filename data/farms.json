@@ -2778,5 +2778,79 @@
    ]
   ],
   "ver": "2026-12-19"
+ },
+ {
+  "id": "dexari",
+  "ver": "2026-12-19",
+  "n": "Dexari",
+  "tk": "—",
+  "cat": "Perp DEX",
+  "ch": "Hyperliquid",
+  "ring": 3,
+  "st": "Points, sans token",
+  "dueS": "Aucune date",
+  "sub": [
+   3,
+   4,
+   3,
+   3,
+   5
+  ],
+  "fund": null,
+  "fundTxt": "Montant non publié. Le site cite parmi ses soutiens Prelude, Lemniscap, Binance.US, Infinite Field et Kiln.",
+  "alloc": "Non annoncée",
+  "allocTxt": "Aucun token ni airdrop annoncés. Selon ses conditions d'utilisation, les points Dexari sont promotionnels et sans valeur monétaire : ils ne se vendent pas, ne se transfèrent pas et ne s'échangent pas contre de l'argent.",
+  "valo": "n.d.",
+  "valoTxt": "Pas de valorisation publique.",
+  "pts": "Saison 2 des points en cours, distribués chaque mercredi, sans date de début ni de fin publiée. Les points récompensent le trading spot et perps dans l'app, la découverte de ses fonctions, le parrainage, l'affiliation et des missions ; seules les actions faites directement sur Dexari comptent. Multiplicateurs cumulables : jusqu'à x3 selon le palier du compte (Emperor) et x2 pendant certains événements. Dexari précise que les premières saisons pèseront plus lourd que les suivantes.",
+  "ppt": null,
+  "due": null,
+  "dueTxt": "Aucune date",
+  "cost": "Capital de trading et frais",
+  "sum": "Application mobile en self-custody (iOS et Android) pour trader les perps et le spot de Hyperliquid, dont elle utilise le carnet d'ordres on-chain : plus de 300 marchés. Son programme de points en est à la saison 2.",
+  "todo": [
+   "Installer l'app depuis dexari.com et trader spot ou perps : seuls les ordres passés dans Dexari rapportent des points",
+   "Monter en palier pour un multiplicateur plus fort (jusqu'à x3 au palier Emperor)",
+   "Vérifier tes points après la distribution du mercredi"
+  ],
+  "risks": [
+   "Aucun token annoncé : selon les conditions, les points n'ont aucune valeur monétaire",
+   "Les premières saisons pèsent plus lourd : la saison 2 compte moins que la première",
+   "Dexari n'a pas fait d'audit externe, selon sa FAQ ; seuls ses partenaires techniques sont audités",
+   "Perps : accès restreint dans certains pays, selon la FAQ",
+   "Coût réel = frais + risque de liquidation"
+  ],
+  "links": [
+   [
+    "Site officiel",
+    "https://www.dexari.com"
+   ],
+   [
+    "X : @DexariDotCom",
+    "https://x.com/DexariDotCom"
+   ]
+  ],
+  "src": [
+   [
+    "Centre d'aide Dexari — programme de points (saison 2)",
+    "https://help.dexari.com/rewards/points"
+   ],
+   [
+    "Dexari — site officiel : Hyperliquid, soutiens et comptes officiels",
+    "https://www.dexari.com/"
+   ],
+   [
+    "Dexari — qu'est-ce que Dexari ?",
+    "https://www.dexari.com/learn/what-is-dexari"
+   ],
+   [
+    "Centre d'aide Dexari — FAQ (audit, restrictions)",
+    "https://help.dexari.com/resources/faqs"
+   ],
+   [
+    "Centre d'aide Dexari — conditions d'utilisation (points sans valeur monétaire)",
+    "https://help.dexari.com/legal/terms-of-use"
+   ]
+  ]
  }
 ]
