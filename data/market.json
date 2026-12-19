@@ -1,9 +1,9 @@
 {
-"edgex": {"cg": "edgex", "sym": "EDGE", "p": 0.200212, "ch": 4.96, "mc": 70248182, "fdv": 200709091, "at": "2026-12-19T18:51:56.000Z", "src": "CoinGecko"},
-"ethena": {"cg": "ethena", "sym": "ENA", "p": 0.126823, "ch": 9.7, "mc": 1723114879, "fdv": 1901368142, "at": "2026-12-19T18:51:56.000Z", "src": "CoinGecko"},
-"extended": {"cg": "extended-2", "sym": "XTEN", "p": 0.178367, "ch": -0.63, "mc": 53492381, "fdv": 176632323, "at": "2026-12-19T18:51:56.000Z", "src": "CoinGecko"},
-"hyperevm": {"cg": "hyperliquid", "sym": "HYPE", "p": 65.86, "ch": 0.6, "mc": 15498927978, "fdv": 62438219319, "at": "2026-12-19T18:51:56.000Z", "src": "CoinGecko"},
-"lighter": {"cg": "lighter", "sym": "LIT", "p": 2.56, "ch": 3.69, "mc": 638397039, "fdv": 2507391906, "at": "2026-12-19T18:51:56.000Z", "src": "CoinGecko"},
-"paradex": {"cg": "paradex", "sym": "DIME", "p": 0.02058388, "ch": 16.11, "mc": 3768926, "fdv": 20579522, "at": "2026-12-19T18:51:56.000Z", "src": "CoinGecko"},
-"predict": {"cg": "predict-fun", "sym": "PREDICT", "p": 0.75528, "ch": 0.11, "mc": 120807574, "fdv": 755047340, "at": "2026-12-19T18:51:56.000Z", "src": "CoinGecko"}
+"edgex": {"cg": "edgex", "sym": "EDGE", "p": 0.200654, "ch": 4.58, "mc": 70310305, "fdv": 200886584, "at": "2026-12-19T19:43:58.000Z", "src": "CoinGecko"},
+"ethena": {"cg": "ethena", "sym": "ENA", "p": 0.12886, "ch": 10.3, "mc": 1751988750, "fdv": 1933228965, "at": "2026-12-19T19:43:58.000Z", "src": "CoinGecko"},
+"extended": {"cg": "extended-2", "sym": "XTEN", "p": 0.177151, "ch": 4.24, "mc": 53173142, "fdv": 175578344, "at": "2026-12-19T19:43:58.000Z", "src": "CoinGecko"},
+"hyperevm": {"cg": "hyperliquid", "sym": "HYPE", "p": 66.26, "ch": 1.45, "mc": 15595570278, "fdv": 62827547736, "at": "2026-12-19T19:43:58.000Z", "src": "CoinGecko"},
+"lighter": {"cg": "lighter", "sym": "LIT", "p": 2.58, "ch": 3.52, "mc": 644476346, "fdv": 2531269220, "at": "2026-12-19T19:43:58.000Z", "src": "CoinGecko"},
+"paradex": {"cg": "paradex", "sym": "DIME", "p": 0.02025849, "ch": 13.16, "mc": 3709839, "fdv": 20256888, "at": "2026-12-19T19:43:58.000Z", "src": "CoinGecko"},
+"predict": {"cg": "predict-fun", "sym": "PREDICT", "p": 0.751587, "ch": -1.44, "mc": 120270938, "fdv": 751693365, "at": "2026-12-19T19:43:58.000Z", "src": "CoinGecko"}
 }
