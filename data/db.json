@@ -97,7 +97,7 @@
 ["revert", "Revert", "Lending", 3.8, "Ethereum/Base/Arbitrum", "revertfinance", "revert.finance", "revert-lend", "2025-05"],
 ["subseaprotocol", "OpenGDP", "Restaking", 3.7, "Ethereum/Arbitrum/Mantle", "OpenGDP", "opengdp.network", "opengdp-shared-security", "2024-04"],
 ["bumpin-trade", "Bumpin", "Derivatives", 3.6, "Solana", "BumpinTrade", "bumpin.trade", "", "2025-03"],
-["shmonad", "ShMonad", "Liquid Staking", 3.5, "Monad", "0xFastLane", "shmonad.xyz", "", "2025-11"],
+["shmonad", "ShMonad", "Liquid Staking", 3.6, "Monad", "0xFastLane", "shmonad.xyz", "", "2025-11"],
 ["capyfi", "Capyfi", "Lending", 3.3, "Ethereum/Base/LaChain Network", "CapyFi_Protocol", "capyfi.com", "", "2024-08"],
 ["troves", "Troves", "Yield", 3.2, "Starknet", "trovesfi", "troves.fi", "", "2024-08"],
 ["verus-market", "Verus Market", "Dexs", 3.1, "Verus", "VerusCoin", "eth.verusbridge.io", "verus-market", "2025-01"],
