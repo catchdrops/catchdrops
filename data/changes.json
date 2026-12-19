@@ -6,5 +6,6 @@
 {"type": "token_launched", "id": "saturn", "n": "Saturn", "sym": "STRN", "listed": "2026-04", "at": "2026-12-10T20:38:50Z"},
 {"type": "new_protocol", "id": "twyne", "n": "Twyne", "cat": "Lending", "tvl": 8.7, "ch": "Ethereum", "at": "2026-12-12T19:29:08Z"},
 {"type": "new_protocol", "id": "hyperlink", "n": "HyperLink", "cat": "Liquid Staking", "tvl": 7.9, "ch": "Hyperliquid L1", "at": "2026-12-15T18:34:12Z"},
-{"type": "new_protocol", "id": "injective-orderbook", "n": "Injective", "cat": "Derivatives", "tvl": 3.0, "ch": "Injective", "at": "2026-12-18T15:49:08Z"}
+{"type": "new_protocol", "id": "injective-orderbook", "n": "Injective", "cat": "Derivatives", "tvl": 3.0, "ch": "Injective", "at": "2026-12-18T15:49:08Z"},
+{"type": "new_protocol", "id": "stargate", "n": "StarGate", "cat": "Farm", "tvl": 3.0, "ch": "VeChain", "at": "2026-12-19T20:46:54Z"}
 ]
