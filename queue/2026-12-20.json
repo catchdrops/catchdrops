@@ -16,7 +16,17 @@
   "cat": "auto",
   "text": "🆕 3 new tokenless protocols spotted this week (TVL ≥ $3M):\n\n• HyperLink · Liquid Staking · $7.9M\n• Injective · Perps · $3M\n• StarGate · Farm · $3M\n\nThe full directory 👇\nhttps://catchdrops.xyz/#annuaire",
   "slot": "16:30",
+  "status": "posted",
+  "img": "queue/img/digest-20261220.png",
+  "tweet": "dry-86819838cc"
+ },
+ {
+  "id": "cd-2026-12-21-arcus",
+  "type": "countdown",
+  "cat": "auto",
+  "text": "⏰ Tomorrow: End of the RWA competition (Arcus)\n\n15 winners share $20,000 in USDG and 20,000 points; at least $100,000 in taker volume on RWA perps; payout scheduled for Dec 30\n\nFull details on catchdrops 👇\nhttps://catchdrops.xyz/arcus/",
+  "slot": "19:30",
   "status": "ready",
-  "img": "queue/img/digest-20261220.png"
+  "img": "queue/img/cd-2026-12-21-arcus.png"
  }
 ]
