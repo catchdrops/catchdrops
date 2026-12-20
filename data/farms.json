@@ -92,12 +92,14 @@
   "todo": [
    "Signer les « Community Distribution Terms » dans l'app avant le 31 déc. 2026, 23:59 UTC : sans signature, ta part part au fonds écosystème",
    "Après la signature, les XTEN arrivent au fil de l'eau sur ton compte Extended ; un contrôle de conformité peut retarder la livraison",
+   "Compte Starknet : désigner un wallet EVM en self-custody doté d'un compte Extended actif pour recevoir tes XTEN ; une adresse de dépôt d'exchange ou toute autre adresse custodiale ne peut pas les recevoir",
    "Dans l'UE, pas de spot XTEN sur Extended au lancement (MiCA) : le claim, le staking et les transferts restent possibles",
    "Staking : 7 jours de file d'attente pour en sortir, sans récompenses pendant ce délai"
   ],
   "risks": [
    "Part non signée au 31 déc. perdue (reversée au fonds écosystème)",
-   "Ne passer que par extended.exchange"
+   "Ne passer que par extended.exchange",
+   "Le claim se fait uniquement dans l'app Extended et sans aucun paiement : Extended ne te demandera jamais ta phrase de récupération ni tes clés privées, en message privé ou autrement"
   ],
   "links": [
    [
@@ -894,7 +896,7 @@
   "todo": [
    "Ne viser que les campagnes ponctuelles annoncées",
    "Copy trading on-chain du 16 déc. 2026 au 6 janv. 2027, 03:00 UTC, sur inscription : 30 % de remise sur les frais de copy trading, pertes nettes remboursées jusqu'à 100 USDC pour les 100 premiers nouveaux copieurs, et 3 000 à 10 000 USDC pour le top 10 en PnL selon le volume total, versés sous 7 jours ouvrés après la fin",
-   "Traders d'edgeX entre le TGE et le 31 oct. 2026 : package Thanksgiving de 4 000 à 1 000 000 EDGE, débloqué par 3 à 5 % des frais de tes propres trades après un dépôt net, plus 3 % d'APR réclamable chaque jour ; aucune date de fin écrite, la page officielle n'affiche qu'un compte à rebours"
+   "Traders d'edgeX entre le TGE et le 31 oct. 2026 : package Thanksgiving de 4 000 à 1 000 000 EDGE, débloqué par 3 à 5 % des frais de tes propres trades, plus 3 % d'APR réclamable chaque jour ; aucune date de fin écrite, la page officielle n'affiche qu'un compte à rebours"
   ],
   "risks": [
    "Controverse sur la distribution en avril 2026",
@@ -1757,7 +1759,7 @@
   "allocTxt": "Aucune allocation, aucun ratio et aucune date annoncés.",
   "valo": "n.d.",
   "valoTxt": "Pas de valorisation publique. ≈ 29 M$ de TVL (DefiLlama, 27 nov. 2026), après ≈ 50 M$ de pré-dépôts avant le lancement.",
-  "pts": "Points « Amps » : la saison 0 (pré-dépôts) s'est terminée le 24 févr. 2026 ; la saison 1 a démarré avec le mainnet le 26 févr. et récompense le trading réel.",
+  "pts": "Points « Amps » : la saison 0 (pré-dépôts) s'est terminée le 24 févr. 2026 ; la saison 1, lancée avec le mainnet le 26 févr., compte le trading, le parrainage et le coffre DLP, plus des Amps de série pour un trading quotidien régulier au-delà d'un certain montant (journées remises à zéro à 00:00 UTC).",
   "ppt": null,
   "due": null,
   "dueTxt": "Aucune date",
@@ -1770,7 +1772,8 @@
   ],
   "risks": [
    "Aucun token annoncé",
-   "Coût réel = frais + risque de liquidation"
+   "Coût réel = frais + risque de liquidation",
+   "Decibel peut modifier à tout moment, sans préavis, les taux de récompense, les seuils d'éligibilité, l'émission d'Amps et les fenêtres de claim"
   ],
   "links": [
    [
@@ -1786,6 +1789,14 @@
    [
     "Docs Decibel — Amps de la saison 1",
     "https://docs.decibel.trade/rewards/amps.md"
+   ],
+   [
+    "Decibel — page des points (saison 1)",
+    "https://app.decibel.trade/points"
+   ],
+   [
+    "Docs Decibel — FAQ des récompenses",
+    "https://docs.decibel.trade/rewards/faq"
    ],
    [
     "Decibel — annonces officielles",
@@ -2121,7 +2132,8 @@
    "Ouvrir un pack, c'est payer un tirage au sort : tu peux perdre une partie de ta mise",
    "Aucun token confirmé",
    "De faux tokens « Phygitals » circulent déjà sur Solana",
-   "Valeur des cartes volatile"
+   "Valeur des cartes volatile",
+   "L'équipe de Phygitals ne t'écrit jamais en premier en message privé pour te demander des fonds, des infos personnelles ou l'accès à ton wallet, et ne demande jamais ta phrase de récupération ni tes clés privées : vérifie que l'adresse est bien phygitals.com"
   ],
   "links": [
    [
@@ -2161,6 +2173,10 @@
    [
     "Docs Phygitals — classement des collectionneurs",
     "https://docs.phygitals.com/about-phygitals/cards-on-chain/rank-amongst-top-collectors"
+   ],
+   [
+    "Docs Phygitals — liens officiels et mises en garde",
+    "https://docs.phygitals.com/phygitals/official-links"
    ]
   ]
  },
