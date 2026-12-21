@@ -95,9 +95,10 @@ def fetch_logo(url, key, size=64, sized=True):
         return False
 
 
-def ensure_logos():
+def ensure_logos(icons=None):
     """Donne un logo à chaque fiche et testnet qui n'en a pas : icône DefiLlama si le projet y est suivi
-    (data/llama.json), sinon avatar du compte X officiel (data/x_handles.json) via unavatar.io."""
+    (data/llama.json), sinon avatar du compte X officiel (data/x_handles.json) via unavatar.io.
+    icons : adresse de l'icône donnée par l'API DefiLlama, par slug, car le fichier ne porte pas toujours le nom du slug."""
     have = {f[:-5] for f in os.listdir(path("site", "logos")) if f.endswith(".webp")}
     llama, xh = load("llama", {}), load("x_handles", {})
     items = [(p["n"], llama.get(p["id"]), xh.get(p["id"])) for p in load("farms", [])]
@@ -110,6 +111,8 @@ def ensure_logos():
         srcs = []
         if slug:
             srcs.append(("https://icons.llamao.fi/icons/protocols/%s" % slug, True))
+            if (icons or {}).get(slug):
+                srcs.append((icons[slug], True))
         if handle:
             srcs.append(("https://unavatar.io/x/%s?fallback=false" % handle, False))
         for url, sized in srcs:
@@ -287,7 +290,7 @@ def main():
     save("db_launched", launched)
     save("changes", (changes + events)[-300:])
     if not a.no_logos and not a.fixture:
-        ensure_logos()
+        ensure_logos({slug: v["main"].get("logo") for slug, v in ((x, view(x)) for x in llama.values()) if v})
     if not a.no_market and not a.fixture:
         try:
             update_market()
