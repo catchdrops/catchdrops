@@ -78,7 +78,7 @@
   "alloc": "30 % aux points",
   "allocTxt": "1 Md XTEN · 30 % aux points (100 % débloqué au TGE) · 20 % écosystème · 50 % fondateurs, équipe et investisseurs (lock 12 mois). ≈ 32,9 % en circulation au TGE.",
   "valo": "FDV ≈ 140 M$",
-  "valoTxt": "XTEN ≈ 0,14 $ le 1er déc. 2026 (entre 0,109 et 0,151 $ sur 24 h), soit une FDV de ≈ 140 M$ ; marque de pré-lancement à 0,160 $ le 29 nov. L'émetteur a racheté 10 M XTEN (≈ 1,25 M$) du 30 nov. au 9 déc. pour le stake des validateurs ; le reste d'un budget de 7,5 M$ sert à racheter puis brûler des XTEN, au plus tard jusqu'au 30 avr. 2027 (programme discrétionnaire) : 2,48 M XTEN rachetés du 9 au 14 déc. pour ≈ 362 000 $ (0,146 $ en moyenne), aucun encore brûlé, ≈ 5,89 M$ de budget restant. Circle s'est engagé le 10 déc. à acheter 7,5 M$ de XTEN sur deux ans, par mensualités, bloqués deux ans.",
+  "valoTxt": "XTEN ≈ 0,14 $ le 1er déc. 2026 (entre 0,109 et 0,151 $ sur 24 h), soit une FDV de ≈ 140 M$ ; marque de pré-lancement à 0,160 $ le 29 nov. L'émetteur a racheté 10 M XTEN (≈ 1,25 M$) du 30 nov. au 9 déc. pour le stake des validateurs ; le reste d'un budget de 7,5 M$ sert à racheter puis brûler des XTEN pendant trois mois à compter du premier rachat, et au plus tard jusqu'au 30 avr. 2027 (programme discrétionnaire) : 2,48 M XTEN rachetés du 9 au 14 déc. pour ≈ 362 000 $ (0,146 $ en moyenne), aucun encore brûlé, ≈ 5,89 M$ de budget restant. Circle s'est engagé le 10 déc. à acheter 7,5 M$ de XTEN sur deux ans, par mensualités, bloqués deux ans.",
   "pts": "Programme Xpoints clos le 5 nov. 2026 : ≈ 70 M de points, soit ≈ 4,29 XTEN par point.",
   "ppt": [
    0.47,
@@ -219,7 +219,7 @@
   "fund": null,
   "fundTxt": "—",
   "alloc": "Paiement en USDC",
-  "allocTxt": "Paiement en USDC pour le partage de bande passante du 14 oct. 2024 au 8 juin 2026 (epochs 1 à 19), à 0,0049 USDC par Network Point, visible dans le dashboard Grass.",
+  "allocTxt": "Paiement en USDC pour le partage de bande passante du 14 oct. 2024 au 8 juin 2026 (epochs 1 à 19), à 0,0049 USDC par Network Point et 0,00000007 USDC par Uptime Point, visible dans le dashboard Grass.",
   "valo": "USDC",
   "valoTxt": "Paiement en dollars numériques.",
   "pts": "—",
@@ -741,7 +741,8 @@
    "Points sans valeur garantie",
    "Calendrier et allocations susceptibles de changer, selon Ink",
    "INK pourrait ne pas être disponible dans tous les pays",
-   "La fondation Ink ne t'enverra jamais de message privé et ne te contactera jamais en premier au sujet d'INK : méfie-toi de tout message qui s'en réclame"
+   "La fondation Ink ne t'enverra jamais de message privé et ne te contactera jamais en premier au sujet d'INK : méfie-toi de tout message qui s'en réclame",
+   "Ne connecte ton wallet que par les canaux officiels d'Ink et vérifie toujours chaque lien avant de le connecter"
   ],
   "links": [
    [
@@ -1517,7 +1518,7 @@
   "pts": "Programme Ignite depuis le 20 juil. 2026 : 200 000 points RISE par semaine, distribués le mardi. La saison 0 a crédité des points rétroactifs aux premiers utilisateurs le 23 juil. 2026, sans total officiel publié.",
   "ppt": null,
   "due": null,
-  "dueTxt": "Aucune date de TGE · Ignite dure au plus tard jusqu'au T2 2027",
+  "dueTxt": "Aucune date de TGE · fin d'Ignite prévue au plus tard au T2 2027",
   "cost": "Capital de trading et frais",
   "sum": "Le perp DEX de RISE Chain, une L2 Ethereum pensée pour la vitesse. L'intégralité des points RISE de la semaine revient à ses utilisateurs : traders, fournisseurs de liquidité et intégrateurs (builder codes).",
   "todo": [
@@ -1859,6 +1860,7 @@
    "Programme de points terminé : aucune conversion des points annoncée",
    "Pondération entre Nado, Kraken Pro et Tydro non publiée",
    "TGE d'INK prévu au T1 2027, sous réserve de changement selon Ink : la fenêtre de l'été 2026 évoquée plus tôt par un conseiller d'Ink est passée",
+   "Faux airdrops INK : la fondation Ink ne te contactera jamais en premier à ce sujet. Ne connecte ton wallet que par les canaux officiels, après avoir vérifié chaque lien",
    "Coût réel = frais + risque de liquidation"
   ],
   "links": [
@@ -2192,7 +2194,7 @@
   "st": "Claim saison 1 ouvert · saison 2 en cours",
   "dueS": "28 déc.",
   "fund": null,
-  "fundTxt": "Porté par la Ondo Foundation (Ondo Finance, token ONDO).",
+  "fundTxt": "Proposé par Ondo Global (Panama) Inc. ; l'Ondo Foundation (token ONDO) précise qu'elle ne l'émet, ne l'exploite ni ne le propose.",
   "alloc": "USDC ou notes OpenAI",
   "allocTxt": "La saison 1 paie en USDC les petites allocations, et en notes OpenAI Private Market (exposition tokenisée à OpenAI) au-delà d'un seuil, sans choix possible. Les points ne donnent droit à aucun token.",
   "valo": "n.d.",
@@ -2232,6 +2234,10 @@
    [
     "Blog Ondo Foundation — fin de la saison 1 le 30 nov., claim de trois semaines",
     "https://blog.ondo.foundation/ondo-perps-points-season-1-ends-november-30/"
+   ],
+   [
+    "Blog Ondo Foundation — mention légale : Ondo Perps proposé par Ondo Global (Panama) Inc.",
+    "https://blog.ondo.foundation/"
    ],
    [
     "Ondo Perps — points Ondo",
@@ -2288,7 +2294,7 @@
   "risks": [
    "Aucun contrat ni date de TGE : la part de 30 % ne repose que sur des annonces de l'équipe",
    "Taux de conversion AURA → BULK non publié",
-   "BULKmas : le top 3 des playoffs et les market makers whitelistés n'y ont pas droit, et les comptes signalés pour wash trading ou sybil sont exclus",
+   "BULKmas : le top 3 des playoffs, les comptes qui font du market making (market makers whitelistés compris) et les participants de l'Open Liquidity Program n'y ont pas droit, et les comptes signalés pour wash trading ou sybil sont exclus",
    "Coût réel = frais + risque de liquidation"
   ],
   "links": [
