@@ -61,7 +61,7 @@
     "https://x.com/predictdotfun/status/2115089547528950108"
    ]
   ],
-  "ver": "2026-12-20"
+  "ver": "2026-12-21"
  },
  {
   "id": "extended",
@@ -138,7 +138,7 @@
    ]
   ],
   "preset": "extended",
-  "ver": "2026-12-20"
+  "ver": "2026-12-21"
  },
  {
   "id": "standx",
@@ -204,7 +204,7 @@
     "https://coinranking.com/news/standx-opens-dusd-airdrop-claims-until-december-31-cancels"
    ]
   ],
-  "ver": "2026-12-20"
+  "ver": "2026-12-21"
  },
  {
   "id": "grass",
@@ -257,7 +257,7 @@
     "https://www.bitrue.com/blog/best-airdrop-october"
    ]
   ],
-  "ver": "2026-12-20"
+  "ver": "2026-12-21"
  },
  {
   "id": "variational",
@@ -345,7 +345,7 @@
    ]
   ],
   "preset": "variational",
-  "ver": "2026-12-20"
+  "ver": "2026-12-21"
  },
  {
   "id": "ethena",
@@ -396,7 +396,7 @@
     "https://www.kucoin.com/blog/how-to-claim-ethena-season-5-airdrop"
    ]
   ],
-  "ver": "2026-12-20"
+  "ver": "2026-12-21"
  },
  {
   "id": "lighter",
@@ -497,7 +497,7 @@
     "https://x.com/arkham/status/2044349118148149422"
    ]
   ],
-  "ver": "2026-12-20"
+  "ver": "2026-12-21"
  },
  {
   "id": "reya",
@@ -565,7 +565,7 @@
     "https://mpost.io/reya-labs-raises-10m-in-funding-to-enhance-development-of-trading-optimized-layer-2-reya-network"
    ]
   ],
-  "ver": "2026-12-20"
+  "ver": "2026-12-21"
  },
  {
   "id": "arc",
@@ -636,7 +636,7 @@
     "https://www.kucoin.com/news/flash/circle-releases-arc-white-paper-10-billion-initial-supply-60-allocated-to-ecosystem-mainnet-expected-in-summer-2026"
    ]
   ],
-  "ver": "2026-12-20"
+  "ver": "2026-12-21"
  },
  {
   "id": "opensea",
@@ -702,7 +702,7 @@
     "https://www.datawallet.com/crypto/top-crypto-airdrops"
    ]
   ],
-  "ver": "2026-12-20"
+  "ver": "2026-12-21"
  },
  {
   "id": "ink",
@@ -795,7 +795,7 @@
     "https://tr.tradingview.com/news/the_block:646d7f883094b:0-kraken-incubated-ethereum-l2-ink-rolls-out-tydro-a-white-label-instance-of-aave-v3-that-supports-the-ink-token"
    ]
   ],
-  "ver": "2026-12-20"
+  "ver": "2026-12-21"
  },
  {
   "id": "apyx",
@@ -863,7 +863,7 @@
     "https://cryptorank.io/drophunting/apyx-activity1111"
    ]
   ],
-  "ver": "2026-12-20"
+  "ver": "2026-12-21"
  },
  {
   "id": "edgex",
@@ -885,8 +885,8 @@
   "fundTxt": "Incubé par Amber Group ; tour stratégique en février 2026 avec Circle Ventures.",
   "alloc": "Genesis 25 % distribué",
   "allocTxt": "1 Md EDGE · 25 % d'airdrop genesis et jusqu'à 5 % de saison pre-TGE, le 31 mars 2026 · points plafonnés à 7,31 M · 5,14 % de l'offre rachetés avec les revenus.",
-  "valo": "EDGE ≈ 0,17 $",
-  "valoTxt": "Lancé à ≈ 0,66 $ (FDV ≈ 660 M$), ≈ 0,17 $ le 13 déc. 2026 (CoinGecko).",
+  "valo": "EDGE ≈ 0,20 $",
+  "valoTxt": "Lancé à ≈ 0,66 $ (FDV ≈ 660 M$), ≈ 0,20 $ le 21 déc. 2026 (CoinGecko).",
   "pts": "Depuis le TGE : programme Trade to Earn permanent (une part des frais de trading rendue en USDC et en EDGE bloqués), mystery boxes et campagnes ponctuelles.",
   "ppt": null,
   "due": null,
@@ -896,11 +896,11 @@
   "todo": [
    "Ne viser que les campagnes ponctuelles annoncées",
    "Copy trading on-chain du 16 déc. 2026 au 6 janv. 2027, 03:00 UTC, sur inscription : 30 % de remise sur les frais de copy trading, pertes nettes remboursées jusqu'à 100 USDC pour les 100 premiers nouveaux copieurs, et 3 000 à 10 000 USDC pour le top 10 en PnL selon le volume total, versés sous 7 jours ouvrés après la fin",
-   "Traders d'edgeX entre le TGE et le 31 oct. 2026 : package Thanksgiving de 4 000 à 1 000 000 EDGE, débloqué par 3 à 5 % des frais de tes propres trades, plus 3 % d'APR réclamable chaque jour ; aucune date de fin écrite, la page officielle n'affiche qu'un compte à rebours"
+   "Traders d'edgeX entre le TGE et le 31 oct. 2026 : package Thanksgiving de 4 000 à 1 000 000 EDGE, débloqué par 3 à 5 % des frais de tes propres trades, plus 3 % d'APR réclamable chaque jour ; aucune date de fin écrite, mais il restait moins de 9 jours le 21 déc. 2026 selon le compte à rebours de la page officielle"
   ],
   "risks": [
    "Controverse sur la distribution en avril 2026",
-   "Token ≈ −74 % depuis le lancement"
+   "Token ≈ −69 % depuis le lancement (≈ 0,20 $ le 21 déc. 2026)"
   ],
   "links": [
    [
@@ -938,7 +938,7 @@
     "https://thedefiant.io/news/defi/amber-group-backed-perp-dex-edgex-to-launch-token-on-march-31"
    ]
   ],
-  "ver": "2026-12-20"
+  "ver": "2026-12-21"
  },
  {
   "id": "paradex",
@@ -960,8 +960,8 @@
   "fundTxt": "Non repris ici.",
   "alloc": "Genesis 25 % distribué",
   "allocTxt": "25 % de DIME aux détenteurs de XP le 5 mars 2026, dont 20 % pour la saison 2. La saison 3 continue.",
-  "valo": "DIME ≈ 0,017 $ (FDV ≈ 17 M$)",
-  "valoTxt": "FDV ≈ 43 M$ au lancement, plus haut à 0,072 $, ≈ 0,010–0,012 $ ensuite, ≈ 0,017 $ le 13 déc. 2026 selon CoinGecko (1 Md de tokens).",
+  "valo": "DIME ≈ 0,021 $ (FDV ≈ 21 M$)",
+  "valoTxt": "FDV ≈ 43 M$ au lancement, plus haut à 0,072 $, ≈ 0,010–0,012 $ ensuite, ≈ 0,021 $ le 21 déc. 2026 selon CoinGecko (1 Md de tokens).",
   "pts": "XP saison 3 depuis le 1er fév. 2026, sans date de fin : 4 M d'XP répartis chaque mercredi pour le trading (spot, perps RWA, options), la liquidité et la participation à la communauté.",
   "ppt": null,
   "due": null,
@@ -973,7 +973,7 @@
    "Comparer avec les perp DEX encore sans token"
   ],
   "risks": [
-   "DIME ≈ −76 % depuis son plus haut",
+   "DIME ≈ −71 % depuis son plus haut (≈ 0,021 $ le 21 déc. 2026)",
    "Liquidité faible"
   ],
   "links": [
@@ -1004,7 +1004,7 @@
     "https://www.coingecko.com/en/coins/paradex"
    ]
   ],
-  "ver": "2026-12-20"
+  "ver": "2026-12-21"
  },
  {
   "id": "pacifica",
@@ -1078,7 +1078,7 @@
     "https://defillama.com/protocol/pacifica"
    ]
   ],
-  "ver": "2026-12-20"
+  "ver": "2026-12-21"
  },
  {
   "id": "ostium",
@@ -1168,7 +1168,7 @@
    ]
   ],
   "preset": "ostium",
-  "ver": "2026-12-20"
+  "ver": "2026-12-21"
  },
  {
   "id": "symbiotic",
@@ -1192,7 +1192,7 @@
   "allocTxt": "Aucune annonce de token.",
   "valo": "n.d.",
   "valoTxt": "Aucune valorisation publique.",
-  "pts": "Points depuis juin 2024, calcul revu avec Core V2 (juillet 2026) ; les réseaux sécurisés versent en plus leurs propres récompenses.",
+  "pts": "Points depuis juin 2024, calcul revu avec Core V2 (juillet 2026) : un vault V2 ne rapporte des points que sur le capital réellement alloué à ses adaptateurs ; les réseaux sécurisés versent en plus leurs propres récompenses.",
   "ppt": null,
   "due": null,
   "dueTxt": "Aucune date",
@@ -1226,7 +1226,7 @@
     "https://docs.symbiotic.fi/points-season2"
    ]
   ],
-  "ver": "2026-12-20"
+  "ver": "2026-12-21"
  },
  {
   "id": "hyperevm",
@@ -1298,7 +1298,7 @@
     "https://x.com/0xMadaba/status/2127038509034663969"
    ]
   ],
-  "ver": "2026-12-20"
+  "ver": "2026-12-21"
  },
  {
   "id": "polymarket",
@@ -1366,7 +1366,7 @@
     "https://www.theblock.co/post/376048/polymarket-cmo-confirms-poly-token-airdrop-plans"
    ]
   ],
-  "ver": "2026-12-20"
+  "ver": "2026-12-21"
  },
  {
   "id": "base",
@@ -1459,7 +1459,7 @@
   "todo": [
    "Ne participer qu'aux campagnes affichées dans l'app",
    "Ignorer tout « claim MASK »",
-   "Compétition perps du 8 déc. 2026 au 14 janv. 2027, 14 h UTC : opt-in aux MetaMask Rewards et au moins 1 000 $ de volume. Les 30 premiers au PnL total (positions ouvertes comprises) se partagent une cagnotte de 50 000 $ à 1 M$ en mUSD, qui grandit avec le volume de la campagne"
+   "Compétition perps du 8 déc. 2026 au 14 janv. 2027, 14 h UTC : opt-in aux MetaMask Rewards et à la campagne, profil social MetaMask, app mobile 8.22 ou plus récente et au moins 1 000 $ de volume. Les 30 premiers au PnL total (positions ouvertes comprises) se partagent une cagnotte de 50 000 $ à 1 M$ en mUSD, qui grandit avec le volume de la campagne"
   ],
   "risks": [
    "Les faux claims de « token MetaMask » sont des arnaques",
@@ -1489,11 +1489,11 @@
     "https://blockvar.com/en/opportunities/metamask-rewards/"
    ]
   ],
-  "ver": "2026-12-20"
+  "ver": "2026-12-21"
  },
  {
   "id": "risex",
-  "ver": "2026-12-20",
+  "ver": "2026-12-21",
   "n": "RISEx",
   "tk": "—",
   "cat": "Perp DEX",
@@ -1566,7 +1566,7 @@
  },
  {
   "id": "arcus",
-  "ver": "2026-12-20",
+  "ver": "2026-12-21",
   "n": "Arcus",
   "tk": "—",
   "cat": "Perp DEX",
@@ -1738,7 +1738,7 @@
  },
  {
   "id": "decibel",
-  "ver": "2026-12-20",
+  "ver": "2026-12-21",
   "n": "Decibel",
   "tk": "—",
   "cat": "Perp DEX",
@@ -1822,7 +1822,7 @@
  },
  {
   "id": "nado",
-  "ver": "2026-12-20",
+  "ver": "2026-12-21",
   "n": "Nado",
   "tk": "INK",
   "cat": "Perp DEX",
@@ -1916,7 +1916,7 @@
  },
  {
   "id": "xstocks",
-  "ver": "2026-12-20",
+  "ver": "2026-12-21",
   "n": "xStocks",
   "tk": "—",
   "cat": "RWA",
@@ -2011,7 +2011,7 @@
  },
  {
   "id": "onre",
-  "ver": "2026-12-20",
+  "ver": "2026-12-21",
   "n": "OnRe",
   "tk": "—",
   "cat": "Rendement",
@@ -2182,7 +2182,7 @@
  },
  {
   "id": "ondoperps",
-  "ver": "2026-12-20",
+  "ver": "2026-12-21",
   "n": "Ondo Perps",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2253,7 +2253,7 @@
  },
  {
   "id": "bulk",
-  "ver": "2026-12-20",
+  "ver": "2026-12-21",
   "n": "BULK",
   "tk": "BULK",
   "cat": "Perp DEX",
@@ -2338,7 +2338,7 @@
  },
  {
   "id": "hibachi",
-  "ver": "2026-12-20",
+  "ver": "2026-12-21",
   "n": "Hibachi",
   "tk": "HEAT ?",
   "cat": "Perp DEX",
@@ -2416,7 +2416,7 @@
  },
  {
   "id": "perpl",
-  "ver": "2026-12-20",
+  "ver": "2026-12-21",
   "n": "Perpl",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2602,7 +2602,7 @@
  },
  {
   "id": "ekiden",
-  "ver": "2026-12-20",
+  "ver": "2026-12-21",
   "n": "Ekiden",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2734,7 +2734,7 @@
     "https://www.rootdata.com/projects/detail/inteltrade?k=MjYxNzI%3D"
    ]
   ],
-  "ver": "2026-12-20"
+  "ver": "2026-12-21"
  },
  {
   "id": "42space",
@@ -2808,11 +2808,11 @@
     "https://cryptobriefing.com/binance-wallet-debuts-event-rush-dapp-on-chain-sports-news-trading/"
    ]
   ],
-  "ver": "2026-12-20"
+  "ver": "2026-12-21"
  },
  {
   "id": "dexari",
-  "ver": "2026-12-20",
+  "ver": "2026-12-21",
   "n": "Dexari",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2833,7 +2833,7 @@
   "allocTxt": "Aucun token ni airdrop annoncés. Selon ses conditions d'utilisation, les points Dexari sont promotionnels et sans valeur monétaire : ils ne se vendent pas, ne se transfèrent pas et ne s'échangent pas contre de l'argent.",
   "valo": "n.d.",
   "valoTxt": "Pas de valorisation publique.",
-  "pts": "Saison 2 des points en cours, distribués chaque mercredi, sans date de début ni de fin publiée. Les points récompensent le trading spot et perps dans l'app, la découverte de ses fonctions, le parrainage, l'affiliation et des missions ; seules les actions faites directement sur Dexari comptent. Multiplicateurs cumulables : jusqu'à x3 selon le palier du compte (Emperor) et x2 pendant certains événements. Dexari précise que les premières saisons pèseront plus lourd que les suivantes.",
+  "pts": "Saison 2 des points en cours, distribués chaque mercredi, sans date de début ni de fin publiée. Les points récompensent le trading spot et perps dans l'app, la découverte de ses fonctions, le parrainage, l'affiliation et des missions ; seules les actions faites directement sur Dexari comptent. Multiplicateurs cumulables : jusqu'à x3 selon le palier du compte (Emperor) et x2 pour les participants éligibles de certains événements, comme la compétition de trading au ROI « Gladiator Arena ». Dexari précise que les premières saisons pèseront plus lourd que les suivantes.",
   "ppt": null,
   "due": null,
   "dueTxt": "Aucune date",
