@@ -2883,5 +2883,73 @@
     "https://help.dexari.com/legal/terms-of-use"
    ]
   ]
+ },
+ {
+  "id": "jumper",
+  "ver": "2026-12-21",
+  "n": "Jumper",
+  "tk": "JUMP",
+  "cat": "DEX spot",
+  "ch": "Multichaîne",
+  "ring": 1,
+  "claim": 1,
+  "st": "Distribution à venir",
+  "dueS": "Non datée",
+  "fund": null,
+  "fundTxt": "Non repris ici.",
+  "alloc": "5 % au TGE",
+  "allocTxt": "50 M JUMP, soit 5 % de l'offre, pour 7 748 utilisateurs dont le Loyalty Pass était au niveau 17 ou plus au snapshot du 1er déc. 2026. Red Pill : tout est débloqué au TGE. Blue Pill : une partie au TGE, le reste sur quatre mois. Jumper prévoit 33,33 % de l'offre pour des initiatives communautaires et promet le détail au TGE.",
+  "valo": "n.d.",
+  "valoTxt": "JUMP n'est pas encore lancé : aucun cours officiel.",
+  "pts": "Le Loyalty Pass n'a plus de saisons : tu gagnes de l'XP en utilisant Jumper. Le snapshot de l'allocation est déjà pris (1er déc. 2026, 11 h UTC), selon le score global du pass. Les xPerps, eux, continuent chaque semaine pour les traders actifs de Jumper Perps.",
+  "ppt": null,
+  "due": null,
+  "dueTxt": "Claim le jour du TGE, sans date annoncée",
+  "cost": "—",
+  "sum": "Agrégateur de bridges et de DEX, sur de nombreuses chaînes. 5 % de l'offre de JUMP iront à 7 748 utilisateurs de son Loyalty Pass, à réclamer le jour du TGE, encore sans date.",
+  "todo": [
+   "Vérifier si tu es éligible : il fallait un Loyalty Pass de niveau 17 ou plus au snapshot du 1er déc. 2026 (vérificateur officiel : checker.jumper.xyz)",
+   "Le choix entre Red Pill et Blue Pill est clos depuis le 18 déc. 2026, 13 h UTC : sans choix de ta part, c'est la Red Pill, débloquée à 100 % au TGE",
+   "Revenir le jour du TGE : les JUMP se réclament à part, sur une nouvelle page de claim que Jumper annoncera",
+   "Suivre @jumperapp pour la date du TGE"
+  ],
+  "risks": [
+   "Aucune date de TGE annoncée",
+   "Faux sites de claim : ne passe que par jumper.xyz et le compte X @jumperapp",
+   "Snapshot déjà pris : un nouveau compte n'a pas droit à cette allocation",
+   "JUMP non réclamés perdus : ils reviennent aux utilisateurs de la Blue Pill qui ont réclamé les leurs"
+  ],
+  "links": [
+   [
+    "Site officiel",
+    "https://jumper.xyz"
+   ],
+   [
+    "Vérificateur d'allocation",
+    "https://checker.jumper.xyz/"
+   ],
+   [
+    "X : @jumperapp",
+    "https://x.com/jumperapp"
+   ]
+  ],
+  "src": [
+   [
+    "Jumper — allocation du JUMP : règles et éligibilité",
+    "https://jumper.xyz/learn/jump-allocation-logic-and-eligibility"
+   ],
+   [
+    "Jumper — Loyalty Pass permanent, sans saisons",
+    "https://jumper.xyz/learn/jumper-loyalty-pass"
+   ],
+   [
+    "Jumper (X) — 5 % du JUMP pour 7 748 utilisateurs",
+    "https://x.com/jumperapp/status/2131379728263311755"
+   ],
+   [
+    "Cryptoticker — échéances de la semaine 51",
+    "https://cryptoticker.io/en/crypto-airdrops-week-51-2026-jumper-standx-deadlines/"
+   ]
+  ]
  }
 ]

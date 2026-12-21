@@ -143,7 +143,7 @@ Tout le reste ne dépend pas de Claude et continue de tourner : le site, les rob
 8. Dérouler le plan de lancement.
 9. Piste pour l'accueil (score Lighthouse mobile autour de 71) : ne construire les vues Annuaire, Tableau de bord et Guide qu'au moment où on les ouvre.
 
-Candidats repérés mais pas ajoutés, faute de source officielle : Opinion (saison 2), Space, Limitless. Dexari a été ajouté le 19 décembre 2026.
+Candidats repérés mais pas ajoutés, faute de source officielle : Opinion (saison 2), Space, Limitless. Dexari a été ajouté le 19 décembre 2026 et Jumper le 21.
 
 ## Budget (prix vérifiés en décembre 2026)
 
