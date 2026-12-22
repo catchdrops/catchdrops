@@ -78,7 +78,7 @@
   "alloc": "30 % aux points",
   "allocTxt": "1 Md XTEN · 30 % aux points (100 % débloqué au TGE) · 20 % écosystème · 50 % fondateurs, équipe et investisseurs (lock 12 mois). ≈ 32,9 % en circulation au TGE.",
   "valo": "FDV ≈ 170 M$",
-  "valoTxt": "XTEN ≈ 0,17 $ le 22 déc. 2026 selon CoinGecko, soit une FDV de ≈ 170 M$ ; ≈ 0,14 $ le 1er déc. (entre 0,109 et 0,151 $ sur 24 h) ; marque de pré-lancement à 0,160 $ le 29 nov. L'émetteur a racheté 10 M XTEN (≈ 1,25 M$) du 30 nov. au 9 déc. pour le stake des validateurs ; le reste d'un budget de 7,5 M$ sert à racheter puis brûler des XTEN pendant trois mois à compter du premier rachat, et au plus tard jusqu'au 30 avr. 2027 (programme discrétionnaire) : 2,48 M XTEN rachetés du 9 au 14 déc. pour ≈ 362 000 $ (0,146 $ en moyenne), aucun encore brûlé, ≈ 5,89 M$ de budget restant. Circle s'est engagé le 10 déc. à acheter 7,5 M$ de XTEN sur deux ans, par mensualités, bloqués deux ans.",
+  "valoTxt": "XTEN ≈ 0,17 $ le 22 déc. 2026 selon CoinGecko, soit une FDV de ≈ 170 M$ ; ≈ 0,14 $ le 1er déc. (entre 0,109 et 0,151 $ sur 24 h) ; marque de pré-lancement à 0,160 $ le 29 nov. L'émetteur a racheté 10 M XTEN (≈ 1,25 M$) du 30 nov. au 9 déc. pour le stake des validateurs ; le reste d'un budget de 7,5 M$ sert à racheter puis brûler des XTEN pendant trois mois à compter du premier rachat, et au plus tard jusqu'au 30 avr. 2027 (programme discrétionnaire) : 5,66 M XTEN rachetés du 9 au 20 déc. pour ≈ 850 000 $ (0,150 $ en moyenne), dont 4,2 M déjà brûlés, ≈ 5,40 M$ de budget restant (rapport du 21 déc.). Circle s'est engagé le 10 déc. à acheter 7,5 M$ de XTEN sur deux ans, par mensualités, bloqués deux ans.",
   "pts": "Programme Xpoints clos le 5 nov. 2026 : ≈ 70 M de points, soit ≈ 4,29 XTEN par point.",
   "ppt": [
    0.47,
@@ -1317,12 +1317,12 @@
    3,
    8
   ],
-  "fund": 3700,
-  "fundTxt": "Plus de 2,7 Md$ levés avant la série F (dont plus de 1,6 Md$ d'ICE), puis 1 Md$ en série F le 30 oct. 2026, menée par 1789 Capital.",
+  "fund": 2700,
+  "fundTxt": "Plus de 2,7 Md$ levés auparavant (dont plus de 1,6 Md$ d'ICE). Une nouvelle levée d'environ 1 Md$, menée par 1789 Capital, n'était pas bouclée au 9 déc. 2026 selon le Financial Times et Fortune : certains engagements ne sont pas fermes, et Polymarket assure que les fonds levés et promis dépassent son objectif.",
   "alloc": "Aucune",
   "allocTxt": "Ni allocation, ni snapshot, ni règle d'éligibilité publiés.",
-  "valo": "21 Md$ (série F)",
-  "valoTxt": "21 Md$ post-money en série F (30 oct. 2026) ; les perps pré-IPO l'estiment à 14,4 Md$ (DefiLlama, 22 nov.).",
+  "valo": "Plus de 20 Md$ (levée en cours)",
+  "valoTxt": "Levée d'environ 1 Md$ à plus de 20 Md$ de valorisation, pas encore bouclée au 9 déc. 2026 selon le Financial Times ; les perps pré-IPO l'estiment à 14,4 Md$ (DefiLlama, 22 nov.).",
   "pts": "Aucun programme de points.",
   "ppt": null,
   "due": null,
@@ -1359,12 +1359,20 @@
     "https://coincentral.com/polymarket-token-or-ipo-ceo-shayne-coplan-hints-at-next-move"
    ],
    [
-    "DefiLlama — série F et pré-IPO",
+    "DefiLlama — valorisation pré-IPO",
     "https://defillama.com/pre-ipo/polymarket"
    ],
    [
     "The Block — l'annonce de 2025",
     "https://www.theblock.co/post/376048/polymarket-cmo-confirms-poly-token-airdrop-plans"
+   ],
+   [
+    "Fortune — la levée de 1 Md$ de Polymarket bloquée (9 déc. 2026)",
+    "https://fortune.com/2026/12/09/investors-cold-feet-polymarkets-1-billion-fundraising-push/"
+   ],
+   [
+    "Cointelegraph — d'après le FT, levée retardée et engagements non fermes (9 déc. 2026)",
+    "https://cointelegraph.com/news/polymarket-raise-delay-concerns-mount-report"
    ]
   ],
   "ver": "2026-12-22"
@@ -1530,6 +1538,7 @@
   "risks": [
    "Exploit de 673 000 $ (faille de contrôle d'accès) le 3 août 2026",
    "Aucun token annoncé : les points RISE n'ont pas de valeur garantie",
+   "Le modèle de points change chaque semaine, et sa méthode exacte (pondérations comprises) n'est pas publiée",
    "Coût réel = frais + risque de liquidation"
   ],
   "links": [
@@ -1774,6 +1783,7 @@
   "todo": [
    "Déposer de l'USDC (comptes X-Chain : Aptos, Ethereum ou Solana) et trader",
    "Viser un volume régulier et organique : la saison 1 récompense le trading réel",
+   "Card Vault Vol. 2, jusqu'au 10 janv. 2027, 23:59 UTC : inscrire un sous-compte avant de trader pour gagner des tickets de tirages hebdomadaires de packs de cartes à collectionner ; ouvrir ses packs dans la semaine (dernière boîte fermée le 18 janv. 2027, 16 h UTC). 20 ans minimum ; exclus notamment : États-Unis, Ontario, Panama",
    "Surveiller l'annonce de fin de saison 1"
   ],
   "risks": [
@@ -1799,6 +1809,10 @@
    [
     "Decibel — page des points (saison 1)",
     "https://app.decibel.trade/points"
+   ],
+   [
+    "Docs Decibel — campagnes en cours (Card Vault Vol. 2)",
+    "https://docs.decibel.trade/rewards/campaigns/live"
    ],
    [
     "Docs Decibel — FAQ des récompenses",
@@ -2123,15 +2137,15 @@
   "allocTxt": "Aucun token officiel : des tickers ont été évoqués ($PHYGTL, $PKMN), sans annonce de lancement.",
   "valo": "n.d.",
   "valoTxt": "Pas de token. 167,9 M$ de volume échangé, 1,9 M de transactions et plus de 100 000 collectionneurs, selon le site officiel (déc. 2026).",
-  "pts": "Points sur chaque achat, packs comme marketplace ; chaque semaine, le top 10 du classement se partage plus de 1 000 $ de bons d'achat de packs.",
+  "pts": "100 points par dollar sur les achats de packs et les reventes volontaires de packs, plus des points bonus au classement hebdomadaire ; chaque semaine, le top 10 du classement se partage plus de 1 000 $ de bons d'achat de packs.",
   "ppt": null,
   "due": null,
   "dueTxt": "Aucune date",
   "cost": "Achat de packs, de 25 à 250 USDC",
-  "sum": "Marketplace de cartes à collectionner tokenisées sur Solana (Pokémon, One Piece, sport) : chaque carte est gradée et stockée dans un coffre assuré aux États-Unis.",
+  "sum": "Marketplace de cartes à collectionner tokenisées sur Solana (Pokémon, One Piece, sport) : chaque carte est gradée et stockée dans un coffre assuré de PSA, de Fanatics ou d'Alt.",
   "todo": [
    "Connecter un wallet Solana et déposer de l'USDC",
-   "Acheter des packs ou des cartes sur le marketplace : chaque achat rapporte des points",
+   "Acheter des packs : chaque dollar dépensé rapporte 100 points, tout comme les reventes volontaires de packs",
    "Garder, revendre ou faire racheter les cartes : le rachat immédiat se fait à 85–90 % de leur valeur de marché",
    "Parrainer : récompenses à la discrétion de Phygitals (crédits, remises…), montant et conditions variables ; les crédits ne sont pas transférables, n'ont pas de valeur monétaire et peuvent expirer"
   ],
@@ -2365,7 +2379,7 @@
    6
   ],
   "fund": null,
-  "fundTxt": "Soutenu par Dragonfly, Electric Capital et Echo ; équipe menée par Varun Kumar, cofondateur de Hashflow.",
+  "fundTxt": "Soutenu par Dragonfly, Electric Capital et Echo, puis par Circle Ventures pour son virage vers le change (FX), selon Hibachi (23 févr. 2026) ; équipe menée par Varun Kumar, cofondateur de Hashflow.",
   "alloc": "Non publiée",
   "allocTxt": "Aucun token annoncé par Hibachi : le ticker HEAT ne circule que sur des agrégateurs. Ni allocation ni conversion des points publiées.",
   "valo": "n.d.",
@@ -2402,6 +2416,10 @@
    [
     "Hibachi (X) — fin de la saison régulière le 30 avr. 2026",
     "https://x.com/hibachi_xyz/status/2048822266553614631"
+   ],
+   [
+    "Hibachi (X) — soutien de Circle Ventures et virage vers le change (23 févr. 2026)",
+    "https://x.com/hibachi_xyz/status/2025942027469210070"
    ],
    [
     "Docs Hibachi — FAQ (points du lundi, page non mise à jour)",
