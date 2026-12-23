@@ -16,7 +16,18 @@
   "cat": "auto",
   "text": "⏰ In 36h: End of BULKmas and payout of the 100,000 USDC (BULK)\n\nPro rata to trading AURA earned since Dec 5; at least $100,000 in volume\n\nFull details on catchdrops 👇\nhttps://catchdrops.xyz/bulk/",
   "slot": "16:30",
+  "status": "posted",
+  "img": "queue/img/cd-2026-12-25-bulk.png",
+  "tweet": "dry-c4532609ed"
+ },
+ {
+  "id": "fiche-edgex-20261223",
+  "type": "fiche",
+  "cat": "auto",
+  "farm": "edgex",
+  "text": "📌 Airdrop of the day: edgeX\n\nThe perp DEX that kept paying after its airdrop, in modest amounts.\n\nCatchdrops score: 50/100 · tier B\nToken launched\n\nAllocation, funding, valuation and farming plan 👇\nhttps://catchdrops.xyz/edgex/",
+  "slot": "19:30",
   "status": "ready",
-  "img": "queue/img/cd-2026-12-25-bulk.png"
+  "img": "queue/img/fiche-edgex-20261223.png"
  }
 ]
