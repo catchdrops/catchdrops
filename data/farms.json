@@ -61,7 +61,7 @@
     "https://x.com/predictdotfun/status/2115089547528950108"
    ]
   ],
-  "ver": "2026-12-22"
+  "ver": "2026-12-23"
  },
  {
   "id": "extended",
@@ -138,7 +138,7 @@
    ]
   ],
   "preset": "extended",
-  "ver": "2026-12-22"
+  "ver": "2026-12-23"
  },
  {
   "id": "standx",
@@ -204,7 +204,7 @@
     "https://coinranking.com/news/standx-opens-dusd-airdrop-claims-until-december-31-cancels"
    ]
   ],
-  "ver": "2026-12-22"
+  "ver": "2026-12-23"
  },
  {
   "id": "grass",
@@ -257,7 +257,7 @@
     "https://www.bitrue.com/blog/best-airdrop-october"
    ]
   ],
-  "ver": "2026-12-22"
+  "ver": "2026-12-23"
  },
  {
   "id": "variational",
@@ -277,7 +277,7 @@
    6
   ],
   "fund": 170.3,
-  "fundTxt": "170,3 M$ : seed de 10,3 M$ mené par Bain Capital Crypto, série A de 50 M$ (mai 2026) menée par Dragonfly avec Bain Capital Crypto, Coinbase Ventures et Peak XV, puis série B de 110 M$ (18 nov. 2026) menée par Bain Capital Crypto avec Dragonfly, HSG, Peak XV et 50T Funds.",
+  "fundTxt": "170,3 M$ : seed de 10,3 M$ mené par Bain Capital Crypto, série A de 50 M$ (mai 2026) menée par Dragonfly avec Bain Capital Crypto, Coinbase Ventures et Peak XV, puis série B de 110 M$ (18 nov. 2026) menée par Bain Capital Crypto avec Dragonfly, HSG, Peak XV et 50T Funds. Le 22 déc. 2026, Circle s'est engagé à hauteur de 300 M$, dont 100 M$ investis dans la série B de Variational, sous réserve des conditions de clôture habituelles.",
   "alloc": "32 % genesis, débloqué",
   "allocTxt": "32 % airdrop genesis, 100 % débloqué au TGE, au prorata des points · 18 % réserve écosystème · 50 % équipe et investisseurs (lock 12 mois puis au moins 3 ans).",
   "valo": "FDV ≈ 1,5 Md$ (Polymarket)",
@@ -291,9 +291,10 @@
   "due": null,
   "dueTxt": "T4 2026 ; le fondateur a redit le 4 nov. viser un lancement avant la fin de l'année · inscription à l'airdrop jusqu'au 27 févr. 2027, 00:00 UTC",
   "cost": "Capital de trading ; frais nuls sur Omni",
-  "sum": "Perp DEX en RFQ adossé à la liquidité des marchés traditionnels (marchés RWA lancés en 2026). Le seul des cinq premiers perp DEX par open interest à ne pas avoir de token.",
+  "sum": "Perp DEX en RFQ adossé à la liquidité des marchés traditionnels (marchés RWA lancés en 2026). Le seul des cinq premiers perp DEX par open interest à ne pas avoir de token. Omni, son exchange, va passer sur Arc, la blockchain de Circle (partenariat de 300 M$ annoncé le 22 déc. 2026).",
   "todo": [
    "Trader sur Omni, en mainnet public depuis le 11 nov. 2026",
+   "Passage sur Arc : les nouveaux comptes Omni y régleront leurs trades dans les prochaines semaines, puis les comptes existants migreront ; attends les instructions officielles de variational.io avant de déplacer tes fonds",
    "Rester actif chaque semaine : 150 000 points sont répartis jusqu'au TGE, et au plus tard jusqu'à la fin de 2026",
    "S'inscrire et signer les conditions de l'airdrop VAR dans l'app Omni (au moins 1 point) : inscrit avant la première échéance, pas encore annoncée, tu reçois tes VAR au TGE ; ensuite et jusqu'au 27 févr. 2027, 00:00 UTC, plus tard, en une ou plusieurs tranches",
    "Garder le même wallet ; selon les conditions du 1er déc., les tokens non réclamés peuvent être brûlés, réattribués ou conservés"
@@ -302,7 +303,8 @@
    "Date exacte non publiée, TGE déjà repoussé du T3 au T4",
    "La FDV Polymarket date de septembre, avant la baisse des perp DEX (XTEN ≈ 0,2 Md$)",
    "Sans inscription au 27 févr. 2027, 00:00 UTC, l'allocation est perdue",
-   "Inscription interdite notamment aux États-Unis, au Canada, à Taïwan et en Chine continentale ; un KYC peut être demandé"
+   "Inscription interdite notamment aux États-Unis, au Canada, à Taïwan et en Chine continentale ; un KYC peut être demandé",
+   "Migration des comptes existants vers Arc : ni date ni modalités publiées, méfie-toi des faux sites de migration"
   ],
   "links": [
    [
@@ -316,6 +318,10 @@
     "https://www.variational.io/blog/var-tokenomics-and-tge-timing"
    ],
    [
+    "Variational — partenariat avec Circle et passage d'Omni sur Arc (22 déc. 2026)",
+    "https://www.variational.io/blog/circle-partnership"
+   ],
+   [
     "Docs Variational — conditions de l'airdrop VAR (1er déc. 2026)",
     "https://docs.variational.io/token/airdrop-terms-and-conditions"
    ],
@@ -326,6 +332,10 @@
    [
     "Variational — série B de 110 M$ à 1,5 Md$",
     "https://www.variational.io/blog/series-b"
+   ],
+   [
+    "Cointelegraph — engagement de 300 M$ de Circle, sous réserve de clôture",
+    "https://cointelegraph.com/news/circle-300-million-variational-arc-derivatives-deal"
    ],
    [
     "The Block — série A de 50 M$",
@@ -345,7 +355,7 @@
    ]
   ],
   "preset": "variational",
-  "ver": "2026-12-22"
+  "ver": "2026-12-23"
  },
  {
   "id": "ethena",
@@ -417,9 +427,9 @@
   "fund": 68,
   "fundTxt": "68 M$ levés (DropsTab).",
   "alloc": "Pool de 11 M LIT",
-  "allocTxt": "Programme de points avec Robinhood : pool de 11 M LIT (≈ 26 M$ à 2,34 $). 25 % de l'allocation écosystème restent réservés aux futures saisons.",
-  "valo": "LIT ≈ 2,34 $ (FDV ≈ 2,3 Md$)",
-  "valoTxt": "LIT ≈ 2,34 $ au 24 nov. 2026 (1 Md de tokens) ; lancé à ≈ 2,3–2,7 $ le 30 déc. 2025. FDV ≈ 4 fois la capitalisation ; ≈ 9,5 fois les revenus annuels à la capitalisation et 37,5 fois à la FDV (Madaba, 29 nov. 2026).",
+  "allocTxt": "Programme de points avec Robinhood : pool de 11 M LIT (≈ 24 M$ à 2,20 $). 25 % de l'allocation écosystème restent réservés aux futures saisons.",
+  "valo": "LIT ≈ 2,20 $ (FDV ≈ 2,2 Md$)",
+  "valoTxt": "LIT ≈ 2,20 $ le 23 déc. 2026 selon CoinGecko (1 Md de tokens) ; lancé à ≈ 2,3–2,7 $ le 30 déc. 2025. FDV ≈ 4 fois la capitalisation ; ≈ 9,5 fois les revenus annuels à la capitalisation et 37,5 fois à la FDV (Madaba, 29 nov. 2026).",
   "pts": "Points sur les perps Lighter depuis le 10 août 2026, versés chaque vendredi et convertis en LIT depuis le pool de 11 M : boost linéaire de x1 à x2 selon la part de ton volume passée par Robinhood Wallet plutôt que par une autre app, x2,5 sur les points hebdomadaires pour une position couverte, limité à une paire de sens par marché présent sur les deux plateformes (depuis le 11 déc. 2026, 0 h UTC, le sens est fixé heure par heure), et jusqu'à x1,5 sur les points hebdomadaires quand des actifs autres que l'USDG, comme les actions tokenisées, servent de collatéral en mode unifié (bonus maximal dès 40 % de la marge pondérée par la LTV, proportionnel en dessous). Saisons 1 et 2 terminées (≈ 20 LIT par point en déc. 2025).",
   "ppt": null,
   "due": null,
@@ -497,7 +507,7 @@
     "https://x.com/arkham/status/2044349118148149422"
    ]
   ],
-  "ver": "2026-12-22"
+  "ver": "2026-12-23"
  },
  {
   "id": "reya",
@@ -565,7 +575,7 @@
     "https://mpost.io/reya-labs-raises-10m-in-funding-to-enhance-development-of-trading-optimized-layer-2-reya-network"
    ]
   ],
-  "ver": "2026-12-22"
+  "ver": "2026-12-23"
  },
  {
   "id": "arc",
@@ -594,7 +604,7 @@
   "due": null,
   "dueTxt": "Aucune date de distribution",
   "cost": "Faible : gas payé en USDC",
-  "sum": "La L1 de Circle pour les stablecoins : gas en USDC, finalité en moins d'une seconde. Circle a frappé 10 Md ARC, sans décider de lancer le token publiquement. Extended y a migré son règlement.",
+  "sum": "La L1 de Circle pour les stablecoins : gas en USDC, finalité en moins d'une seconde. Circle a frappé 10 Md ARC, sans décider de lancer le token publiquement. Extended y a migré son règlement, et Variational va y installer Omni, son exchange de perps (annoncé le 22 déc. 2026).",
   "todo": [
    "Utiliser des dApps sur le mainnet Arc",
    "Conserver son historique testnet",
@@ -624,6 +634,10 @@
     "https://community.arc.io/public/resources/architects-tiers-and-benefits"
    ],
    [
+    "Variational — Omni passe sur Arc (22 déc. 2026)",
+    "https://www.variational.io/blog/circle-partnership"
+   ],
+   [
     "KuCoin — prévente de 222 M$ à 3 Md$",
     "https://www.kucoin.com/news/flash/circle-launches-arc-blockchain-with-222m-presale-and-3b-valuation"
    ],
@@ -636,7 +650,7 @@
     "https://www.kucoin.com/news/flash/circle-releases-arc-white-paper-10-billion-initial-supply-60-allocated-to-ecosystem-mainnet-expected-in-summer-2026"
    ]
   ],
-  "ver": "2026-12-22"
+  "ver": "2026-12-23"
  },
  {
   "id": "opensea",
@@ -702,7 +716,7 @@
     "https://www.datawallet.com/crypto/top-crypto-airdrops"
    ]
   ],
-  "ver": "2026-12-22"
+  "ver": "2026-12-23"
  },
  {
   "id": "ink",
@@ -796,7 +810,7 @@
     "https://tr.tradingview.com/news/the_block:646d7f883094b:0-kraken-incubated-ethereum-l2-ink-rolls-out-tydro-a-white-label-instance-of-aave-v3-that-supports-the-ink-token"
    ]
   ],
-  "ver": "2026-12-22"
+  "ver": "2026-12-23"
  },
  {
   "id": "apyx",
@@ -864,7 +878,7 @@
     "https://cryptorank.io/drophunting/apyx-activity1111"
    ]
   ],
-  "ver": "2026-12-22"
+  "ver": "2026-12-23"
  },
  {
   "id": "edgex",
@@ -886,8 +900,8 @@
   "fundTxt": "Incubé par Amber Group ; tour stratégique en février 2026 avec Circle Ventures.",
   "alloc": "Genesis 25 % distribué",
   "allocTxt": "1 Md EDGE · 25 % d'airdrop genesis et jusqu'à 5 % de saison pre-TGE, le 31 mars 2026 · points plafonnés à 7,31 M · 5,14 % de l'offre rachetés avec les revenus.",
-  "valo": "EDGE ≈ 0,25 $",
-  "valoTxt": "Lancé à ≈ 0,66 $ (FDV ≈ 660 M$), ≈ 0,25 $ le 22 déc. 2026 (CoinGecko).",
+  "valo": "EDGE ≈ 0,23 $",
+  "valoTxt": "Lancé à ≈ 0,66 $ (FDV ≈ 660 M$), ≈ 0,23 $ le 23 déc. 2026 (CoinGecko).",
   "pts": "Depuis le TGE : programme Trade to Earn permanent (une part des frais de trading rendue en USDC et en EDGE bloqués), mystery boxes et campagnes ponctuelles.",
   "ppt": null,
   "due": null,
@@ -901,7 +915,7 @@
   ],
   "risks": [
    "Controverse sur la distribution en avril 2026",
-   "Token ≈ −63 % depuis le lancement (≈ 0,25 $ le 22 déc. 2026)"
+   "Token ≈ −65 % depuis le lancement (≈ 0,23 $ le 23 déc. 2026)"
   ],
   "links": [
    [
@@ -939,7 +953,7 @@
     "https://thedefiant.io/news/defi/amber-group-backed-perp-dex-edgex-to-launch-token-on-march-31"
    ]
   ],
-  "ver": "2026-12-22"
+  "ver": "2026-12-23"
  },
  {
   "id": "paradex",
@@ -1005,7 +1019,7 @@
     "https://www.coingecko.com/en/coins/paradex"
    ]
   ],
-  "ver": "2026-12-22"
+  "ver": "2026-12-23"
  },
  {
   "id": "pacifica",
@@ -1079,7 +1093,7 @@
     "https://defillama.com/protocol/pacifica"
    ]
   ],
-  "ver": "2026-12-22"
+  "ver": "2026-12-23"
  },
  {
   "id": "ostium",
@@ -1169,7 +1183,7 @@
    ]
   ],
   "preset": "ostium",
-  "ver": "2026-12-22"
+  "ver": "2026-12-23"
  },
  {
   "id": "symbiotic",
@@ -1227,7 +1241,7 @@
     "https://docs.symbiotic.fi/points-season2"
    ]
   ],
-  "ver": "2026-12-22"
+  "ver": "2026-12-23"
  },
  {
   "id": "hyperevm",
@@ -1299,7 +1313,7 @@
     "https://x.com/0xMadaba/status/2127038509034663969"
    ]
   ],
-  "ver": "2026-12-22"
+  "ver": "2026-12-23"
  },
  {
   "id": "polymarket",
@@ -1375,7 +1389,7 @@
     "https://cointelegraph.com/news/polymarket-raise-delay-concerns-mount-report"
    ]
   ],
-  "ver": "2026-12-22"
+  "ver": "2026-12-23"
  },
  {
   "id": "base",
@@ -1498,11 +1512,11 @@
     "https://blockvar.com/en/opportunities/metamask-rewards/"
    ]
   ],
-  "ver": "2026-12-22"
+  "ver": "2026-12-23"
  },
  {
   "id": "risex",
-  "ver": "2026-12-22",
+  "ver": "2026-12-23",
   "n": "RISEx",
   "tk": "—",
   "cat": "Perp DEX",
@@ -1576,7 +1590,7 @@
  },
  {
   "id": "arcus",
-  "ver": "2026-12-22",
+  "ver": "2026-12-23",
   "n": "Arcus",
   "tk": "—",
   "cat": "Perp DEX",
@@ -1753,7 +1767,7 @@
  },
  {
   "id": "decibel",
-  "ver": "2026-12-22",
+  "ver": "2026-12-23",
   "n": "Decibel",
   "tk": "—",
   "cat": "Perp DEX",
@@ -1842,7 +1856,7 @@
  },
  {
   "id": "nado",
-  "ver": "2026-12-22",
+  "ver": "2026-12-23",
   "n": "Nado",
   "tk": "INK",
   "cat": "Perp DEX",
@@ -1937,7 +1951,7 @@
  },
  {
   "id": "xstocks",
-  "ver": "2026-12-22",
+  "ver": "2026-12-23",
   "n": "xStocks",
   "tk": "—",
   "cat": "RWA",
@@ -2032,7 +2046,7 @@
  },
  {
   "id": "onre",
-  "ver": "2026-12-22",
+  "ver": "2026-12-23",
   "n": "OnRe",
   "tk": "—",
   "cat": "Rendement",
@@ -2203,7 +2217,7 @@
  },
  {
   "id": "ondoperps",
-  "ver": "2026-12-22",
+  "ver": "2026-12-23",
   "n": "Ondo Perps",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2278,7 +2292,7 @@
  },
  {
   "id": "bulk",
-  "ver": "2026-12-22",
+  "ver": "2026-12-23",
   "n": "BULK",
   "tk": "BULK",
   "cat": "Perp DEX",
@@ -2363,7 +2377,7 @@
  },
  {
   "id": "hibachi",
-  "ver": "2026-12-22",
+  "ver": "2026-12-23",
   "n": "Hibachi",
   "tk": "HEAT ?",
   "cat": "Perp DEX",
@@ -2445,7 +2459,7 @@
  },
  {
   "id": "perpl",
-  "ver": "2026-12-22",
+  "ver": "2026-12-23",
   "n": "Perpl",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2545,7 +2559,7 @@
  },
  {
   "id": "txflow",
-  "ver": "2026-12-22",
+  "ver": "2026-12-23",
   "n": "TxFlow",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2631,7 +2645,7 @@
  },
  {
   "id": "ekiden",
-  "ver": "2026-12-22",
+  "ver": "2026-12-23",
   "n": "Ekiden",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2837,11 +2851,11 @@
     "https://cryptobriefing.com/binance-wallet-debuts-event-rush-dapp-on-chain-sports-news-trading/"
    ]
   ],
-  "ver": "2026-12-22"
+  "ver": "2026-12-23"
  },
  {
   "id": "dexari",
-  "ver": "2026-12-22",
+  "ver": "2026-12-23",
   "n": "Dexari",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2915,7 +2929,7 @@
  },
  {
   "id": "jumper",
-  "ver": "2026-12-22",
+  "ver": "2026-12-23",
   "n": "Jumper",
   "tk": "JUMP",
   "cat": "DEX spot",
