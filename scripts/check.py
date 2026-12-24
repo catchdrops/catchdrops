@@ -64,6 +64,10 @@ def check_pages():
     miss = [u for u in [p["id"] for p in farms] + hubs if "<loc>%s%s/</loc>" % (site, u) not in sm or not os.path.exists(path("dist", u, "index.html"))]
     if miss:
         sys.exit("Pages absentes du site ou du sitemap : " + ", ".join(miss))
+    home = open(path("dist", "index.html"), encoding="utf-8").read()
+    lost = [f for f in re.findall(r'<link rel="(?:icon|apple-touch-icon)"[^>]* href="([^":]+)"', home) if not os.path.exists(path("dist", f))]
+    if lost:
+        sys.exit("Icônes du site manquantes : " + ", ".join(lost))
     imgs = sum(os.path.exists(path("dist", "og", p["id"] + ".png")) for p in farms)
     print("Pages des fiches : OK (%d pages, %d images d'aperçu, %d adresses dans le sitemap)" % (len(farms), imgs, sm.count("<url>")))
 

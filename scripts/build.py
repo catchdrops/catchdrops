@@ -145,6 +145,9 @@ def main():
     en = en.replace("<!--__NEWSLETTER__-->", seo.newsletter_html(cfg, "home"), 1)
     assert en.count("<!--__FONTS__-->") == 1, "template invalide : emplacement des polices"
     en = en.replace("<!--__FONTS__-->", fonts.head(inline=a.preview), 1)  # aperçu privé : polices intégrées à la page
+    fav, fav_svg = favicon_of(fr)
+    if fav and not a.preview:  # site public : l'icône vient de fichiers (Google ne lit pas celle du template) ; l'aperçu privé tient en une seule page
+        en = en.replace('<link rel="icon" href="%s">\n' % fav, seo.icon_tags("", fav), 1)
     os.makedirs(path("dist", "fr"), exist_ok=True)
     open(path("dist", "index.html"), "w", encoding="utf-8").write(en)
     open(path("dist", "fr", "index.html"), "w", encoding="utf-8").write(redirect_page(cfg))
@@ -153,7 +156,6 @@ def main():
     dom = cfg.get("domain", "")
     if dom:
         open(path("dist", "CNAME"), "w").write(dom + "\n")
-    fav, fav_svg = favicon_of(fr)
     npages, imgs, sigs = seo.build(cfg, tm, path("dist"), analytics=ana, favicon=fav, favicon_svg=fav_svg)
     fonts.copy(path("dist"))
     import newsletter

@@ -519,7 +519,7 @@ def page(ctx, slug, title, desc, main, img="", kind="website", ld=None, active="
             '<a href="../methodology/">How we score</a> · <a href="../privacy/">Privacy and legal</a></p>'
             '</div></footer>\n</body>\n</html>\n') % (
         esc(title), esc(desc), head, meta_tags(title, desc, url, img or site + "og.png", cfg, kind),
-        ('<link rel="icon" href="%s">\n' % esc(ctx["favicon"])) if ctx["favicon"] else "", FONTS, CSS, ctx["analytics"],
+        icon_tags("../", ctx["favicon"]), FONTS, CSS, ctx["analytics"],
         "".join('<script type="application/ld+json">%s</script>\n' % json.dumps(x, ensure_ascii=False).replace("</", "<\\/") for x in lds),
         MARK_SVG, esc(name), nav, ("#" + ctx["hash"]) if ctx.get("hash") else "", main, newsletter_html(cfg, slug), hubs, idx, esc(name),
         esc(cfg.get("x_handle", "catchdrops")), esc(cfg.get("x_handle", "catchdrops")), esc(cfg.get("contact", "contact@catchdrops.xyz")))
@@ -857,6 +857,33 @@ def home_meta(farms, cfg, now):
     return title, desc, "".join('<script type="application/ld+json">%s</script>\n' % json.dumps(o, ensure_ascii=False) for o in ld)
 
 
+ICO = (16, 32, 48)  # tailles réunies dans favicon.ico
+
+
+def icon_tags(prefix, favicon=""):
+    """Icône du site : de vrais fichiers. Google n'affiche dans ses résultats ni une icône écrite dans la page (data:), ni un SVG.
+    Sans Pillow, les fichiers n'existent pas : on garde l'icône écrite dans la page."""
+    if Image is None:
+        return ('<link rel="icon" href="%s">\n' % esc(favicon)) if favicon else ""
+    return ('<link rel="icon" href="%sfavicon.ico" sizes="%s">\n<link rel="icon" type="image/png" href="%sicon-192.png" sizes="192x192">\n'
+            '<link rel="apple-touch-icon" href="%sapple-touch-icon.png">\n') % (prefix, " ".join("%dx%d" % (n, n) for n in ICO), prefix, prefix)
+
+
+def icon_files(marks, dist):
+    """favicon.ico, icon-192.png et apple-touch-icon.png (iPhone : sur fond sombre). Le logo fait 12 cases de large : net dès que la taille est un multiple de 12."""
+    big = Image.new("RGBA", (448, 448), (0, 0, 0, 0))
+    draw_mark(ImageDraw.Draw(big), marks, 0, 0, 32)
+    cells = Image.new("RGBA", (12, 12))
+    cells.putdata([big.getpixel((x * 32 + 48, y * 32 + 48)) for y in range(12) for x in range(12)])
+    cells = cells.resize((384, 384), Image.NEAREST)
+    icon = lambda n: cells.resize((n, n), Image.BOX)
+    icon(ICO[-1]).save(os.path.join(dist, "favicon.ico"), "ICO", sizes=[(n, n) for n in ICO], append_images=[icon(n) for n in ICO[:-1]], bitmap_format="bmp")
+    icon(192).save(os.path.join(dist, "icon-192.png"), "PNG", optimize=True)
+    touch, m = Image.new("RGB", (180, 180), BG), icon(144)
+    touch.paste(m, (18, 18), m)
+    touch.save(os.path.join(dist, "apple-touch-icon.png"), "PNG", optimize=True)
+
+
 def logo_png(marks, out):
     im = Image.new("RGB", (512, 512), BG)
     draw_mark(ImageDraw.Draw(im), marks, 32, 32, 32)
@@ -1049,7 +1076,9 @@ def build(cfg, tm, dist, analytics="", favicon="", favicon_svg=""):
     ctx = {"t": t, "cfg": cfg, "site": site, "images": images, "farms": farms, "market": load("market", {}) or {}, "refs": load("refs", {}) or {},
            "analytics": analytics, "favicon": favicon, "dist": dist, "logos": set(), "now": now, "events": load("events", []) or [],
            "guides": load("guides", {}) or {}, "claim_steps": load("guide_claim_steps", []) or [], "testnets": load("testnets", []) or [], "tn_note": load("testnets_note", ""), "db": load("db", []) or [], "hash": ""}
-    marks = mark_paths(favicon_svg) if images else []
+    marks = mark_paths(favicon_svg)
+    if Image is not None and marks:
+        icon_files(marks, dist)
     if images:
         os.makedirs(os.path.join(dist, "og"), exist_ok=True)
         og_site(farms, t, marks, cfg, os.path.join(dist, "og.png"))

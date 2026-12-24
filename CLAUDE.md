@@ -98,6 +98,8 @@ Tout le reste ne dépend pas de Claude et continue de tourner : le site, les rob
 - **Titres des pages** : `seo.fit_title` les garde sous 60 caractères (Google coupe au-delà). Quand le statut d'une fiche dit que le farming est fini (« terminé », « fermeture », « démenti », « pas de saison »…), le titre annonce « What's Next » au lieu de « How to Farm ».
 - **Articles** (`scripts/articles.py`) : chaque fait vient d'une source citée en bas de page. Les chiffres qui bougent sont lus dans `data/`, jamais écrits en dur. Si tu changes le texte d'un article, mets à jour sa date `updated`. Pour en ajouter un : `ARTICLES`, `BODY`, puis `seo.EXTRA` et `seo.RESERVED` (un test vérifie qu'ils concordent). Peu d'articles, mais utiles : Google pénalise les pages produites en série.
 - **Dates du sitemap** : `data/indexnow.json` garde, pour chaque adresse, son empreinte et la date du dernier vrai changement. `lastmod` vient de là : ne remets pas la date du jour partout, Google ignore les dates fausses.
+- **Icône du site** : le dessin vient du SVG de `site/template.html` ; `seo.icon_files` en tire `favicon.ico`, `icon-192.png` et `apple-touch-icon.png`. Ne remets ni icône `data:` ni SVG sur le site public : Google ne les affiche pas dans ses résultats.
+- **Search Console** : sur un site jeune, « Impossible de récupérer le sitemap » sans date de lecture veut dire que Google ne l'a pas encore lu, pas que le fichier est faux (le test en direct passe). Ce qui aide : demander l'indexation page par page (« Inspection de l'URL », une dizaine par jour) et obtenir des liens depuis d'autres sites.
 - **Performance de l'accueil** : les cartes et les sections du bas sont rendues à la demande (`content-visibility`). Mesuré le 18 décembre 2026 : découper le démarrage en petites tâches ou retarder l'animation du haut de page faisait baisser le score Lighthouse ; ne pas réessayer sans mesurer. Ce qui marche (24 décembre 2026) : faire moins de travail.
   - Formats de nombres et de dates gardés en mémoire (`numF`, `dateF`) : ne rappelle pas `toLocaleString` ni `toLocaleDateString` dans un rendu.
   - Aucune lecture de taille (`offsetHeight`, `scrollWidth`…) pendant le démarrage : passe par un `ResizeObserver` ou `requestAnimationFrame`.
@@ -109,7 +111,7 @@ Tout le reste ne dépend pas de Claude et continue de tourner : le site, les rob
 |---|---|
 | GitHub Pages + Actions | Dépôt public, donc gratuit. |
 | Domaine catchdrops.xyz (OVH) | Renouvellement d'environ 16 € par an. |
-| Google Search Console | Propriété vérifiée (balise meta dans `config.json`). Sitemap envoyé. |
+| Google Search Console | Propriété vérifiée (balise meta dans `config.json`). Sitemap envoyé, puis renvoyé le 24 décembre 2026. |
 | Bing Webmaster Tools | À faire (import depuis Search Console). |
 | IndexNow | Actif. Clé publique dans `config.json`. |
 | Umami Cloud (offre gratuite Hobby) | Actif. L'identifiant du site est dans `config.json`. Événements suivis : ref-click, out-click, share-x, link-copy, fiche-open, csv-export, newsletter-signup. |

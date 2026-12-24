@@ -46,6 +46,15 @@ try:
     from PIL import Image
     assert Image.open(os.path.join(ROOT, "dist", "og.png")).size == (1200, 630)
     assert Image.open(os.path.join(ROOT, "dist", "og", farms[0]["id"] + ".png")).size == (1200, 630)
+    # Icône du site : de vrais fichiers, que Google sait lire (ni data:, ni SVG), sur l'accueil, les pages et la page 404
+    ico = Image.open(os.path.join(ROOT, "dist", "favicon.ico"))
+    assert ico.format == "ICO" and ico.ico.sizes() == {(16, 16), (32, 32), (48, 48)}, ico.ico.sizes()
+    assert ico.ico.getimage((48, 48)).convert("RGBA").getpixel((24, 24)) == (6, 7, 11, 255)  # la goutte sombre, au centre
+    assert Image.open(os.path.join(ROOT, "dist", "icon-192.png")).size == (192, 192)
+    assert Image.open(os.path.join(ROOT, "dist", "apple-touch-icon.png")).size == (180, 180)
+    for f, pre in (("index.html", ""), (farms[0]["id"] + "/index.html", "../"), ("404.html", "/")):
+        h = open(os.path.join(ROOT, "dist", f), encoding="utf-8").read()
+        assert 'rel="icon" href="data:' not in h and '<link rel="icon" href="%sfavicon.ico"' % pre in h and 'href="%sapple-touch-icon.png"' % pre in h, f
     # 4. Sitemap, robots, accueil
     sm = open(os.path.join(ROOT, "dist", "sitemap.xml"), encoding="utf-8").read()
     import i18n
