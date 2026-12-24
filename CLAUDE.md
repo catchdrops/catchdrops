@@ -47,6 +47,7 @@ Tout le reste ne dépend pas de Claude et continue de tourner : le site, les rob
   - `sitemap.xml`, `robots.txt`, `llms.txt` ;
   - deux pages de fond, `methodology/` (méthode de notation et de vérification) et `past-airdrops/` (airdrops passés comparés) ;
   - `guides/` (sommaire), les articles `how-to-farm-airdrops/` et `fake-airdrop-claims/`, et le comparatif ajouté à `perp-dex-airdrops/` : textes en anglais dans `scripts/articles.py` ;
+  - `airdrop-checker/` : vérificateur de récompenses non réclamées, gratuit et en lecture seule (`scripts/checker.py` et `site/checker.js`) ;
   - `404.html` (adresses absolues, jamais référencée) et `fonts/` (polices servies par le site).
 - **Scripts** :
   - `update_data.py` : DefiLlama, logos manquants, cours CoinGecko vers `data/market.json` ;
@@ -98,6 +99,10 @@ Tout le reste ne dépend pas de Claude et continue de tourner : le site, les rob
 - **Titres des pages** : `seo.fit_title` les garde sous 60 caractères (Google coupe au-delà). Quand le statut d'une fiche dit que le farming est fini (« terminé », « fermeture », « démenti », « pas de saison »…), le titre annonce « What's Next » au lieu de « How to Farm ».
 - **Articles** (`scripts/articles.py`) : chaque fait vient d'une source citée en bas de page. Les chiffres qui bougent sont lus dans `data/`, jamais écrits en dur. Si tu changes le texte d'un article, mets à jour sa date `updated`. Pour en ajouter un : `ARTICLES`, `BODY`, puis `seo.EXTRA` et `seo.RESERVED` (un test vérifie qu'ils concordent). Peu d'articles, mais utiles : Google pénalise les pages produites en série.
 - **Dates du sitemap** : `data/indexnow.json` garde, pour chaque adresse, son empreinte et la date du dernier vrai changement. `lastmod` vient de là : ne remets pas la date du jour partout, Google ignore les dates fausses.
+- **Vérificateur de récompenses** (`airdrop-checker/`) : le navigateur du visiteur interroge directement Merkl, l'indexeur de Sablier, Hyperliquid, des nœuds publics et DefiLlama (prix). Pas de clé, pas de serveur, jamais de signature.
+  - Merkl impose son logo officiel, le libellé et la couleur du bouton (developers.merkl.xyz/resources/attribution) : ne les adapte pas au style du site.
+  - Les tokens sans prix vérifié restent masqués (spam), les textes reçus sont échappés, et une clé privée ou une phrase secrète collée par erreur n'est jamais envoyée.
+  - Aucun outil ne voit tous les airdrops : ne promets jamais le contraire. Après un changement, lance `tests/test_checker.py`.
 - **Icône du site** : le dessin vient du SVG de `site/template.html` ; `seo.icon_files` en tire `favicon.ico`, `icon-192.png` et `apple-touch-icon.png`. Ne remets ni icône `data:` ni SVG sur le site public : Google ne les affiche pas dans ses résultats.
 - **Search Console** : sur un site jeune, « Impossible de récupérer le sitemap » sans date de lecture veut dire que Google ne l'a pas encore lu, pas que le fichier est faux (le test en direct passe). Ce qui aide : demander l'indexation page par page (« Inspection de l'URL », une dizaine par jour) et obtenir des liens depuis d'autres sites.
 - **Performance de l'accueil** : les cartes et les sections du bas sont rendues à la demande (`content-visibility`). Mesuré le 18 décembre 2026 : découper le démarrage en petites tâches ou retarder l'animation du haut de page faisait baisser le score Lighthouse ; ne pas réessayer sans mesurer. Ce qui marche (24 décembre 2026) : faire moins de travail.
@@ -151,7 +156,7 @@ Tout le reste ne dépend pas de Claude et continue de tourner : le site, les rob
    - ensuite, avec la clé API, écrire l'envoi automatique du lundi.
 5. Liens de parrainage manquants : TxFlow, Ekiden, 42.space… (plus la peine pour Perpl, qui ferme).
 6. Bing Webmaster Tools.
-7. Offre Pro : prix, paiement et lancement. Le vérificateur d'airdrops non réclamés reste aussi à faire.
+7. Offre Pro : prix, paiement et lancement. Idée retenue comme base : la vérification d'une adresse reste gratuite, la surveillance de plusieurs adresses avec alertes serait dans l'offre Pro (il faut un petit serveur, un paiement et un statut pour facturer).
 8. Dérouler le plan de lancement.
 9. Piste pour l'accueil : sur mobile, la page est très longue (39 cartes l'une sous l'autre). N'en montrer qu'une douzaine avec un bouton « Tout afficher », si le propriétaire est d'accord.
 

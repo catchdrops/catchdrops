@@ -29,7 +29,7 @@ SOON = "#ffc65c"  # récompense annoncée, claim pas encore ouvert
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 FONTS = fonts.head(("Geist", "Geist Mono"))  # servies par le site (dist/fonts/), plus par Google Fonts
 SOCIAL = re.compile(r"^(x|twitter)\.com$")
-RESERVED = {"fr", "og", "logos", "assets", "fonts", "methodology", "past-airdrops", "guides", "how-to-farm-airdrops", "fake-airdrop-claims"}
+RESERVED = {"fr", "og", "logos", "assets", "fonts", "methodology", "past-airdrops", "guides", "how-to-farm-airdrops", "fake-airdrop-claims", "airdrop-checker"}
 
 
 def pages_of(farms):
@@ -439,10 +439,11 @@ RING_ANSWER = {
     4: "Unconfirmed: there is no official points program or token, or the team has denied one. Activity could be rewarded later, with no guarantee. {st}.",
 }
 KIND = {"snap": "Snapshot", "claim": "Claim", "tge": "TGE", "warn": "Warning"}
-HUBS = [("airdrops", "All airdrops"), ("claim", "Claim now"), ("calendar", "Calendar"), ("testnets", "Testnets"), ("no-token-protocols", "No-token protocols"), ("guides", "Guides")]
+HUBS = [("airdrops", "All airdrops"), ("claim", "Claim now"), ("airdrop-checker", "Airdrop checker"), ("calendar", "Calendar"), ("testnets", "Testnets"), ("no-token-protocols", "No-token protocols"), ("guides", "Guides")]
 # pages de fond : liées depuis le pied de page, l'accueil et les pastilles des pages thématiques, mais pas depuis le menu du haut
 # (articles : mêmes adresses et mêmes noms que dans articles.ARTICLES)
 EXTRA = [("past-airdrops", "Past airdrops"), ("methodology", "How we score"), ("how-to-farm-airdrops", "Farm airdrops safely"), ("fake-airdrop-claims", "Spot fake claim sites")]
+NAV = {"airdrop-checker": "Checker", "no-token-protocols": "No token yet"}  # libellés raccourcis pour que le menu du haut tienne sur une ligne
 HIST_ASOF = "Nov 24, 2026"  # date des montants de data/hist.json (même date que la colonne de l'accueil, site/template.html) : à changer ensemble
 
 
@@ -503,7 +504,7 @@ def page(ctx, slug, title, desc, main, img="", kind="website", ld=None, active="
     name = cfg.get("site_name", "catchdrops")
     lds = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": name, "item": site}] + (ld or [])}] + list(data)
-    nav = "".join('<a href="../%s/"%s>%s</a>' % (s, ' aria-current="page"' if s == active else "", esc(l)) for s, l in HUBS)
+    nav = "".join('<a href="../%s/"%s>%s</a>' % (s, ' aria-current="page"' if s == active else "", esc(NAV.get(s, l))) for s, l in HUBS)
     idx = " ".join('<a href="../%s/">%s</a>' % (esc(p["id"]), esc(ctx["t"](p["n"]))) for p in sorted(ctx["farms"], key=lambda p: ctx["t"](p["n"]).lower()))
     hubs = " ".join('<a href="../%s/">%s</a>' % (s, esc(l)) for s, l in HUBS + [(s, c + " airdrops") for s, c, _ in cats(ctx)] + EXTRA[:1])
     head = ('<meta name="robots" content="%s">\n' % esc(robots)) if robots else '<link rel="canonical" href="%s">\n' % esc(url)
@@ -615,6 +616,7 @@ def hub_claim(ctx):
     main = (crumbs(("Airdrops", "../airdrops/"), ("Claim now", "")) + "<h1>Airdrops to claim now</h1>\n"
             '<p class="intro">Airdrops with an open claim or an action to take before a deadline. Only claim from the official site, '
             'never from a link in a DM or a reply: fake claim pages are the most common airdrop scam.</p>\n' + hub_links(ctx, "claim")
+            + '<p>Not sure what you missed? <a href="../airdrop-checker/">Check your address</a>: it is read-only and needs no wallet connection.</p>\n'
             + ('<div class="scroll"><table class="tbl"><thead><tr><th>Program</th><th>What to do</th><th>Deadline</th><th>Official site</th></tr></thead>'
                '<tbody>%s</tbody></table></div>\n' % "".join(rows) if rows else '<p class="note">Nothing to claim right now.</p>\n')
             + ("<h2>Other dates to keep in mind</h2>\n<ul>%s</ul>\n" % "".join("<li><b>%s</b> · %s: %s</li>" % (
@@ -914,6 +916,8 @@ def privacy_page(ctx):
                    "your email.")) if nl else "")
             + sec("Data stored in your browser", p("Your points portfolio, watchlist and settings are saved only in your browser (local storage). "
                   "They never reach our servers; clearing your browser data removes them."))
+            + sec("Address checks", p("When you check a public address, your browser asks public services directly (blockchain nodes, Merkl, Sablier, Hyperliquid, Lighter, "
+                  "Pacifica, DefiLlama). They receive the address and your IP address, as with any website you visit. We do not receive or store the address."))
             + sec("Your rights", p("Under the GDPR you can access, correct or delete your data, and object to its use: write to "
                   "<a href=\"mailto:%s\">%s</a>. You can also file a complaint with your data protection authority (in France, the CNIL)." % (esc(contact), esc(contact))))
             + sec("Referral links", p("Some “Join” links are referral links: catchdrops may earn a reward if you sign up with them, at no extra cost to you. "
@@ -1124,6 +1128,13 @@ def build(cfg, tm, dist, analytics="", favicon="", favicon_svg=""):
         members[a["slug"]] = sg
         if images:
             og_article(a["h1"], a["sum"], marks, cfg, os.path.join(dist, "og", a["slug"] + ".png"))
+    import checker
+    title, desc, main, ld, data, members[checker.SLUG] = checker.checker_page(ctx)
+    os.makedirs(os.path.join(dist, checker.SLUG), exist_ok=True)
+    open(os.path.join(dist, checker.SLUG, "index.html"), "w", encoding="utf-8").write(
+        page(ctx, checker.SLUG, title, desc, main, site + "og/" + checker.SLUG + ".png" if images else "", ld=ld, active=checker.SLUG, data=[data]))
+    if images:
+        og_article(checker.H1, checker.SUM, marks, cfg, os.path.join(dist, "og", checker.SLUG + ".png"))
     # page 404 de GitHub Pages : servie à n'importe quelle profondeur, donc adresses absolues ; jamais référencée
     title, desc, main = notfound_page(ctx)
     nf = page(ctx, "404", title, desc, main, robots="noindex")
@@ -1148,6 +1159,7 @@ def build(cfg, tm, dist, analytics="", favicon="", favicon_svg=""):
             "> The crypto airdrop radar: %d airdrop and points programs checked on official sources, scored out of 100, with claim deadlines, "
             "a TGE calendar and live token prices. Updated hourly. Not financial advice." % len(farms), "", "## Main pages", ""]
     titles = {"airdrops": "All crypto airdrops ranked by score", "claim": "Airdrops to claim now, with deadlines and official links",
+              "airdrop-checker": "Unclaimed airdrop checker: read-only, no wallet connection, no signature",
               "calendar": "Airdrop calendar: snapshots, claims and TGEs", "testnets": "Testnet airdrops worth farming",
               "no-token-protocols": "DeFi protocols without a token, ranked by TVL",
               "past-airdrops": "Past crypto airdrops compared: value at launch, at peak and today",

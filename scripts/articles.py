@@ -281,6 +281,7 @@ def guides_page(ctx):
     t, g = ctx["t"], ctx["guides"]
     ps = [p for p in farmable(ctx) if (g.get(p["id"]) or {}).get("steps")]
     cards = [(a["slug"], a["h1"], a["sum"]) for a in ARTICLES] + [
+        ("airdrop-checker", "Unclaimed airdrop checker", "Paste a public address to find rewards you never claimed."),
         ("perp-dex-airdrops", "Perp DEX airdrops, compared", "When points land, what they cost and what past points were worth."),
         ("methodology", "How we score airdrops", "The five criteria, the tiers and how we check each program."),
         ("past-airdrops", "Past airdrops, compared", "What the biggest airdrops were worth at launch, at their peak and today.")]
