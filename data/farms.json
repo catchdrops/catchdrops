@@ -1313,7 +1313,7 @@
     "https://x.com/0xMadaba/status/2127038509034663969"
    ]
   ],
-  "ver": "2026-12-24"
+  "ver": "2026-12-23"
  },
  {
   "id": "polymarket",
@@ -1389,7 +1389,7 @@
     "https://cointelegraph.com/news/polymarket-raise-delay-concerns-mount-report"
    ]
   ],
-  "ver": "2026-12-24"
+  "ver": "2026-12-23"
  },
  {
   "id": "base",
@@ -1620,7 +1620,7 @@
   "todo": [
    "Bridger de l'USDC vers Robinhood Chain et trader actions tokenisées et perps",
    "Garder des dépôts sur la plateforme : ils rapportent aussi des points",
-   "Compétition RWA terminée le 21 déc., 23:59 UTC : vérifie si tu fais partie des 15 gagnants, annoncés d'ici le 23 déc. Ils se partagent 20 000 $ en USDG et 20 000 points pris sur la distribution de la semaine, un seul prix par trader. Versement estimé au 30 déc., au plus tard 30 jours après la fin (hors États-Unis, Canada et Royaume-Uni)",
+   "Compétition RWA terminée le 21 déc. 2026 : la liste des 15 gagnants est publiée sur le blog d'Arcus (adresses abrégées). Si ton wallet y figure, écris toi-même à @arcus_xyz sur X depuis le compte lié à ce wallet ; les prix (20 000 $ et 20 000 points au total) doivent y être envoyés d'ici la fin 2026 (hors États-Unis, Canada et Royaume-Uni)",
    "Vérifier tes points après la distribution du mercredi"
   ],
   "risks": [
@@ -1664,6 +1664,10 @@
    [
     "Blog Arcus — compétition RWA (7–21 déc.)",
     "https://arcus.xyz/blog/real-world-rewards-rwa-trading-competition"
+   ],
+   [
+    "Blog Arcus — gagnants de la compétition RWA (23 déc. 2026)",
+    "https://arcus.xyz/blog/real-world-rewards-rwa-trading-competition-winners"
    ],
    [
     "Blog Arcus — options en alpha (16 déc. 2026)",
@@ -1955,7 +1959,7 @@
  },
  {
   "id": "xstocks",
-  "ver": "2026-12-24",
+  "ver": "2026-12-23",
   "n": "xStocks",
   "tk": "—",
   "cat": "RWA",
