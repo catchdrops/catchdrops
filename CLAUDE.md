@@ -78,7 +78,10 @@ Tout le reste ne dépend pas de Claude et continue de tourner : le site, les rob
 ## Pièges connus
 
 - **Pousser** : fais toujours `git pull --rebase` avant `git push`, car le robot commite toutes les heures.
-- **Tests** : `test_radar`, `test_news`, `test_market` et `test_seo` écrivent dans `data/` ou `config.json`. Lance-les sur une copie (`cp -r . /tmp/kitcopy`).
+- **Tests** : `test_radar`, `test_news`, `test_market` et `test_seo` écrivent dans `data/` ou `config.json`. Lance-les sur une copie (`cp -r . /tmp/kitcopy`). `test_accueil` parcourt l'accueil construit dans un vrai navigateur (Playwright) : lance-le après chaque changement de `site/template.html`.
+- **Vues de l'accueil** : l'annuaire, « mon espace » et le guide sont construits à leur première ouverture (`VBUILD`, `buildView`, appelés par `showPage`). Un rendu d'une vue pas encore ouverte ne fait rien : ne compte pas sur son contenu au démarrage.
+- **Claims** : `claim: 1` avec `ring: 0` = claim ouvert, action à faire. `claim: 1` avec un autre anneau = récompense annoncée, claim pas encore ouvert (« Soon », jamais « Action needed »). Règles partagées dans `common.py` : `is_claim`, `claim_open`, `is_over`.
+- **Programmes terminés** : `is_over` lit le statut et la première phrase des points (« terminé », « fermeture », « démenti »…). Ils sortent de « à la une », de la lettre et de l'airdrop du jour, et ont leur filtre dans le guide.
 - **Traduction** :
   - Chaque nouveau texte français doit avoir sa traduction dans `i18n/en.json` : indentation 1, `ensure_ascii=False`, retour à la ligne final conservé.
   - Les noms propres vont dans `__keep__`.
@@ -92,7 +95,10 @@ Tout le reste ne dépend pas de Claude et continue de tourner : le site, les rob
 - **Commits** : messages en français, terminés par les lignes d'attribution que ta session indique.
 - **Polices** : elles sont servies par le site. Ne remets pas de lien vers Google Fonts : sa feuille de style bloquait l'affichage de chaque page (environ 0,8 s sur mobile).
 - **Titres des pages** : `seo.fit_title` les garde sous 60 caractères (Google coupe au-delà). Quand le statut d'une fiche dit que le farming est fini (« terminé », « fermeture », « démenti », « pas de saison »…), le titre annonce « What's Next » au lieu de « How to Farm ».
-- **Performance de l'accueil** : les cartes et les sections du bas sont rendues à la demande (`content-visibility`). Mesuré le 18 décembre 2026 : découper le démarrage en petites tâches ou retarder l'animation du haut de page faisait baisser le score Lighthouse ; ne pas réessayer sans mesurer.
+- **Performance de l'accueil** : les cartes et les sections du bas sont rendues à la demande (`content-visibility`). Mesuré le 18 décembre 2026 : découper le démarrage en petites tâches ou retarder l'animation du haut de page faisait baisser le score Lighthouse ; ne pas réessayer sans mesurer. Ce qui marche (24 décembre 2026) : faire moins de travail.
+  - Formats de nombres et de dates gardés en mémoire (`numF`, `dateF`) : ne rappelle pas `toLocaleString` ni `toLocaleDateString` dans un rendu.
+  - Aucune lecture de taille (`offsetHeight`, `scrollWidth`…) pendant le démarrage : passe par un `ResizeObserver` ou `requestAnimationFrame`.
+  - Animation du haut : tuiles dessinées une fois dans une planche puis recopiées, 30 images par seconde, reflet du titre avancé par la même boucle ; animations en pause hors de l'écran (`initPause`).
 
 ## Services et comptes (aucun secret ici)
 
@@ -128,7 +134,8 @@ Tout le reste ne dépend pas de Claude et continue de tourner : le site, les rob
 - accueil allégé ;
 - plan de lancement ;
 - offre unique « Gratuit ou Pro » : la page Pro est cachée et son prix reste à définir ;
-- le 18 décembre : pages Méthode et Airdrops passés, page 404, polices servies par le site, titres raccourcis, contrastes du calendrier de l'accueil.
+- le 18 décembre : pages Méthode et Airdrops passés, page 404, polices servies par le site, titres raccourcis, contrastes du calendrier de l'accueil ;
+- le 24 décembre : accueil bien plus rapide au démarrage, guides détaillés ajoutés aux pages des fiches, claims annoncés séparés des claims ouverts, formulaire de la lettre et recherche de l'annuaire réparés sur mobile, enregistrement du robot qui ne bloque plus la publication en cas de conflit.
 
 **À faire** (en attente du propriétaire) :
 1. Nom de l'éditeur pour la page confidentialité, à mettre dans `config.json`, champ `legal.publisher`.
@@ -141,7 +148,7 @@ Tout le reste ne dépend pas de Claude et continue de tourner : le site, les rob
 6. Bing Webmaster Tools.
 7. Offre Pro : prix, paiement et lancement. Le vérificateur d'airdrops non réclamés reste aussi à faire.
 8. Dérouler le plan de lancement.
-9. Piste pour l'accueil (score Lighthouse mobile autour de 71) : ne construire les vues Annuaire, Tableau de bord et Guide qu'au moment où on les ouvre.
+9. Piste pour l'accueil : sur mobile, la page est très longue (39 cartes l'une sous l'autre). N'en montrer qu'une douzaine avec un bouton « Tout afficher », si le propriétaire est d'accord.
 
 Candidats repérés mais pas ajoutés, faute de source officielle : Opinion (saison 2), Space, Limitless. Dexari a été ajouté le 19 décembre 2026 et Jumper le 21.
 

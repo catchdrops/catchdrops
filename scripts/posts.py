@@ -22,7 +22,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import i18n  # noqa: E402
 import xapi  # noqa: E402
-from common import config, load, now, path, score  # noqa: E402
+from common import config, is_over, load, now, path, score  # noqa: E402
 
 TZ = ZoneInfo(config().get("posts", {}).get("tz", "UTC"))
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -158,7 +158,7 @@ def candidates(t, cfg):
     ranked = []
     for p in farms:
         s, tier = score(p)
-        if s is None:
+        if s is None or is_over(p):
             continue
         last = st["fiche_last"].get(p["id"])
         if last and (t.date() - dt.date.fromisoformat(last)).days < cool:

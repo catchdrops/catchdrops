@@ -15,10 +15,11 @@
    COLOUR  near-black #06070b, cards #0d1016 with hairline borders; mint to cyan accent, violet for magic, pink for losses
    TYPE    Geist 600 for titles, Geist for text, Geist Mono for numbers, Silkscreen pixels for tier letters and the footer mark
    LAYOUT  pill nav on top; hero card full width; KPI row; ticker; radar beside the to-do list; card grid; tier list rows; tools in cards */
-:root{color-scheme:dark;--bg:#06070b;--card:#0d1016;--card2:#11151d;--line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.14);--ink:#f4f6fa;--mute:#8e97ab;--dim:#777f93;--mint:#3dffb0;--cyan:#2de2c5;--vio:#a78bfa;--pink:#ff5c7a;--amber:#ffc65c;--grad:linear-gradient(90deg,#2de2c5,#7cf29a);--magic:linear-gradient(90deg,#3dffb0,#2de2c5 45%,#a78bfa);--hh:64px}
+:root{color-scheme:dark;--bg:#06070b;--card:#0d1016;--card2:#11151d;--line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.14);--ink:#f4f6fa;--mute:#8e97ab;--dim:#777f93;--mint:#3dffb0;--cyan:#2de2c5;--vio:#a78bfa;--pink:#ff5c7a;--amber:#ffc65c;--grad:linear-gradient(90deg,#2de2c5,#7cf29a);--magic:linear-gradient(90deg,#3dffb0,#2de2c5 45%,#a78bfa);--hh:69px;--sbh:65px}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+@media(max-width:899px){:root{--hh:61px}}
 html{scroll-padding-top:calc(var(--hh) + var(--sbh,0px) + 14px);-webkit-text-size-adjust:100%}
 html{background:radial-gradient(900px 420px at 78% -140px,rgba(167,139,250,.15),transparent 70%) no-repeat,radial-gradient(700px 380px at 6% -120px,rgba(61,255,176,.09),transparent 70%) no-repeat,var(--bg)}
 body{margin:0;color:var(--ink);font:15px/1.55 Geist,Inter,system-ui,sans-serif;overflow-x:clip;background:transparent}
@@ -55,7 +56,7 @@ section{padding:clamp(30px,4.4vw,56px) 0 0}
 .pillnav a.on{background:rgba(255,255,255,.085);color:var(--ink)}
 .tright{display:flex;gap:8px;align-items:center;flex:none}
 .pill{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font:500 13px "Geist Mono",monospace;color:var(--mute);white-space:nowrap;text-decoration:none;background:rgba(255,255,255,.02)}
-.pill .d{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px var(--mint)}
+.pill .d{flex:none;width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px var(--mint)}
 .pill.cta{border-color:rgba(61,255,176,.45);color:var(--mint)}
 .pill.cta:hover{background:rgba(61,255,176,.08)}
 .mbtn{display:none;align-items:center;gap:8px;min-height:40px;padding:0 14px;margin-left:auto;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--ink);font:500 14px Geist,sans-serif;cursor:pointer}
@@ -181,7 +182,7 @@ select.in{width:auto;padding-right:10px}
 .tba .chipbtn{border:1px solid var(--line);border-radius:999px}
 .ctrls .brk{flex-basis:100%;height:0}
 #farmCount{margin-left:auto}
-@media(max-width:600px){.ctrls .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}.ctrls .tabs>*{flex:none}.ctrls .tabs::-webkit-scrollbar{display:none}.ctrls select.in{flex:1 1 40%;width:auto}.search{max-width:none}}
+@media(max-width:600px){.ctrls .tabs,#gdKind{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%}.ctrls .tabs>*,#gdKind>*{flex:none}.ctrls .tabs::-webkit-scrollbar,#gdKind::-webkit-scrollbar{display:none}.ctrls select.in{flex:1 1 40%;width:auto}.search{max-width:none}}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:1020px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.grid3{grid-template-columns:minmax(0,1fr)}}
@@ -231,6 +232,7 @@ tbody tr:last-child td{border-bottom:0}
 .sc{display:inline-flex;align-items:center;gap:8px}
 .meter{display:inline-block;width:56px;height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;vertical-align:middle}
 .meter i{display:block;height:100%}
+.act.soon{background:rgba(255,198,92,.12);color:var(--amber)}
 .act{display:inline-block;padding:2px 10px;border-radius:999px;background:rgba(255,92,122,.12);color:var(--pink);font:500 13px "Geist Mono",monospace;white-space:nowrap}
 #farmTbl tbody tr{cursor:pointer}
 #farmTbl tbody tr:hover{background:rgba(255,255,255,.02)}
@@ -402,6 +404,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 @property --ga{syntax:"<angle>";inherits:false;initial-value:0deg}
 .card.glow{border-color:transparent;background:linear-gradient(160deg,rgba(45,226,197,.14),rgba(45,226,197,0) 62%) padding-box,linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--ga),rgba(61,255,176,.16) 0deg,rgba(61,255,176,.95) 70deg,rgba(167,139,250,.8) 130deg,rgba(61,255,176,.16) 200deg,rgba(61,255,176,.16) 360deg) border-box;animation:ga 7s linear infinite}
 @keyframes ga{to{--ga:360deg}}
+.card.glow.off,.off .sweep,.off .pulse,.off .stl .dot{animation-play-state:paused!important}
 .pc{transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s}
 .pc:hover{transform:translateY(-3px)}
 .wm{position:absolute;top:12px;right:16px;font-size:40px;line-height:1;opacity:.16;pointer-events:none}
@@ -456,7 +459,7 @@ button.tlab:hover{filter:brightness(1.1)}
 /* ---------- v4 : mon espace, recherche, barre mobile ---------- */
 .ckb{gap:8px;cursor:pointer;font:500 13px "Geist Mono",monospace}
 .ckb .kb{padding:2px 7px;border-radius:6px;border:1px solid rgba(61,255,176,.35);font-size:12px;line-height:1.4}
-@media(max-width:760px){.tright{display:none}}
+@media(max-width:760px){.tright{display:none}.mbtn{margin-left:auto}}
 .priv{color:var(--mint);border-color:rgba(61,255,176,.3);align-self:flex-end}
 .priv svg{flex:none}
 .rng{position:relative;display:block;height:6px;margin:4px 0 2px;border-radius:3px;background:rgba(255,255,255,.08)}
@@ -469,9 +472,9 @@ button.tlab:hover{filter:brightness(1.1)}
 .mrow{display:grid;gap:14px;padding:16px 18px}
 .mh{display:flex;align-items:center;gap:12px}
 .mh .idc{width:35px;height:35px;flex:none}
-.mt{display:grid;min-width:0;margin-right:auto}
-.mt b{font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
-.mt span{font:500 13px "Geist Mono",monospace;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mh .mt{display:grid;min-width:0;margin:0 auto 0 0}
+.mh .mt b{font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.mh .mt span{font:500 13px "Geist Mono",monospace;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mh .cd{flex:none}
 .mh select.tin{width:auto;min-height:36px;flex:none}
 .mf{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px}
@@ -510,7 +513,7 @@ button.tlab:hover{filter:brightness(1.1)}
 .gcal:hover{text-decoration:underline}
 .cal .gl{margin-left:16px;text-decoration:none}
 .fol{color:var(--amber);font-weight:600}
-@media(max-width:640px){.mf{grid-template-columns:repeat(2,minmax(0,1fr))}.mh{flex-wrap:wrap}.mt{flex:1 1 calc(100% - 100px)}.mh .cd{order:4}.mh select.tin{order:5;flex:1}}
+@media(max-width:640px){.mf{grid-template-columns:repeat(2,minmax(0,1fr))}.mh{flex-wrap:wrap}.mh .mt{flex:1 1 calc(100% - 100px)}.mh .cd{order:4}.mh select.tin{order:5;flex:1}}
 dialog#cmdk{width:min(640px,calc(100vw - 24px));max-height:min(560px,calc(100dvh - 40px));margin:12vh auto auto;padding:0;border:1px solid var(--line2);border-radius:20px;background:#0b0e14;color:var(--ink);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 dialog#cmdk[open]{display:flex;flex-direction:column}
 dialog#cmdk::backdrop{background:rgba(2,3,6,.7);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
@@ -546,9 +549,8 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .hud.bump{animation:hudb .5s ease}
 @keyframes hudb{40%{transform:scale(1.12);border-color:var(--amber)}}
 @media(max-width:760px){.hud{top:192px;bottom:auto;right:10px}}
-.hero h1 .magic{background-image:linear-gradient(90deg,#3dffb0 0%,#5ad1ff 25%,#a78bfa 50%,#5ad1ff 75%,#3dffb0 100%);background-size:200% 100%;animation:shim 7s linear infinite}
-@keyframes shim{to{background-position:200% 0}}
-@media(prefers-reduced-motion:reduce){.hero h1 .magic{animation:none}.hud.bump{animation:none}}
+.hero h1 .magic{background-image:linear-gradient(90deg,#3dffb0 0%,#5ad1ff 25%,#a78bfa 50%,#5ad1ff 75%,#3dffb0 100%);background-size:200% 100%}
+@media(prefers-reduced-motion:reduce){.hud.bump{animation:none}}
 .refbox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;margin:0 0 18px;padding:14px 16px;border:1px solid rgba(61,255,176,.35);border-radius:14px;background:linear-gradient(135deg,rgba(61,255,176,.08),rgba(167,139,250,.06))}
 .reft{display:grid;gap:3px;min-width:0}
 .reftag{justify-self:start;padding:1px 8px;border-radius:999px;background:rgba(61,255,176,.14);color:var(--mint);font:500 12px "Geist Mono",monospace}
@@ -685,6 +687,7 @@ h1,h2{font-weight:700;letter-spacing:-.035em}
 .stl.sk-live{color:#c9ffe9}.stl.sk-live .dot{background:var(--mint);animation:stpg 2.2s infinite}
 .stl.sk-claim{color:#ffd3db}.stl.sk-claim .dot{background:var(--pink);animation:stpp 1.6s infinite}
 .stl.sk-spec{color:#ddd3ff}.stl.sk-spec .dot{background:var(--vio)}
+.stl.sk-soon{color:#ffe7b8}.stl.sk-soon .dot{background:var(--amber)}
 .stl.sk-ended{color:var(--dim)}.stl.sk-ended .dot{background:var(--dim)}
 @keyframes stpg{0%{box-shadow:0 0 0 0 rgba(61,255,176,.65)}75%,100%{box-shadow:0 0 0 7px rgba(61,255,176,0)}}
 @keyframes stpp{0%{box-shadow:0 0 0 0 rgba(255,92,122,.65)}75%,100%{box-shadow:0 0 0 7px rgba(255,92,122,0)}}
@@ -709,6 +712,8 @@ h1,h2{font-weight:700;letter-spacing:-.035em}
 /* rendu à la demande : les cartes et les sections hors écran ne sont mises en page et dessinées qu'en approchant de l'écran (mobile) */
 #cards .pc{content-visibility:auto;contain-intrinsic-size:auto 380px}
 #testnets,#tiers,#calendrier,#howto{content-visibility:auto;contain-intrinsic-size:auto 1600px}
+.rgrid{content-visibility:auto;contain-intrinsic-size:auto 1900px}
+@media(min-width:1001px){.rgrid{contain-intrinsic-size:auto 860px}}
 .pc:hover{border-color:color-mix(in srgb,var(--tc,#3dffb0) 40%,transparent);box-shadow:0 18px 50px -26px color-mix(in srgb,var(--tc,#3dffb0) 65%,transparent)}
 .kweek{color:inherit;text-decoration:none;transition:border-color .2s,background .2s}.kweek:hover{border-color:rgba(61,255,176,.35);background:var(--card2)}
 .hotw{margin-top:22px}
@@ -729,6 +734,7 @@ h1,h2{font-weight:700;letter-spacing:-.035em}
 .hot .strow{gap:8px}.hot .stl{flex:1 1 auto}.hot .chn{max-width:52%}.hot .pchip{font-size:11.5px;padding:4px 8px;gap:5px}
 .hbig .bigv{font-size:30px}.hbig .bigv.t{font-size:19px;line-height:1.25;white-space:normal;letter-spacing:-.01em}
 .hday{margin:0;font-size:12.5px;color:#c4cad7}
+.clk{width:12px;height:12px;margin-right:6px;vertical-align:-1.5px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
 .hpg{display:grid;gap:6px;margin-top:auto;min-height:24px}
 .hbtn{display:flex;gap:8px}.hbtn .btn{flex:1}
 @media(max-width:1100px){.hotg{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -745,6 +751,7 @@ h1,h2{font-weight:700;letter-spacing:-.035em}
 @media(max-width:760px){
 .fbtn{display:inline-flex;flex:none}
 .ctrls>.search{flex:1 1 0;max-width:none;min-width:0}
+#annuaire .search,#archives .search{flex:1 1 100%}
 .fsel{display:grid;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:120;padding:16px 16px calc(18px + env(safe-area-inset-bottom));background:#0d1016;border-top:1px solid var(--line2);border-radius:22px 22px 0 0;box-shadow:0 -24px 70px rgba(0,0,0,.65);transform:translateY(105%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s linear .28s;max-height:85vh;overflow:auto}
 .fsel.open{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s}
 .fsel::before{content:"";justify-self:center;width:40px;height:4px;border-radius:9px;background:var(--line2)}
@@ -1175,9 +1182,9 @@ html.fdrawer,html.fdrawer body{overflow:hidden}
   <div class="card pad mt">
    <h3 style="margin-bottom:6px">Repères&nbsp;: ce qu'un point a vraiment rapporté</h3>
    <div class="tblwrap"><table class="stack" id="benchTbl"><thead><tr><th>Programme</th><th>Tokens par point</th><th class="num">Au lancement</th><th class="num">Au plus haut</th><th class="num">Récemment</th></tr></thead><tbody>
-    <tr><td data-l="Programme"><b>Hyperliquid</b><span class="sub">genesis, nov. 2024</span></td><td data-l="Tokens par point">≈&nbsp;5 HYPE</td><td data-l="Au lancement" class="num">≈&nbsp;16–32&nbsp;$</td><td data-l="Au plus haut" class="num">≈&nbsp;490&nbsp;$</td><td data-l="Récemment" class="num">≈&nbsp;335–365&nbsp;$<span class="sub">HYPE 67–73&nbsp;$, mi-nov.</span></td></tr>
-    <tr><td data-l="Programme"><b>Lighter</b><span class="sub">S1 + S2, déc. 2025</span></td><td data-l="Tokens par point">≈&nbsp;20 LIT</td><td data-l="Au lancement" class="num">≈&nbsp;47–54&nbsp;$</td><td data-l="Au plus haut" class="num">≈&nbsp;160&nbsp;$</td><td data-l="Récemment" class="num">≈&nbsp;47&nbsp;$<span class="sub">LIT 2,34&nbsp;$, 24&nbsp;nov.</span></td></tr>
-    <tr><td data-l="Programme"><b>Extended</b><span class="sub">Xpoints, clos le 5&nbsp;nov. 2026</span></td><td data-l="Tokens par point">≈&nbsp;4,29 XTEN</td><td data-l="Au lancement" class="num">TGE le 30&nbsp;nov.</td><td data-l="Au plus haut" class="num">—</td><td data-l="Récemment" class="num">≈&nbsp;0,81–1,03&nbsp;$<span class="sub">pré-marché 0,19–0,24&nbsp;$</span></td></tr>
+    <tr><td data-l="Programme"><b>Hyperliquid</b><span class="sub">genesis, nov. 2024</span></td><td data-l="Tokens par point">≈&nbsp;5 HYPE</td><td data-l="Au lancement" class="num">≈&nbsp;16–32&nbsp;$</td><td data-l="Au plus haut" class="num">≈&nbsp;490&nbsp;$</td><td data-l="Récemment" class="num" data-bk="hyperevm:5">≈&nbsp;335–365&nbsp;$<span class="sub">HYPE 67–73&nbsp;$, mi-nov.</span></td></tr>
+    <tr><td data-l="Programme"><b>Lighter</b><span class="sub">S1 + S2, déc. 2025</span></td><td data-l="Tokens par point">≈&nbsp;20 LIT</td><td data-l="Au lancement" class="num">≈&nbsp;47–54&nbsp;$</td><td data-l="Au plus haut" class="num">≈&nbsp;160&nbsp;$</td><td data-l="Récemment" class="num" data-bk="lighter:20">≈&nbsp;47&nbsp;$<span class="sub">LIT 2,34&nbsp;$, 24&nbsp;nov.</span></td></tr>
+    <tr><td data-l="Programme"><b>Extended</b><span class="sub">Xpoints, clos le 5&nbsp;nov. 2026</span></td><td data-l="Tokens par point">≈&nbsp;4,29 XTEN</td><td data-l="Au lancement" class="num">≈&nbsp;0,56&nbsp;$<span class="sub">XTEN 0,13&nbsp;$, 30&nbsp;nov.</span></td><td data-l="Au plus haut" class="num" data-bk="extended:4.29:0.179">≈&nbsp;0,77&nbsp;$<span class="sub">XTEN 0,179&nbsp;$, 19&nbsp;déc.</span></td><td data-l="Récemment" class="num" data-bk="extended:4.29">≈&nbsp;0,75&nbsp;$<span class="sub">XTEN 0,175&nbsp;$, 24&nbsp;déc.</span></td></tr>
     <tr><td data-l="Programme"><b>Variational</b><span class="sub">estimation Catchdrops</span></td><td data-l="Tokens par point">offre non publiée</td><td data-l="Au lancement" class="num">≈&nbsp;29–58&nbsp;$</td><td data-l="Au plus haut" class="num">—</td><td data-l="Récemment" class="num">si FDV 1–2&nbsp;Md$<span class="sub">≈&nbsp;11&nbsp;M de points</span></td></tr>
    </tbody></table></div>
   </div>
@@ -1188,7 +1195,7 @@ html.fdrawer,html.fdrawer body{overflow:hidden}
  <div class="wrap">
   <div class="shead"><div class="t"><span class="eyebrow">Guides de farming</span><h2>Quoi faire, <span class="magic">programme par programme</span></h2><p>Étapes, routine de la semaine, alpha et pièges pour chaque programme suivi. Commence par les règles&nbsp;: elles valent pour tous.</p></div></div>
   <div class="rules" id="gdRules"></div>
-  <div class="tabs" id="gdKind" role="group" aria-label="Filtrer les guides"><button class="chipbtn" type="button" data-k="live" aria-pressed="true">Points en cours</button><button class="chipbtn" type="button" data-k="claim" aria-pressed="false">À réclamer</button><button class="chipbtn" type="button" data-k="spec" aria-pressed="false">Spéculatif</button></div>
+  <div class="tabs" id="gdKind" role="group" aria-label="Filtrer les guides"><button class="chipbtn" type="button" data-k="live" aria-pressed="true">Points en cours</button><button class="chipbtn" type="button" data-k="claim" aria-pressed="false">À réclamer</button><button class="chipbtn" type="button" data-k="spec" aria-pressed="false">Spéculatif</button><button class="chipbtn" type="button" data-k="done" aria-pressed="false">Terminés</button></div>
   <div class="gdgrid" id="gdList"></div>
  </div>
 </section>
@@ -1313,7 +1320,21 @@ const $$ = s => Array.from(document.querySelectorAll(s));
 const esc = v => (LANG === "en" ? String(v == null ? "" : v) : String(v == null ? "" : v).replace(/ ([:;!?%»])/g, "\u00a0$1").replace(/« /g, "«\u00a0")).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 const NB = " ";
 const PCT = LANG === "en" ? "%" : NB + "%", CLN = LANG === "en" ? ": " : NB + ": ";
-const fmtN = (v, d) => (v == null || !isFinite(v)) ? "—" : v.toLocaleString(LOC, {maximumFractionDigits: d == null ? 0 : d});
+/* Formats gardés en mémoire : en recréer un à chaque nombre et à chaque date ralentissait beaucoup le démarrage. */
+const FMT = {};
+const numF = d => FMT["n" + d] || (FMT["n" + d] = new Intl.NumberFormat(LOC, {maximumFractionDigits: d}));
+const MEN = m => "JanFebMarAprMayJunJulAugSepOctNovDec".substr(m * 3, 3), z2 = n => String(n).padStart(2, "0");
+const dateF = (d, o) => {
+  if (LANG === "en") {  // même texte qu'Intl en anglais, sans charger ses données de langue
+    const u = o.timeZone === "UTC";
+    if (o.hour) { const h = u ? d.getUTCHours() : d.getHours(), m = u ? d.getUTCMinutes() : d.getMinutes(); return z2(h % 12 || 12) + ":" + z2(m) + (h < 12 ? " AM" : " PM"); }
+    const md = [o.month && MEN(u ? d.getUTCMonth() : d.getMonth()), o.day && (u ? d.getUTCDate() : d.getDate())].filter(Boolean).join(" "), y = o.year ? String(u ? d.getUTCFullYear() : d.getFullYear()) : "";
+    return md + (y ? (o.day ? ", " : " ") + y : "");
+  }
+  const k = JSON.stringify(o);
+  return (FMT[k] || (FMT[k] = new Intl.DateTimeFormat(LOC, o))).format(d);
+};
+const fmtN = (v, d) => (v == null || !isFinite(v)) ? "—" : numF(d == null ? 0 : d).format(v);
 const money = v => {
   if (v == null || !isFinite(v)) return "—";
   const a = Math.abs(v), s = v < 0 ? "−" : "";
@@ -1344,7 +1365,7 @@ function countdown(ts) {
   if (d === 1) return "dans 1" + NB + "j " + h + NB + "h";
   return h ? "dans " + h + NB + "h " + m + NB + "min" : "dans " + m + NB + "min";
 }
-const dayFmt = ts => { const dt = new Date(ts); const o = {day: "numeric", month: "short", timeZone: "UTC"}; if (dt.getUTCFullYear() !== 2026) o.year = "numeric"; return dt.toLocaleDateString(LOC, o); };
+const dayFmt = ts => { const dt = new Date(ts); const o = {day: "numeric", month: "short", timeZone: "UTC"}; if (dt.getUTCFullYear() !== 2026) o.year = "numeric"; return dateF(dt, o); };
 
 const W5 = [3, 2, 2, 1.5, 1.5];
 const COLHEX = {claim: "#ff5c7a", S: "#ffc65c", A: "#3dffb0", B: "#a78bfa", C: "#646c7e"};
@@ -1357,8 +1378,9 @@ FARMS.forEach(p => {
     p.tier = p.score >= 80 ? "S" : p.score >= 65 ? "A" : p.score >= 50 ? "B" : "C";
   } else { p.score = null; p.tier = "claim"; }
 });
-const rankSort = (a, b) => a.ring - b.ring || cmp(b.score == null ? -1 : b.score, a.score == null ? -1 : a.score) || cmp(dueTs(a), dueTs(b)) || a.n.localeCompare(b.n, LOC);
-[...FARMS].sort(rankSort).forEach((p, i) => { p.no = i + 1; });
+const rankCmp = (a, b) => a.ring - b.ring || cmp(b.score == null ? -1 : b.score, a.score == null ? -1 : a.score) || cmp(dueTs(a), dueTs(b)) || a.n.localeCompare(b.n, LOC);
+[...FARMS].sort(rankCmp).forEach((p, i) => { p.no = i + 1; });
+const rankSort = (a, b) => a.no - b.no;
 const byId = id => FARMS.find(p => p.id === id);
 const fundNorm = f => f ? Math.min(1, Math.log10(f + 1) / Math.log10(4000)) : 0;
 
@@ -1459,6 +1481,8 @@ function hl(id) {
   } else tip.classList.remove("on");
 }
 /* ---------- programmes ---------- */
+let VIEW = "cards";
+const put = (el, html) => { if (el._h !== html) { el._h = html; el.innerHTML = html; } };
 const FS = {q: "", st: "all", cat: "all", sort: "score"};
 const RING_OF = {action: 0, soon: 1, conf: 2, pts: 3, spec: 4};
 function farmMatch(p) {
@@ -1482,8 +1506,8 @@ function renderFarms() {
     : s === "dif" ? cmp(difV(a), difV(b)) || rankSort(a, b)
     : s === "buzz" ? cmp(buzzN(b), buzzN(a)) || rankSort(a, b)
     : s === "name" ? a.n.localeCompare(b.n, LOC)
-    : (a.tier === "claim" || b.tier === "claim") ? (a.tier === "claim" && b.tier === "claim" ? cmp(dueTs(a) < Date.now(), dueTs(b) < Date.now()) || cmp(dueTs(a), dueTs(b)) : (a.tier === "claim" ? -1 : 1)) : cmp(b.score, a.score) || a.n.localeCompare(b.n, LOC));
-  $("#farmTbl tbody").innerHTML = list.length ? list.map(p => '<tr data-id="' + esc(p.id) + '">'
+    : (a.tier === "claim" || b.tier === "claim") ? (a.tier === "claim" && b.tier === "claim" ? cmp(a.ring !== 0, b.ring !== 0) || cmp(dueTs(a) < Date.now(), dueTs(b) < Date.now()) || cmp(dueTs(a), dueTs(b)) : (a.tier === "claim" ? -1 : 1)) : cmp(b.score, a.score) || a.n.localeCompare(b.n, LOC));
+  if (VIEW === "table") put($("#farmTbl tbody"), list.length ? list.map(p => '<tr data-id="' + esc(p.id) + '">'
     + '<td data-l="Projet" class="first"><button class="pname" data-id="' + esc(p.id) + '">' + esc(p.n) + '</button><span class="tk">' + esc(p.tk) + '</span><span class="sub">' + esc(p.cat) + " · " + esc(p.ch) + "</span></td>"
     + '<td data-l="Statut">' + stBadge(p) + "</td>"
     + '<td data-l="Allocation">' + esc(p.alloc) + "</td>"
@@ -1492,13 +1516,13 @@ function renderFarms() {
     + '<td data-l="$ par point" class="num">' + (p.ppt ? money(p.ppt[1]) + '<span class="sub">' + money(p.ppt[0]) + " – " + money(p.ppt[2]) + "</span>" : '<span class="muted">—</span>') + "</td>"
     + '<td data-l="Échéance">' + dueCell(p) + "</td>"
     + '<td data-l="Score" class="num">' + scoreCell(p) + "</td></tr>").join("")
-    : '<tr><td colspan="8" class="first muted">Aucun programme noté ne correspond à ces filtres.' + (FS.q ? ' <button class="lk" type="button" data-bq="' + esc(FS.q) + '">Chercher « ' + esc(FS.q) + " » dans l'annuaire</button>" : "") + '</td></tr>';
+    : '<tr><td colspan="8" class="first muted">Aucun programme noté ne correspond à ces filtres.' + (FS.q ? ' <button class="lk" type="button" data-bq="' + esc(FS.q) + '">Chercher « ' + esc(FS.q) + " » dans l'annuaire</button>" : "") + '</td></tr>');
   $("#farmCount").textContent = list.length + " sur " + FARMS.length;
   if (window.__v10) fltSync(list.length);
   visible = new Set(list.map(p => p.id));
   $$("#radarSvg .blip").forEach(g => g.classList.toggle("dim", !visible.has(g.dataset.id)));
   $$(".li").forEach(b => b.classList.toggle("dim", !visible.has(b.dataset.id)));
-  renderCards(list);
+  if (VIEW === "cards") renderCards(list);
 }
 
 /* ---------- fiche ---------- */
@@ -1520,7 +1544,7 @@ function ficheHTML(p) {
     + '<div class="facts">' + fact("Allocation", p.allocTxt) + fact("Levée et investisseurs", p.fundTxt) + fact("Valorisation", p.valoTxt) + fact("Points", p.pts) + fact("Échéance", p.dueTxt) + fact("Coût", p.cost) + "</div>"
     + subs + '<div class="fcols"><div><h3>Plan de farming</h3>' + progBox(p) + todo + '</div><div><h3>Risques</h3><ul class="risks">' + p.risks.map(r => "<li>" + esc(r) + "</li>").join("") + "</ul></div></div>"
     + guideBlock(p) + '<div class="fcols"><div><h3>Liens officiels</h3>' + links + '<p class="note" style="margin-top:8px">Vérifie toujours l\'adresse avant de connecter un wallet.</p></div><div><h3>Sources' + verHTML(p) + '</h3>' + src + "</div></div>"
-    + '<div class="btnrow"><button class="btn pri" data-act="track" data-id="' + esc(p.id) + '">' + (TR.some(r => r.p === p.id) ? "Voir dans mon espace" : "Ajouter à mon espace") + '</button><button class="btn" data-act="link" data-id="' + esc(p.id) + '">Copier le lien de la fiche</button><a class="btn" href="' + esc(shareX(p)) + '" target="_blank" rel="noopener noreferrer" data-share="x" data-id="' + esc(p.id) + '">Partager sur X</a><span class="msg" id="fMsg"></span></div></div>';
+    + '<div class="btnrow"><button class="btn pri" data-act="track" data-id="' + esc(p.id) + '">' + (inTR(p.id) ? "Voir dans mon espace" : "Ajouter à mon espace") + '</button><button class="btn" data-act="link" data-id="' + esc(p.id) + '">Copier le lien de la fiche</button><a class="btn" href="' + esc(shareX(p)) + '" target="_blank" rel="noopener noreferrer" data-share="x" data-id="' + esc(p.id) + '">Partager sur X</a><span class="msg" id="fMsg"></span></div></div>';
 }
 function openFiche(id) {
   const p = byId(id), d = p ? null : dbRow(id);
@@ -1538,9 +1562,9 @@ function renderCal() {
   const now = Date.now();
   $("#cal").innerHTML = EVENTS.map(ev => {
     const t = tsOf(ev.d), dt = new Date(t), past = t < now;
-    const day = ev.approx ? "≤ " + dt.toLocaleDateString(LOC, {day: "numeric", timeZone: "UTC"}) : dt.toLocaleDateString(LOC, {day: "numeric", timeZone: "UTC"});
-    const mon = dt.toLocaleDateString(LOC, {month: "short", year: dt.getUTCFullYear() !== 2026 ? "numeric" : undefined, timeZone: "UTC"});
-    const time = ev.approx ? "T4 2026, date exacte inconnue" : ev.dateOnly ? "heure non précisée" : dt.toLocaleTimeString(LOC, {hour: "2-digit", minute: "2-digit", timeZone: "UTC"}) + " UTC · " + dt.toLocaleTimeString(LOC, {hour: "2-digit", minute: "2-digit"}) + " chez toi";
+    const day = (ev.approx ? "≤ " : "") + dateF(dt, {day: "numeric", timeZone: "UTC"});
+    const mon = dateF(dt, {month: "short", year: dt.getUTCFullYear() !== 2026 ? "numeric" : undefined, timeZone: "UTC"});
+    const time = ev.approx ? "T4 2026, date exacte inconnue" : ev.dateOnly ? "heure non précisée" : dateF(dt, {hour: "2-digit", minute: "2-digit", timeZone: "UTC"}) + " UTC · " + dateF(dt, {hour: "2-digit", minute: "2-digit"}) + " chez toi";
     const cd = past ? "Terminé" : ev.approx ? "d'ici le 31 déc." : countdown(t);
     return '<li class="k-' + ev.k + (past ? " past" : "") + '"><div class="cd1">' + esc(day) + "<small>" + esc(mon) + " · " + esc(time) + '</small></div><div><div class="ct">' + esc(ev.t) + ' <span class="who">· ' + esc(ev.n) + '</span></div><div class="cx">' + esc(ev.x) + "</div>"
       + (ev.p ? '<button class="lk" data-id="' + esc(ev.p) + '">Ouvrir la fiche</button>' : "") + (!past && !ev.approx ? '<a class="lk gl" href="' + esc(gcal(ev)) + '" target="_blank" rel="noopener noreferrer">+ Google Agenda</a>' : "") + '</div><span class="cnt">' + esc(cd) + "</span></li>";
@@ -1551,8 +1575,17 @@ function renderCal() {
 }
 /* ---------- estimateur ---------- */
 const esvg = $("#estSvg");
-let EK = "variational";
+let EK = "";
 const num = id => { const v = parseFloat(String($(id).value).replace(",", ".")); return isFinite(v) ? v : NaN; };
+/* L'annuaire, « mon espace » et le guide sont construits à leur première ouverture (showPage) : l'accueil démarre plus vite.
+   Tant qu'une vue n'est pas construite, ses rendus ne font rien ; à l'ouverture, elle est construite avec l'état du moment. */
+const VBUILT = {};
+const VBUILD = {
+  annuaire: () => { baseInit(); renderBase(); renderDB(); renderHist(); renderB26(); },
+  moi: () => { fillAdd(); if (!EK) setPreset("variational"); renderTR(); benchLive(); },
+  guide: () => { guideInit(); renderGuides(); }
+};
+function buildView(id) { if (VBUILD[id] && !VBUILT[id]) { VBUILT[id] = true; VBUILD[id](); } }
 function setPreset(k) {
   const pr = PRESETS[k] || PRESETS.custom;
   EK = PRESETS[k] ? k : "custom";
@@ -1634,6 +1667,7 @@ let trSample = !Array.isArray(saved);
 const autoPpt = r => { const p = byId(r.p); return p && p.ppt ? p.ppt[1] : null; };
 const rowPpt = r => (r.ppt !== "" && r.ppt != null && isFinite(+r.ppt)) ? +r.ppt : (autoPpt(r) || 0);
 const rowVal = r => (+r.pts || 0) * rowPpt(r);
+const inTR = id => !trSample && TR.some(r => r.p === id);
 function saveTR() { trSample = false; store.set(TKEY, TR); $("#trSample").hidden = true; }
 function addTR(id) { TR.push({p: id || "variational", pts: 0, ppt: "", cap: 0, fees: 0, st: "En cours", note: ""}); saveTR(); renderTR(); }
 function sanitize(arr) {
@@ -1647,7 +1681,7 @@ HIST.forEach(h => { h.c = (h.l != null && h.x != null) ? (h.x / h.l - 1) * 100 :
 function renderDB() {
   const rows = HIST.filter(h => h.l != null && h.a != null && h.x != null).sort((a, b) => b.a - a.a).slice(0, 20);
   const lo = 5, hi = Math.log10(4e10), pos = m => ((Math.log10(Math.max(m * 1e6, 1e5)) - lo) / (hi - lo) * 100);
-  const ticks = [[1, "1 M$", 1], [10, "10 M$", 0], [100, "100 M$", 1], [1000, "1 Md$", 0], [10000, "10 Md$", 0]];
+  const ticks = [[1, 1], [10, 0], [100, 1], [1000, 0], [10000, 1]].map(t => [t[0], moneyM(t[0]), t[1]]);
   const grid = ticks.map(t => '<i class="gridl" style="left:' + pos(t[0]).toFixed(2) + '%"></i>').join("");
   const head = '<div class="dbr dbh"><span></span><div class="trk">' + ticks.map(t => '<span class="tick' + (t[2] ? " o" : "") + '" style="left:' + pos(t[0]).toFixed(2) + '%">' + t[1] + "</span>").join("") + '</div><span class="num muted small">Var.</span></div>';
   $("#db").innerHTML = head + rows.map(h => {
@@ -1660,8 +1694,9 @@ function renderDB() {
   const withV = HIST.filter(h => h.c != null), down = withV.filter(h => h.c < 0).length;
   $("#hTitle").textContent = down + " airdrops sur " + withV.length + " valent moins aujourd'hui qu'au lancement";
 }
-const monthFmt = d => { const p = d.split("-"); return new Date(Date.UTC(+p[0], +p[1] - 1, 1)).toLocaleDateString(LOC, {month: "short", year: "numeric", timeZone: "UTC"}); };
+const monthFmt = d => { const p = d.split("-"); return dateF(new Date(Date.UTC(+p[0], +p[1] - 1, 1)), {month: "short", year: "numeric", timeZone: "UTC"}); };
 function renderHist() {
+  if (!VBUILT.annuaire) return;
   let rows = HIST.filter(h => {
     if (HS.q && !(h.n + " " + h.t).toLowerCase().includes(HS.q)) return false;
     const y = +h.d.slice(0, 4);
@@ -1726,7 +1761,7 @@ dlg.addEventListener("click", async e => {
   const act = b.dataset.act;
   if (act === "close") closeFiche();
   if (act === "est") { setPreset(b.dataset.k); closeFiche(); goTo("estimateur"); }
-  if (act === "track") { const had = TR.some(r => r.p === b.dataset.id); closeFiche(); if (!had) addAndFocus(b.dataset.id); goTo("espace"); }
+  if (act === "track") { const id = b.dataset.id, had = inTR(id); closeFiche(); goTo("espace"); if (!had) addAndFocus(id); }
   if (act === "link") { const url = ficheUrl(b.dataset.id); trk("link-copy", {project: b.dataset.id}); const ok = await copyText(url); const m = $("#fMsg"); if (m) m.textContent = ok ? "Lien copié." : url; }
 });
 dlg.addEventListener("change", e => { const k = e.target.dataset && e.target.dataset.ck; if (k) { CHECKS[k] = e.target.checked; store.set("mim.ck.v1", CHECKS); } });
@@ -1774,7 +1809,17 @@ $("#hTbl thead").addEventListener("click", e => {
 });
 const fromHash = () => { let id = ""; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {} if (byId(id) || dbRow(id)) openFiche(id); };
 window.addEventListener("hashchange", fromHash);
-const setHH = () => document.documentElement.style.setProperty("--hh", $("#top").offsetHeight + "px");
+/* variable de hauteur sur la racine : écrite seulement si elle change, car toute la page est alors recalculée */
+const HV = {"--hh": matchMedia("(max-width:899px)").matches ? "61px" : "69px", "--sbh": "65px"};  // mêmes valeurs que dans :root
+const rootVar = (k, v) => { if (HV[k] !== v) { HV[k] = v; document.documentElement.style.setProperty(k, v); } };
+const setHH = () => rootVar("--hh", $("#top").offsetHeight + "px");
+
+/* animations hors de l'écran : en pause (elles faisaient travailler le processeur pour rien) */
+function initPause() {
+  if (reduce || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("off", !e.isIntersecting)), {rootMargin: "60px"});
+  $$("#radarFig, #hot, #tierBox, .card.glow").forEach(el => io.observe(el));
+}
 
 /* ---------- v2 : cartes ---------- */
 const NOVAL = ["—", "n.d.", "n.a.", "n.c."];
@@ -1787,10 +1832,10 @@ function cardHTML(p) {
   else { big = p.alloc; lab = "allocation" + (NOVAL.includes(p.valo) ? "" : " · " + p.valo); cls += " t"; }
   const fund = p.fund == null ? "n.c." : p.fund === 0 ? "sans VC" : moneyM(p.fund);
   const score = p.score == null
-    ? '<span class="act">Action</span><span class="muted small">' + esc(p.alloc) + "</span>"
+    ? (p.ring === 0 ? '<span class="act">Action</span>' : '<span class="act soon">À venir</span>') + '<span class="muted small">' + esc(p.alloc) + "</span>"
     : '<span class="bar"><i style="width:' + p.score + "%;background:" + col + '"></i></span><b>' + p.score + '</b><span class="tier" style="background:' + col + ";color:" + on + '">' + p.tier + "</span>";
   const pr = progOf(p);
-  const foot = pr.d ? progTag(pr) : TR.some(r => r.p === p.id) ? '<span class="fol">★ Dans mon espace</span>' : "<span>" + esc(p.cost && p.cost !== "—" ? "Coût : " + p.cost : p.cat) + "</span>";
+  const foot = pr.d ? progTag(pr) : inTR(p.id) ? '<span class="fol">★ Dans mon espace</span>' : "<span>" + esc(p.cost && p.cost !== "—" ? "Coût : " + p.cost : p.cat) + "</span>";
   return '<button class="card pc' + (pr.d ? " started" : "") + '" type="button" data-id="' + esc(p.id) + '" style="--tc:' + col + '">'
     + (p.tier === "claim" ? "" : '<span class="wm px" style="color:' + col + '" aria-hidden="true">' + p.tier + "</span>")
     + '<span class="pch"><span class="av">' + ident(identKey(p.n)) + '<i style="background:' + col + ";color:" + on + '">' + p.no + '</i></span><span><span class="pname2">' + esc(p.n) + '</span><span class="tk2">' + esc((p.tk && p.tk !== "—" ? p.tk + " · " : "") + p.cat) + "</span></span></span>"
@@ -1808,22 +1853,24 @@ function renderCards(list) {
   const grouped = FS.sort === "score" && list.some(p => p.tier === "claim") && list.some(p => p.tier !== "claim");
   let html = "", seen = "";
   list.forEach(p => {
-    const g = p.tier === "claim" ? "c" : "r";
+    const g = p.tier !== "claim" ? "r" : p.ring === 0 ? "c" : "s";
     if (grouped && g !== seen) {
-      html += g === "c" ? '<div class="ghead"><span class="eyebrow" style="color:var(--pink)">À réclamer maintenant</span><span class="muted small">Hors classement : le farming est fini, il reste une action avant une date.</span></div>'
+      html += g === "s" ? '<div class="ghead"><span class="eyebrow" style="color:var(--amber)">Claims à venir</span><span class="muted small">Récompense annoncée, claim pas encore ouvert : rien à signer pour l\'instant.</span></div>'
+        : g === "c" ? '<div class="ghead"><span class="eyebrow" style="color:var(--pink)">À réclamer maintenant</span><span class="muted small">Hors classement : il y a une action à faire, souvent avant une date limite.</span></div>'
         : '<div class="ghead"><span class="eyebrow">Classés par score</span><span class="muted small">Du meilleur (S) au plus faible (C).</span></div>';
       seen = g;
     }
     html += cardHTML(p);
   });
-  $("#cards").innerHTML = list.length ? html : '<div class="card empty"><span class="eic mono" aria-hidden="true">0/' + FARMS.length + '</span><b>Aucun programme ne correspond</b><p class="muted">' + (FS.st === "mine" ? "Coche une étape du plan de farming dans une fiche : le programme apparaîtra ici avec ta progression." : "Élargis les filtres, ou cherche le projet dans l'annuaire, qui suit aussi les protocoles sans programme noté.") + '</p><span class="btnrow"><button class="btn sm" type="button" data-freset>Réinitialiser les filtres</button>' + (FS.q ? '<button class="btn sm" type="button" data-bq="' + esc(FS.q) + '">Chercher « ' + esc(FS.q) + " » dans l'annuaire</button>" : "") + "</span></div>";
+  put($("#cards"), list.length ? html : '<div class="card empty"><span class="eic mono" aria-hidden="true">0/' + FARMS.length + '</span><b>Aucun programme ne correspond</b><p class="muted">' + (FS.st === "mine" ? "Coche une étape du plan de farming dans une fiche : le programme apparaîtra ici avec ta progression." : "Élargis les filtres, ou cherche le projet dans l'annuaire, qui suit aussi les protocoles sans programme noté.") + '</p><span class="btnrow"><button class="btn sm" type="button" data-freset>Réinitialiser les filtres</button>' + (FS.q ? '<button class="btn sm" type="button" data-bq="' + esc(FS.q) + '">Chercher « ' + esc(FS.q) + " » dans l'annuaire</button>" : "") + "</span></div>");
 }
 function setView(v) {
-  v = v === "table" ? "table" : "cards";
+  VIEW = v = v === "table" ? "table" : "cards";
   $("#cards").hidden = v !== "cards";
   $("#tableWrap").hidden = v !== "table";
   $$("#viewTabs .tab").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v ? "true" : "false"));
   store.set(VKEY, v);
+  if (window.__v10) renderFarms();
 }
 $("#cards").addEventListener("click", e => { const c = e.target.closest(".pc"); if (c) openFiche(c.dataset.id); });
 $("#viewTabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) setView(b.dataset.v); });
@@ -1896,8 +1943,8 @@ function renderTicker() {
   const half = rows.map(h => '<span class="tchip"><i style="background:' + (h.c < 0 ? "#ff5c7a" : "#3dffb0") + '"></i>' + esc(h.n) + ' <span class="p">' + esc(h.t) + '</span> <b class="' + (h.c < 0 ? "dn" : "up") + '">' + esc(pctTxt(h.c)) + "</b></span>").join("");
   const tr = $("#ticker");
   tr.innerHTML = '<div class="thalf">' + half + '</div><div class="thalf" aria-hidden="true">' + half + "</div>";
-  const w = tr.scrollWidth / 2;
-  if (w > 0) tr.style.animationDuration = Math.round(w / 42) + "s";
+  const ro = new ResizeObserver(es => { const w = es[0].contentRect.width / 2; if (w > 0) { tr.style.animationDuration = Math.round(w / 42) + "s"; ro.disconnect(); } });
+  ro.observe(tr);
 }
 $("#tPause").addEventListener("click", e => {
   const box = $("#tickerBox"), on = !box.classList.contains("paused");
@@ -1941,7 +1988,8 @@ function initV2() {
 const ICOL = ["#3dffb0", "#2de2c5", "#a78bfa", "#ffc65c", "#ff8fa3", "#7cc4ff", "#c4f27c"];
 const ICACHE = {};
 function hash32(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
-function identKey(n) { return String(n).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").split(/[\s—(×]/)[0].replace(/[^a-z0-9]/g, "") || "x"; }
+const IDK = {};
+function identKey(n) { return IDK[n] || (IDK[n] = String(n).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").split(/[\s—(×]/)[0].replace(/[^a-z0-9]/g, "") || "x"); }
 function ident(k) {
   const lk = LOGOAL[k] || k;
   if (LOGOK.has(lk)) return '<span class="idc lg lg-' + lk + '" aria-hidden="true"></span>';
@@ -2010,10 +2058,10 @@ function renderTiers(focusId) {
   }
   $("#tierBox").innerHTML = rows.join("");
   const now = Date.now(), claims = FARMS.filter(p => p.tier === "claim").sort((a, b) => (dueTs(a) < now) - (dueTs(b) < now) || dueTs(a) - dueTs(b));
-  $("#tierLede").textContent = m === "mim" ? "Les " + (FARMS.length - claims.length) + " programmes notés, du S au C selon le score Catchdrops. Les " + claims.length + " programmes à réclamer sont à part, sous le classement : il n'y a plus rien à y farmer, seulement une échéance. Touche une tuile pour ouvrir sa fiche." : TLTXT[m][0];
+  $("#tierLede").textContent = m === "mim" ? "Les " + (FARMS.length - claims.length) + " programmes notés, du S au C selon le score Catchdrops. Les " + claims.length + " programmes à réclamer sont à part, sous le classement : c'est l'échéance qui compte, pas le score. Touche une tuile pour ouvrir sa fiche." : TLTXT[m][0];
   const out = $("#tierOut");
   out.hidden = m !== "mim";
-  if (m === "mim") out.innerHTML = '<div class="chead"><h3>Hors classement : à réclamer</h3><span class="muted small">pas de score, juste une date limite</span></div><div class="titems">' + claims.map(p => tileP(p, dueTs(p) < now ? "terminé" : p.dueS)).join("") + "</div>";
+  if (m === "mim") out.innerHTML = '<div class="chead"><h3>Hors classement : les claims</h3><span class="muted small">pas de score : ici, c\'est l\'échéance qui compte</span></div><div class="titems">' + claims.map(p => tileP(p, dueTs(p) < now ? "terminé" : p.dueS)).join("") + "</div>";
   const nh = HIST.filter(h => h.w == null).length;
   $("#tierNote").textContent = m === "hist" ? "Source : AirdropAlert (valeur au plus haut ÷ wallets éligibles). " + nh + " airdrops sans moyenne par wallet ne sont pas classés." : TLTXT[m][1];
   $("#tierTools").hidden = m !== "me";
@@ -2122,7 +2170,6 @@ function initChrome() {
   addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(upd); } }, {passive: true});
   addEventListener("resize", () => { upd(); moveThumb(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveThumb);
-  upd();
   if (window.matchMedia && window.matchMedia("(hover: hover)").matches) {
     document.addEventListener("pointermove", e => {
       const c = e.target && e.target.closest ? e.target.closest(".card") : null;
@@ -2150,6 +2197,7 @@ function initV3() {
   renderTiers();
   initChrome();
   initReveal();
+  initPause();
   setInterval(tickTge, 1000);
 }
 
@@ -2249,14 +2297,17 @@ function renderSugg() {
   $("#meSugg").innerHTML = sug.length ? '<span class="muted small">Suggestions</span>' + sug.map(p => '<button class="chipbtn" type="button" data-add="' + esc(p.id) + '">+ ' + esc(p.n) + "</button>").join("") : "";
 }
 function renderTR() {
+  if (VBUILT.moi) renderMe();
+  renderBase();
+  renderFarms();
+  renderRoutine();
+}
+function renderMe() {
   $("#meList").innerHTML = TR.length ? TR.map(trRow).join("") : '<div class="card mempty"><b>Ton espace est vide.</b><span>Ajoute les programmes que tu farmes : leur valeur estimée et tes échéances apparaîtront ici.</span></div>';
   $("#trSample").hidden = !trSample;
   trTotals();
   renderSide();
   renderSugg();
-  if (window.__baseReady) renderBase();
-  renderFarms();
-  if (window.__v9) renderRoutine();
 }
 function addAndFocus(id) {
   if (trSample) TR = [];
@@ -2377,7 +2428,6 @@ document.addEventListener("keydown", e => {
 });
 $$("[data-ck]").forEach(b => b.addEventListener("click", ckOpen));
 function initV4() {
-  fillAdd();
   const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || "");
   $("#ckKb").textContent = mac ? "⌘K" : "Ctrl K";
 }
@@ -2457,7 +2507,8 @@ function baseRow(r, mine) {
     + '<td data-l="Date">' + date + "</td></tr>";
 }
 function renderBase() {
-  const list = BASE.filter(baseMatch).sort(baseSort), mine = new Set(TR.map(r => r.p)), shown = list.slice(0, BS.lim);
+  if (!VBUILT.annuaire) return;
+  const list = BASE.filter(baseMatch).sort(baseSort), mine = new Set(trSample ? [] : TR.map(r => r.p)), shown = list.slice(0, BS.lim);
   $("#baseTbl tbody").innerHTML = shown.length ? shown.map(r => baseRow(r, mine.has(r.key))).join("")
     : '<tr><td colspan="6" class="first muted">Aucun projet ne correspond. Essaie un autre nom, une autre chaîne ou le filtre « Tout ».</td></tr>';
   $("#bCount").textContent = list.length + " sur " + BASE.length;
@@ -2482,13 +2533,13 @@ function baseFicheHTML(r) {
     + '<div class="facts">' + fact("Catégorie DefiLlama", r.cat0 + " · " + r.fam) + fact("Chaînes", chs) + fact("TVL", moneyM(r.tvl) + " au 27 nov. 2026") + fact("Suivi par DefiLlama depuis", r.d ? monthFmt(r.d) : "—") + fact("Token", "Aucun token rattaché chez DefiLlama") + fact("Programme de points", "Non vérifié par Catchdrops") + "</div>"
     + '<div class="fcols"><div><h3>Avant de farmer</h3><ul class="todo">' + todo.map((t, i) => { const k = r.key + ":" + i; return '<li><label><input type="checkbox" data-ck="' + esc(k) + '"' + (CHECKS[k] ? " checked" : "") + "><span>" + esc(t) + "</span></label></li>"; }).join("") + "</ul></div>"
     + '<div><h3>Liens (d\'après DefiLlama)</h3><ul class="lnk">' + refLi(r.id) + L.map(l => '<li><a href="' + esc(l[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(l[0]) + "</a></li>").join("") + '</ul><p class="note" style="margin-top:8px">Vérifie toujours l\'adresse avant de connecter un wallet.</p></div></div>'
-    + '<div class="btnrow"><button class="btn pri" data-act="track" data-id="' + esc(r.key) + '">' + (TR.some(x => x.p === r.key) ? "Voir dans mon espace" : "Ajouter à mon espace") + '</button><button class="btn" data-act="link" data-id="' + esc(r.key) + '">Copier le lien de la fiche</button><span class="msg" id="fMsg"></span></div></div>';
+    + '<div class="btnrow"><button class="btn pri" data-act="track" data-id="' + esc(r.key) + '">' + (inTR(r.key) ? "Voir dans mon espace" : "Ajouter à mon espace") + '</button><button class="btn" data-act="link" data-id="' + esc(r.key) + '">Copier le lien de la fiche</button><span class="msg" id="fMsg"></span></div></div>';
 }
 function goHist(name) {
   $("#hq").value = name; HS.q = name.toLowerCase(); HS.per = "all"; $("#hper").value = "all"; renderHist(); goTo("archives");
 }
 function openBase(key) { if (key.startsWith("h:")) goHist(key.slice(2)); else openFiche(key); }
-function initV5() {
+function baseInit() {
   const fc = {}, cc = {};
   BASE.forEach(r => { fc[r.fam] = (fc[r.fam] || 0) + 1; r.chs.forEach(c => { cc[c] = (cc[c] || 0) + 1; }); });
   $("#bfam").innerHTML = '<option value="all">Toutes catégories</option>' + BFAM.filter(f => fc[f]).map(f => '<option value="' + esc(f) + '">' + esc(f) + " (" + fc[f] + ")</option>").join("");
@@ -2498,6 +2549,8 @@ function initV5() {
   $("#bN").textContent = BASE.length;
   $("#bDbN").textContent = kc.db || 0;
   $("#bTvl").textContent = money(DBROWS.reduce((a, r) => a + r[3], 0) * 1e6);
+}
+function initV5() {
   const reset = () => { BS.lim = 40; renderBase(); };
   $("#bq").addEventListener("input", e => { BS.q = norm(e.target.value.trim()); reset(); });
   $("#bfam").addEventListener("change", e => { BS.fam = e.target.value; reset(); });
@@ -2529,7 +2582,6 @@ function initV5() {
     $$("#bKind .chipbtn").forEach(x => x.setAttribute("aria-pressed", x.dataset.k === "all" ? "true" : "false"));
     renderBase();
   });
-  renderBase();
 }
 
 /* Bonus filleul : « bonus » pour la version anglaise (par défaut), « bonus_fr » en option pour la version française. */
@@ -2580,7 +2632,7 @@ function initV6() {
 
 /* ---------- v7 : fraîcheur des données + buzz ---------- */
 const FRMO = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
-function dayFr(iso) { const d = new Date(iso.length <= 10 ? iso + "T12:00:00Z" : iso); return d.toLocaleDateString(LOC, {day: "numeric", month: "short", year: "numeric", timeZone: "UTC"}); }
+function dayFr(iso) { const d = new Date(iso.length <= 10 ? iso + "T12:00:00Z" : iso); return dateF(d, {day: "numeric", month: "short", year: "numeric", timeZone: "UTC"}); }
 function verHTML(p) {
   const v = p.ver || META.verified, age = (Date.now() - new Date(v + "T12:00:00Z").getTime()) / 864e5;
   return ' <span class="muted small">· vérifiées le ' + esc(dayFr(v)) + (age > 10 ? ' <span class="stale">à revérifier</span>' : "") + "</span>";
@@ -2591,7 +2643,7 @@ function initV7() {
   const u = $("#upd");
   if (u && META.updatedAt) {
     const d = new Date(META.updatedAt);
-    u.textContent = "Mis à jour le " + d.toLocaleDateString(LOC, {day: "numeric", month: "short"}) + (LANG === "en" ? ", " : " à ") + d.toLocaleTimeString(LOC, {hour: "2-digit", minute: "2-digit"});
+    u.textContent = "Mis à jour le " + dateF(d, {day: "numeric", month: "short"}) + (LANG === "en" ? ", " : " à ") + dateF(d, {hour: "2-digit", minute: "2-digit"});
     u.title = META.mode === "auto" ? "Données mises à jour automatiquement" : "Données vérifiées à la main";
   }
 }
@@ -2620,7 +2672,7 @@ function spyTab(id) {
 }
 function sbh() {
   const sn = document.getElementById("sub-" + PG.page);
-  document.documentElement.style.setProperty("--sbh", (sn && !sn.hidden ? sn.offsetHeight : 0) + "px");
+  rootVar("--sbh", (sn && !sn.hidden ? sn.offsetHeight : 0) + "px");
 }
 function showPage(pid) {
   const p = PAGES.find(x => x.id === pid) || PAGES[0];
@@ -2630,11 +2682,11 @@ function showPage(pid) {
     q.secs.forEach(s => { const el = document.getElementById(s); if (el) el.hidden = q !== p; });
     const sn = document.getElementById("sub-" + q.id); if (sn) sn.hidden = q !== p;
   });
+  buildView(p.id);
   const cta = document.getElementById("ctaBlock"); if (cta) cta.parentNode.hidden = p.id !== "airdrops";
   $$(".pillnav a, .tabbar a, .flinks a").forEach(a => a.classList.toggle("on", a.dataset.page === p.id));
-  sbh();
   spyTab(p.tabs[0][0]);
-  moveThumb();
+  if (PG.on) { sbh(); moveThumb(); } else { PG.on = true; requestAnimationFrame(() => { sbh(); moveThumb(); }); }
   if (PG.io) {
     PG.io.disconnect();
     p.tabs.forEach(t => { const el = document.getElementById(t[0]); if (el) PG.io.observe(el); });
@@ -2733,32 +2785,33 @@ function routineProgs() {
   const ids = [];
   TR.forEach(r => { const p = byId(r.p); if (p && !ids.includes(p.id) && !guideOf(p).past) ids.push(p.id); });
   if (ids.length) return {ps: ids.map(byId), mine: !trSample};
-  return {ps: FARMS.filter(p => p.score != null && p.ring > 0 && p.ring < 4).sort((a, b) => b.score - a.score).slice(0, 4), mine: false, none: true};
+  return {ps: FARMS.filter(p => p.score != null && !isOver(p) && p.ring > 0 && p.ring < 4).sort((a, b) => b.score - a.score).slice(0, 4), mine: false, none: true};
 }
 function renderRoutine() {
   if (!$("#rtList")) return;
   wkFresh();
   const r = routineProgs();
   let tot = 0, done = 0;
-  $("#rtList").innerHTML = r.ps.map(p => {
-    const g = guideOf(p), n = g.week.filter((w, i) => WK.d[p.id + ":" + i]).length;
-    tot += g.week.length; done += n;
+  const gs = r.ps.map(p => { const g = guideOf(p), n = g.week.filter((w, i) => WK.d[p.id + ":" + i]).length; tot += g.week.length; done += n; return {p: p, g: g, n: n}; });
+  setWeekKPI(done, tot);
+  if (!VBUILT.moi) return;
+  $("#rtList").innerHTML = gs.map(({p, g, n}) => {
     return '<div class="card rtcard"><div class="rth">' + ident(identKey(p.n)) + "<div><b>" + esc(p.n) + '</b><div class="rtdone">' + (n === g.week.length ? "Tout est fait ✓" : n + "/" + g.week.length + " cette semaine") + "</div></div>" + (g.day ? '<span class="day">' + esc(g.day) + "</span>" : "") + "</div>"
       + g.week.map((w, i) => wkBox(p.id + ":" + i, w)).join("") + '<button class="lk" type="button" data-guide="' + esc(p.id) + '">Guide complet →</button></div>';
   }).join("");
   const now = new Date(), w = isoWeek(now)[1], mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7)), sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
-  const f = d => d.toLocaleDateString(LOC, {day: "numeric", month: "short"});
+  const f = d => dateF(d, {day: "numeric", month: "short"});
   $("#rtWeek").textContent = "Semaine " + w + (tot && done === tot ? " · bouclée" : "");
   $("#rtDates").textContent = "du " + f(mon) + " au " + f(sun) + " · remise à zéro lundi";
   $("#rtCount").textContent = done + "/" + tot;
-  setWeekKPI(done, tot);
   $("#rtBar").style.width = (tot ? Math.round(done / tot * 100) : 0) + "%";
   $("#rtNote").innerHTML = r.mine ? "La routine suit les programmes de ton espace." : r.none ? 'Tes programmes suivis n\'ont pas encore de guide : voici les mieux notés. <a href="#farms" data-page="airdrops">Ajoute des programmes</a> pour avoir ta propre routine.' : 'Exemple tiré de l\'espace de démonstration : <a href="#espace">ajoute tes programmes</a> et la routine suivra les tiens.';
 }
 function renderGuides() {
+  if (!VBUILT.guide) return;
   const k = ($("#gdKind [aria-pressed=true]") || {dataset: {k: "live"}}).dataset.k;
-  const ps = FARMS.filter(p => k === "claim" ? p.tier === "claim" : k === "spec" ? p.ring === 4 : p.tier !== "claim" && p.ring < 4);
-  ps.sort(k === "claim" ? (a, b) => cmp(dueTs(a) < Date.now(), dueTs(b) < Date.now()) || cmp(dueTs(a), dueTs(b)) : (a, b) => (GUIDES[b.id] && GUIDES[b.id].steps ? 1 : 0) - (GUIDES[a.id] && GUIDES[a.id].steps ? 1 : 0) || b.score - a.score);
+  const ps = FARMS.filter(p => k === "claim" ? p.tier === "claim" : p.tier !== "claim" && (k === "done" ? isOver(p) : !isOver(p) && (k === "spec") === (p.ring === 4)));
+  ps.sort(k === "claim" ? (a, b) => cmp(a.ring !== 0, b.ring !== 0) || cmp(dueTs(a) < Date.now(), dueTs(b) < Date.now()) || cmp(dueTs(a), dueTs(b)) : (a, b) => (GUIDES[b.id] && GUIDES[b.id].steps ? 1 : 0) - (GUIDES[a.id] && GUIDES[a.id].steps ? 1 : 0) || b.score - a.score);
   $("#gdList").innerHTML = ps.map(p => {
     const g = guideOf(p), line = g.alpha[0] || (g.claim ? p.dueTxt : p.pts);
     return '<button class="gcard' + (g.past ? " past" : "") + '" type="button" data-guide="' + esc(p.id) + '"><span class="rth">' + ident(identKey(p.n)) + "<b>" + esc(p.n) + "</b>"
@@ -2778,8 +2831,10 @@ function openGuide(id) {
   openFiche(id);
   requestAnimationFrame(() => toGuide(false));
 }
-function initV9() {
+function guideInit() {
   $("#gdRules").innerHTML = GRULES.map((r, i) => '<div class="rule"><b><i>' + String(i + 1).padStart(2, "0") + "</i>" + esc(r[0]) + "</b><p>" + esc(r[1]) + "</p></div>").join("");
+}
+function initV9() {
   $("#gdKind").addEventListener("click", e => {
     const b = e.target.closest(".chipbtn"); if (!b) return;
     $$("#gdKind .chipbtn").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
@@ -2798,9 +2853,7 @@ function initV9() {
     $$("input[data-wk]").forEach(x => { if (x.dataset.wk === k) x.checked = c.checked; });
     renderRoutine();
   });
-  renderGuides();
   renderRoutine();
-  window.__v9 = true;
 }
 
 /* ---------- v9 : vérifier une adresse (lecture seule) ---------- */
@@ -3044,8 +3097,9 @@ function chainsOf(p) {
   return (p._ch = out);
 }
 const chainChips = (p, mx) => { const c = chainsOf(p), m = mx || 2; return c.length ? '<span class="chn" title="' + esc(p.ch) + '">' + c.slice(0, m).map(x => "<i>" + esc(x) + "</i>").join("") + (c.length > m ? "<i>+" + (c.length - m) + "</i>" : "") + "</span>" : ""; };
-const stKind = p => p.tier === "claim" ? (dueTs(p) < Date.now() ? "ended" : "claim") : p.ring === 4 ? "spec" : "live";
-const stBadge = p => { const k = stKind(p); return '<span class="stl sk-' + k + '"><i class="dot" aria-hidden="true"></i>' + esc(k === "ended" ? "Terminé" : p.st) + "</span>"; };
+const isOver = p => p.tier !== "claim" && OVER.has(p.id);
+const stKind = p => p.tier === "claim" ? (p.ring !== 0 ? "soon" : dueTs(p) < Date.now() ? "ended" : "claim") : isOver(p) ? "ended" : p.ring === 4 ? "spec" : "live";
+const stBadge = p => { const k = stKind(p); return '<span class="stl sk-' + k + '"><i class="dot" aria-hidden="true"></i>' + esc(k === "ended" && p.tier === "claim" ? "Terminé" : p.st) + "</span>"; };
 const sig = (n, cls) => '<i class="sig s' + n + (cls ? " " + cls : "") + '" aria-hidden="true"><i></i><i></i><i></i></i>';
 function chipsRow(p) {
   const po = potOf(p), d = difOf(p);
@@ -3074,7 +3128,7 @@ function progBox(p) {
 }
 /* ---------- à la une ---------- */
 function hotList() {
-  return FARMS.filter(p => p.tier !== "claim" && p.ring > 0 && p.ring < 4 && p.score != null)
+  return FARMS.filter(p => p.tier !== "claim" && !isOver(p) && p.ring > 0 && p.ring < 4 && p.score != null)
     .sort((a, b) => (b.score + Math.min(10, buzzN(b) * 2)) - (a.score + Math.min(10, buzzN(a) * 2)) || rankSort(a, b)).slice(0, 4);
 }
 const NOINFO = /^(non annonc|non publi|aucun|pool non|part d.\S+ non|not announced|not published|unannounced|none|no |pool not|share of \S+ not)/i;
@@ -3092,7 +3146,7 @@ function hotHTML(p, i) {
     + '<div class="strow">' + stBadge(p) + chainChips(p, 1) + "</div>"
     + '<div class="hbig"><span class="bigv' + (p.ppt ? "" : " t") + '">' + esc(big[0]) + '</span><span class="bigl">' + esc(big[1]) + "</span></div>"
     + chipsRow(p)
-    + (g.day ? '<p class="hday mono">⏱ ' + esc(g.day) + "</p>" : "")
+    + (g.day ? '<p class="hday mono"><svg class="clk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.5V8l2.4 1.7"/></svg>' + esc(g.day) + "</p>" : "")
     + '<div class="hpg">' + (pr.d ? progBar(pr) + progTag(pr) : '<span class="muted small">≈ ' + g.min + NB + "min / semaine · " + (GUIDES[p.id] && GUIDES[p.id].steps ? "guide complet" : "guide") + "</span>") + "</div>"
     + '<div class="hbtn"><button class="btn pri sm" type="button" data-guide="' + esc(p.id) + '">' + (pr.d >= pr.n && pr.n ? "Revoir le guide" : pr.d ? "Continuer" : "Commencer") + '</button><button class="btn sm" type="button" data-hotf="' + esc(p.id) + '">Fiche</button>' + refBtn(p.id, "Ouvrir", "sm") + "</div></article>";
 }
@@ -3250,7 +3304,7 @@ function newsAgo(iso) {
   const t = Date.parse(iso); if (!isFinite(t)) return "";
   const s = (t - Date.now()) / 1000, rf = typeof Intl !== "undefined" && Intl.RelativeTimeFormat ? new Intl.RelativeTimeFormat(LOC, {numeric: "auto"}) : null;
   if (rf && s > -3600 * 24 * 6) return Math.abs(s) < 3600 ? rf.format(Math.round(s / 60), "minute") : Math.abs(s) < 86400 ? rf.format(Math.round(s / 3600), "hour") : rf.format(Math.round(s / 86400), "day");
-  return new Date(t).toLocaleDateString(LOC, {day: "numeric", month: "short"});
+  return dateF(new Date(t), {day: "numeric", month: "short"});
 }
 function newsLi(n, who) {
   return '<li><a href="' + esc(n.u) + '" target="_blank" rel="noopener noreferrer"><span class="nd mono">' + (who ? "@" + esc(who) + " · " : "") + esc(newsAgo(n.d)) + '</span><span class="nt">' + esc(String(n.t).slice(0, 280)) + "</span></a></li>";
@@ -3316,9 +3370,11 @@ function initNet() {
   let W = 0, H = 0, DPR = 1, MOB = false, XL = 0, T = 0, last = 0, raf = 0, running = false, inView = true, hov = null, sel = null, lastPT = "mouse";
   const TAU = Math.PI * 2;
   const rgbOf = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(",");
+  const shine = hero.querySelector("h1 .magic");
+  const RGB = {}, rgb = h => RGB[h] || (RGB[h] = rgbOf(h));
   const items = FARMS.map(p => ({k: "p", id: p.id, n: p.n, tk: p.tk, cat: p.cat, score: p.score, tier: p.tier, col: COLHEX[p.tier] || "#a78bfa", p: p}))
     .concat(TESTNETS.map(t => ({k: "t", id: t.id, n: t.n, tk: t.tk, cat: "Testnets", score: null, tier: "t", col: TNCOL[t.st] || TNCOL.conf, t: t})));
-  /* logos : les mêmes images que les fiches, lues depuis la feuille de style */
+  /* logos : les mêmes images que les fiches (dans l'aperçu privé, elles sont intégrées à la feuille de style) */
   const IMG = {}, probe = document.createElement("i");
   probe.style.display = "none"; hero.appendChild(probe);
   const lkey = it => { const k = identKey(it.n); return LOGOAL[k] || k; };
@@ -3327,9 +3383,13 @@ function initNet() {
     if (k in IMG) return IMG[k];
     IMG[k] = null;
     if (!LOGOK.has(k)) return null;
-    probe.className = "lg-" + k;
-    const m = /url\(["']?([^"')]+)["']?\)/.exec(getComputedStyle(probe).backgroundImage || "");
-    if (m) { const im = new Image(); im.onload = () => { IMG[k] = im; if (!running) draw(); }; im.src = m[1]; }
+    let src = LOGODIR ? LOGODIR + k + ".webp" : "";
+    if (!src) { probe.className = "lg-" + k; const m = /url\(["']?([^"')]+)["']?\)/.exec(getComputedStyle(probe).backgroundImage || ""); src = m ? m[1] : ""; }
+    if (src) {
+      const im = new Image(), ok = () => { IMG[k] = im; if (!running) draw(); };
+      im.src = src;
+      if (im.decode) im.decode().then(ok, () => {}); else im.onload = ok;
+    }
     return null;
   }
   const GLOW = {};
@@ -3341,9 +3401,53 @@ function initNet() {
     x.fillStyle = gr; x.fillRect(0, 0, 96, 96);
     return (GLOW[col] = c);
   }
-  function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
-  function tile(it, x, y, s, hot) {
-    const col = it.col, im = logo(it), h = s / 2, r = it.k === "t" ? h : Math.max(3, s * 0.24), gs = s * (hot ? 3.4 : 2.5);
+  /* Une tuile (halo, logo, bord, repère ↗) est dessinée une seule fois, puis recopiée à chaque image : l'animation demande bien moins de calcul.
+     Au survol, elle est redessinée à sa taille agrandie, pour rester nette. */
+  let HOT = new Map();
+  const PLK = document.createElement("canvas"), pk = PLK.getContext("2d");
+  const SS = 1.5, cell = (a, k) => Math.round((Math.ceil(a.r * 2 * k) + 4) * DPR * SS);  // un peu plus fin que l'écran : les logos restent nets en mouvement
+  function plate() {
+    HOT = new Map();
+    let x = 0, y = 0, h = 0, w = 0;
+    const mx = Math.max(1200, ...NS.nodes.map(a => cell(a, 2.5)));
+    NS.nodes.slice().sort((a, b) => b.r - a.r).forEach(a => {
+      a.c = cell(a, 2.5);
+      if (x + a.c > mx) { x = 0; y += h; h = 0; }
+      a.cx = x; a.cy = y; a.im = null;
+      x += a.c; h = Math.max(h, a.c); w = Math.max(w, x);
+    });
+    PLK.width = Math.max(1, w); PLK.height = Math.max(1, y + h);
+    NS.nodes.forEach(a => stamp(a, null));
+  }
+  function stamp(a, im) {
+    a.im = im;
+    pk.setTransform(1, 0, 0, 1, 0, 0); pk.clearRect(a.cx, a.cy, a.c, a.c);
+    pk.setTransform(DPR * SS, 0, 0, DPR * SS, a.cx + a.c / 2, a.cy + a.c / 2);
+    paint(pk, a.it, 0, 0, a.r * 2, false, im);
+  }
+  function tile(a, hot) {
+    const im = logo(a.it);
+    if (hot) {
+      const k = a.it.k + a.it.id + (im ? "*" : ""), side = cell(a, 4.42);  // 1,3 × 3,4 : agrandie, avec un halo plus large
+      let c = HOT.get(k);
+      if (!c) {
+        c = document.createElement("canvas"); c.width = c.height = side;
+        const x = c.getContext("2d");
+        x.setTransform(DPR * SS, 0, 0, DPR * SS, side / 2, side / 2);
+        paint(x, a.it, 0, 0, a.r * 2.6, true, im);
+        HOT.set(k, c);
+      }
+      const w = side / DPR / SS / 1.3 * a.hs;
+      g.drawImage(c, a.x - w / 2, a.y - w / 2, w, w);
+      return;
+    }
+    if (im !== a.im) stamp(a, im);
+    const w = a.c / DPR / SS * a.hs;
+    g.drawImage(PLK, a.cx, a.cy, a.c, a.c, a.x - w / 2, a.y - w / 2, w, w);
+  }
+  function paint(g, it, x, y, s, hot, im) {
+    const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+    const col = it.col, h = s / 2, r = it.k === "t" ? h : Math.max(3, s * 0.24), gs = s * (hot ? 3.4 : 2.5);
     g.drawImage(glow(col), x - gs / 2, y - gs / 2, gs, gs);
     rr(x - h, y - h, s, s, r); g.fillStyle = "#0d1118"; g.fill();
     if (im) { g.save(); rr(x - h, y - h, s, s, r); g.clip(); g.drawImage(im, x - h, y - h, s, s); g.restore(); }
@@ -3433,8 +3537,8 @@ function initNet() {
       const tx = a.hx + (warm ? 0 : Math.sin(T * 0.35 + a.ph) * 7), ty = a.hy + (warm ? 0 : Math.cos(T * 0.29 + a.ph * 1.3) * 5);
       a.vx += (tx - a.x) * 2.2 * dt; a.vy += (ty - a.y) * 2.2 * dt;
       for (let j = i + 1; j < n; j++) {
-        const b = ns[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 0.01, min = a.r + b.r + (MOB ? 6 : 10);
-        if (d < min) { const f = (min - d) / d * 9 * dt; a.vx -= dx * f; a.vy -= dy * f; b.vx += dx * f; b.vy += dy * f; }
+        const b = ns[j], dx = b.x - a.x, dy = b.y - a.y, min = a.r + b.r + (MOB ? 6 : 10), d2 = dx * dx + dy * dy;
+        if (d2 < min * min) { const d = Math.sqrt(d2) || 0.01, f = (min - d) / d * 9 * dt; a.vx -= dx * f; a.vy -= dy * f; b.vx += dx * f; b.vy += dy * f; }
       }
       if (!warm && NS.px != null && a !== hov && a !== sel) {
         const dx = a.x - NS.px, dy = a.y - NS.py, d = Math.hypot(dx, dy) || 0.01, R = MOB ? 70 : 110;
@@ -3468,20 +3572,24 @@ function initNet() {
     g.setTransform(1, 0, 0, 1, 0, 0);
     if (NS.bg) g.drawImage(NS.bg, 0, 0); else { g.fillStyle = "#06070b"; g.fillRect(0, 0, cv.width, cv.height); }
     g.setTransform(DPR, 0, 0, DPR, 0, 0);
-    const near = MOB ? 56 : 84;
-    g.lineWidth = 1;
+    const near = MOB ? 56 : 84, seg = [[], [], [], []];
+    g.lineWidth = 1 / DPR;  // un pixel de l'écran : bien plus rapide à tracer qu'un trait plus épais, et aussi visible avec un peu plus d'opacité
     for (let i = 0; i < ns.length; i++) for (let j = i + 1; j < ns.length; j++) {
-      const a = ns[i], b = ns[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-      if (d > near + a.r + b.r) continue;
-      const al = (1 - d / (near + a.r + b.r)) * 0.13;
-      g.strokeStyle = "rgba(167,139,250," + al.toFixed(3) + ")";
-      g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+      const a = ns[i], b = ns[j], dx = a.x - b.x, dy = a.y - b.y, m = near + a.r + b.r, d2 = dx * dx + dy * dy;
+      if (d2 < m * m) seg[Math.min(3, Math.floor((1 - Math.sqrt(d2) / m) * 4))].push(a, b);
     }
+    seg.forEach((s, k) => {
+      if (!s.length) return;
+      g.strokeStyle = "rgba(167,139,250," + ((k + 0.5) / 4 * 0.13 * Math.min(1.6, DPR)).toFixed(3) + ")";
+      g.beginPath();
+      for (let i = 0; i < s.length; i += 2) { g.moveTo(s[i].x, s[i].y); g.lineTo(s[i + 1].x, s[i + 1].y); }
+      g.stroke();
+    });
     const focus = hov || sel;
     NS.edges.forEach(e => {
       const a = ns[e[0]], b = ns[e[1]], hot = focus && (focus === a || focus === b);
       const gr = g.createLinearGradient(a.x, a.y, b.x, b.y), al = hot ? 0.8 : e[2] ? 0.2 : 0.34;
-      gr.addColorStop(0, "rgba(" + rgbOf(a.it.col) + "," + al + ")"); gr.addColorStop(1, "rgba(" + rgbOf(b.it.col) + "," + al + ")");
+      gr.addColorStop(0, "rgba(" + rgb(a.it.col) + "," + al + ")"); gr.addColorStop(1, "rgba(" + rgb(b.it.col) + "," + al + ")");
       g.strokeStyle = gr; g.lineWidth = hot ? 2 : e[2] ? 1 : 1.4;
       if (e[2]) g.setLineDash([3, 5]);
       g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
@@ -3493,7 +3601,7 @@ function initNet() {
     });
     g.font = "500 10.5px 'Geist Mono', ui-monospace, monospace"; g.textAlign = "center"; g.textBaseline = "middle";
     NS.labels.forEach(l => { g.fillStyle = "rgba(142,151,171,.62)"; g.fillText(l.c, l.x, l.y); });
-    ns.slice().sort((a, b) => (a === focus) - (b === focus) || a.r - b.r).forEach(a => tile(a.it, a.x, a.y, a.r * 2 * a.hs, a === focus));
+    ns.slice().sort((a, b) => (a === focus) - (b === focus) || a.r - b.r).forEach(a => tile(a, a === focus));
   }
   function hitAt(x, y) {
     let best = null, bd = Infinity;
@@ -3504,25 +3612,28 @@ function initNet() {
     MOB = mq.matches;
     const w = hero.clientWidth, h = MOB ? 230 : hero.clientHeight;
     if (!w || !h) return false;
-    DPR = Math.min(2, window.devicePixelRatio || 1);
-    W = w; H = h;
-    cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR);
-    cv.style.width = w + "px"; cv.style.height = h + "px";
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
     const hr = hero.getBoundingClientRect();
     const textRight = s => { const el = hero.querySelector(s); if (!el) return 0; const rg = document.createRange(); rg.selectNodeContents(el); let m = 0; for (const rc of rg.getClientRects()) m = Math.max(m, rc.right - hr.left); return m; };
-    XL = MOB ? 0 : Math.min(w * 0.6, Math.max(w * 0.4, Math.max(textRight("h1"), textRight(".lede")) + 24));
+    const xl = MOB ? 0 : Math.min(w * 0.6, Math.max(w * 0.4, Math.max(textRight("h1"), textRight(".lede")) + 24));
+    if (w === W && h === H && dpr === DPR && Math.abs(xl - XL) < 3) return false;
+    W = w; H = h; DPR = dpr; XL = xl;
+    cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR);
+    cv.style.width = w + "px"; cv.style.height = h + "px";
     hov = null; closePop();
-    netInit();
+    netInit(); plate();
     return true;
   }
   function frame(ts) {
     if (!running) return;
     raf = requestAnimationFrame(frame);
     if (!last) { last = ts; return; }
+    if (!hov && !sel && NS.px == null && ts - last < 30) return;  // mouvement lent : 30 images par seconde suffisent, 60 sous le curseur
     const dt = Math.min(0.05, (ts - last) / 1000); last = ts;
     T += dt;
     netStep(dt);
     draw();
+    if (shine) shine.style.backgroundPosition = (T / 7 % 1 * -200).toFixed(1) + "% 0";
   }
   function sync() {
     const want = !reduce && inView && !document.hidden && W > 0;
@@ -3531,7 +3642,7 @@ function initNet() {
   }
   const head = it => "<b>" + esc(it.n) + "</b>" + (it.tk && it.tk !== "—" ? " " + esc(it.tk) : "");
   const meta = it => it.k === "t" ? "Testnet · " + esc(it.t.stl) + "<br>" + esc(it.t.type)
-    : esc(it.score != null ? "Tier " + it.tier + " · " + it.score + "/100" : "À réclamer") + "<br>" + esc(it.cat + " · " + it.p.st);
+    : esc(it.score != null ? "Tier " + it.tier + " · " + it.score + "/100" : it.p.ring === 0 ? "À réclamer" : "Claim à venir") + "<br>" + esc(it.cat + " · " + it.p.st);
   function tipHTML(it) {
     const r = refFor(it.id), h = xOf(it.id);
     const go = r ? "Clique pour ouvrir " + esc(hostOf(r.url)) + " ↗ · lien parrainé" : it.k === "t" ? "Clique pour voir le testnet" : "Clique pour ouvrir la fiche";
@@ -3596,12 +3707,10 @@ function initNet() {
     setHov(null);
     goProject(n.it.id, n.it.k);
   });
-  new ResizeObserver(() => { if (layout()) { draw(); sync(); } }).observe(hero);
+  new ResizeObserver(() => { if (layout()) draw(); sync(); }).observe(hero);
   if ("IntersectionObserver" in window) new IntersectionObserver(es => { inView = es[0].isIntersecting; sync(); }).observe(hero);
   document.addEventListener("visibilitychange", sync);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (layout()) draw(); });
-  if (layout()) draw();
-  sync();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (layout()) draw(); sync(); });
   window.__fxMode = () => "reseau";
   window.__fxDbg = {nodes: () => NS.nodes.map(n => [n.x, n.y, n.r, n.it.id, n.it.k]), sel: () => sel && sel.it.id};
 }
@@ -3625,6 +3734,14 @@ function mktHTML(p) {
     + '<div class="mkv"><b>' + esc(m.sym + " " + money(m.p)) + "</b>" + ch + "</div>"
     + '<div class="mkf"><span>Capitalisation<b>' + esc(money(m.mc)) + "</b></span><span>FDV<b>" + esc(money(m.fdv)) + "</b></span></div>"
     + '<p class="note">Mis à jour toutes les heures. Pas un conseil en investissement.</p></div>';
+}
+/* repères « ce qu'un point a rapporté » : data-bk="programme:tokens par point[:plus haut connu]", au cours du jour ; sinon la valeur écrite dans la page reste */
+function benchLive() {
+  $$("#benchTbl [data-bk]").forEach(td => {
+    const a = td.dataset.bk.split(":"), m = MK(a[0]);
+    if (!m || m.p < (+a[2] || 0)) return;
+    td.innerHTML = "≈" + NB + esc(money(m.p * a[1])) + '<span class="sub">' + esc(m.sym + " " + money(m.p) + " · " + m.src) + "</span>";
+  });
 }
 function valoS(p) { const m = MK(p.id); return m && m.fdv ? "FDV " + money(m.fdv) : p.valo; }
 function ficheUrl(id) {
@@ -3725,13 +3842,7 @@ document.addEventListener("click", e => {
 /* ---------- démarrage ---------- */
 $("#nFarms").textContent = FARMS.length;
 renderLegend();
-renderFarms();
 renderCal();
-setPreset("variational");
-renderTR();
-renderDB();
-renderHist();
-renderB26();
 initV2();
 initV3();
 initV4();
@@ -3744,7 +3855,6 @@ initV9c();
 initV10();
 initV11();
 initV12();
-window.__baseReady = true;
 const roRadar = new ResizeObserver(() => drawRadar());
 roRadar.observe(rfig);
 const roEst = new ResizeObserver(() => drawEst());
@@ -3753,6 +3863,7 @@ const roTop = new ResizeObserver(setHH);
 roTop.observe($("#top"));
 fromHash();
 setInterval(() => {
+  if (document.hidden) return;
   const a = document.activeElement, busy = sel => !!(a && a.closest && a.closest(sel));
   if (!busy("#cal, #tba")) renderCal();
   if (!busy("#cards, #farmTbl")) renderFarms();

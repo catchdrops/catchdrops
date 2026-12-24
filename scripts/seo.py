@@ -16,7 +16,7 @@ import re
 
 import fonts
 import i18n
-from common import load, logo_key, path, score
+from common import claim_open, is_claim, is_over, load, logo_key, path, score
 
 try:
     from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -24,6 +24,7 @@ except ImportError:  # sans Pillow : pages et sitemap quand même, sans images d
     Image = None
 
 TIER_COL = {"claim": "#ff5c7a", "S": "#ffc65c", "A": "#3dffb0", "B": "#a78bfa", "C": "#646c7e"}
+SOON = "#ffc65c"  # récompense annoncée, claim pas encore ouvert
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 FONTS = fonts.head(("Geist", "Geist Mono"))  # servies par le site (dist/fonts/), plus par Google Fonts
 SOCIAL = re.compile(r"^(x|twitter)\.com$")
@@ -236,7 +237,8 @@ def logo_img(p, size):
 
 def og_fiche(p, t, marks, cfg, mk, out):
     sc, tier = score(p)
-    col = rgb(TIER_COL.get(tier, "#646c7e"))
+    soon = sc is None and not claim_open(p)
+    col = rgb(SOON if soon else TIER_COL.get(tier, "#646c7e"))
     im, dr = canvas(col)
     brand(dr, marks, cfg)
     if p.get("ver"):
@@ -274,7 +276,7 @@ def og_fiche(p, t, marks, cfg, mk, out):
         fl = font("SemiBold", 30)
         dr.text((1136 - dr.textlength(lab, font=fl), 350), lab, font=fl, fill=INK)
     else:
-        lab, fl = "ACTION NEEDED", font("Bold", 30)
+        lab, fl = "CLAIM NOT OPEN YET" if soon else "ACTION NEEDED", font("Bold", 30)
         w = dr.textlength(lab, font=fl)
         dr.rounded_rectangle([1136 - w - 36, 196, 1136, 248], radius=26, fill=col)
         dr.text((1136 - w - 18, 205), lab, font=fl, fill=BG)
@@ -327,7 +329,7 @@ NL_CSS = (".nl{max-width:640px;margin:26px auto;padding:20px 22px;border:1px sol
           "background:#06070b;color:#f4f6fa;font:inherit;font-size:15px}.nl input[type=email]:focus{outline:2px solid #3dffb0;outline-offset:1px}"
           ".nl button{min-height:44px;padding:0 18px;border-radius:12px;border:0;background:#3dffb0;color:#06070b;font:inherit;font-weight:600;cursor:pointer}"
           ".nl button:disabled{opacity:.6;cursor:default}.nl label{display:flex;gap:9px;align-items:flex-start;flex-basis:100%;font-size:13px;color:#8e97ab;line-height:1.45;cursor:pointer}"
-          ".nl label input{margin-top:2px;accent-color:#3dffb0}.nl .nlmsg{flex-basis:100%;margin:2px 0 0;font-size:14px}.nl .ok{color:#3dffb0}.nl .err{color:#ff5c7a}"
+          ".nl label input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:#3dffb0}.nl label span{flex:1;min-width:0}.nl label a{display:inline;min-height:0;padding:0;font:inherit;text-decoration:underline}.nl .nlmsg{flex-basis:100%;margin:2px 0 0;font-size:14px}.nl .ok{color:#3dffb0}.nl .err{color:#ff5c7a}"
           ".nl .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}")
 
 
@@ -343,8 +345,8 @@ def newsletter_html(cfg, where="site"):
             '<input type="email" name="EMAIL" placeholder="you@email.com" autocomplete="email" required aria-label="Email address">'
             '<span class="hp" aria-hidden="true"><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off"></span>'
             '<input type="hidden" name="locale" value="en"><button type="submit">Subscribe</button>'
-            '<label><input type="checkbox" name="OPT_IN" value="1" required> I agree to receive the catchdrops newsletter and occasional offers by email. '
-            'Your email is only used for that, stored with our emailing provider Brevo, and never sold. <a href="/privacy/" style="color:#8e97ab">Privacy</a></label>'
+            '<label><input type="checkbox" name="OPT_IN" value="1" required><span>I agree to receive the catchdrops newsletter and occasional offers by email. '
+            'Your email is only used for that, stored with our emailing provider Brevo, and never sold. <a href="/privacy/" style="color:#8e97ab">Privacy</a></span></label>'
             '<p class="nlmsg" role="status" aria-live="polite"></p></form></section>\n'
             '<script>(function(){if(/[?&]subscribed=1/.test(location.search)&&!document.getElementById("nlok")){var t=document.createElement("div");t.id="nlok";t.setAttribute("role","status");'
             't.textContent="You are subscribed: see you Monday!";t.style.cssText="position:fixed;left:50%%;bottom:24px;transform:translateX(-50%%);z-index:9999;padding:12px 18px;border-radius:12px;background:#3dffb0;color:#06070b;font:600 15px system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.4)";'
@@ -420,8 +422,6 @@ HUBS = [("airdrops", "All airdrops"), ("claim", "Claim now"), ("calendar", "Cale
 # pages de fond : liées depuis le pied de page, l'accueil et les pastilles des pages thématiques, mais pas depuis le menu du haut
 EXTRA = [("past-airdrops", "Past airdrops"), ("methodology", "How we score")]
 HIST_ASOF = "Nov 24, 2026"  # date des montants de data/hist.json (même date que la colonne de l'accueil, site/template.html) : à changer ensemble
-# statut d'une fiche (en français dans data/farms.json) qui dit que le farming est fini : le titre ne promet plus « How to Farm »
-ENDED = re.compile(r"terminé|fermeture|fermé|démenti|pas de saison|\bclos\b|annulé", re.I)
 
 
 def month(ctx):
@@ -525,11 +525,11 @@ def fiche_row(ctx, p, rank=None, due=False):
     cells.append('<td><div class="pn">%s<span><a href="../%s/">%s</a><span class="sub">%s</span></span></div></td>' % (
         ('<img src="%s" alt="" width="26" height="26" loading="lazy">' % lg) if lg else "", esc(p["id"]), esc(t(p["n"])), esc(sub)))
     cells.append('<td class="hide-s">%s</td>' % esc(t(p.get("cat", ""))))
-    cells.append('<td><span class="dot" style="background:%s"></span> %s</td>' % (TIER_COL.get(tier, "#646c7e"), esc(t(p.get("st", "")))))
+    cells.append('<td><span class="dot" style="background:%s"></span> %s</td>' % (SOON if sc is None and not claim_open(p) else TIER_COL.get(tier, "#646c7e"), esc(t(p.get("st", "")))))
     if due:
         cells.append('<td class="num">%s</td>' % esc(when(p["due"]) if p.get("due") else t(p.get("dueS", "")) or "—"))
     else:
-        cells.append('<td class="num">%s</td>' % ("%s <span class=\"sub\">tier %s</span>" % (sc, tier) if sc is not None else '<span style="color:%s">Action</span>' % TIER_COL["claim"]))
+        cells.append('<td class="num">%s</td>' % ("%s <span class=\"sub\">tier %s</span>" % (sc, tier) if sc is not None else '<span style="color:%s">%s</span>' % ((TIER_COL["claim"], "Action") if claim_open(p) else (SOON, "Soon"))))
     return "<tr>%s</tr>" % "".join(cells)
 
 
@@ -549,29 +549,34 @@ METHOD = ('<p class="note">How the score works: 3 × token certainty + 2 × expe
           '<a href="../methodology/">Full method</a></p>\n')
 
 
-def is_claim(p):
-    return p.get("ring") == 0 or bool(p.get("claim"))
+def claims_of(farms):
+    """(claims ouverts, claims annoncés mais pas ouverts), par échéance."""
+    cs = sorted((p for p in farms if is_claim(p)), key=lambda p: p.get("due") or "9999")
+    return [p for p in cs if claim_open(p)], [p for p in cs if not claim_open(p)]
 
 
 def hub_airdrops(ctx):
     farms, m = ctx["farms"], month(ctx)
-    claim = sorted((p for p in farms if is_claim(p)), key=lambda p: p.get("due") or "9999")
+    claim, soon = claims_of(farms)
     rest = ranked([p for p in farms if not is_claim(p)])
     title = fit_title("Crypto Airdrops %s: %d Live Programs Ranked by Score" % (m, len(farms)), "Crypto Airdrops %s: %d Programs Ranked by Score" % (m, len(farms)),
                 "Crypto Airdrops %s: %d Programs Ranked" % (m, len(farms)))
     desc = clip("All %d crypto airdrops and points programs we track, verified on official sources and scored out of 100: what to claim now, "
                 "what to farm next and every deadline. Updated hourly." % len(farms), 158)
     main = (crumbs(("Airdrops", "")) + '<h1>Crypto airdrops, ranked</h1>\n<p class="intro">Every airdrop and points program on the catchdrops radar, '
-            'checked on official sources and scored out of 100. %d to claim or act on now, %d to farm. Updated %s.</p>\n' % (len(claim), len(rest), day(ctx["now"].isoformat()))
+            'checked on official sources and scored out of 100. %d to claim or act on now, %s%d to farm. Updated %s.</p>\n' % (
+                len(claim), ("%d waiting for the claim to open, " % len(soon)) if soon else "", len(rest), day(ctx["now"].isoformat()))
             + hub_links(ctx, "airdrops")
             + ('<h2>Airdrops to claim now</h2>\n' + fiche_table(ctx, claim, ranks=False, due=True) if claim else "")
+            + ('<h2>Announced, claim not open yet</h2>\n' + fiche_table(ctx, soon, ranks=False, due=True) if soon else "")
             + '<h2>Best airdrops to farm right now</h2>\n' + fiche_table(ctx, rest) + METHOD)
     return title, desc, main, [ld_item(2, "Airdrops", ctx["site"] + "airdrops/")]
 
 
 def hub_claim(ctx):
     farms, m, t = ctx["farms"], month(ctx), ctx["t"]
-    claim = sorted((p for p in farms if is_claim(p)), key=lambda p: p.get("due") or "9999")
+    claim, wait = claims_of(farms)
+    ids = {p["id"] for p in farms}
     title = fit_title("Airdrops to Claim Now (%s): Deadlines and Official Links" % m, "Airdrops to Claim Now: Deadlines & Official Links (%s)" % month_s(ctx),
                 "Airdrops to Claim Now (%s)" % m)
     desc = "Crypto airdrops you can claim right now, with each deadline and the official claim site, checked on official sources and updated hourly."
@@ -584,14 +589,17 @@ def hub_claim(ctx):
             esc(p["tk"] if p.get("tk") and p["tk"] != "—" else ""), esc(t(p.get("st", ""))),
             esc(when(p["due"]) if p.get("due") else t(p.get("dueS", "")) or "—"),
             ('<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>' % (esc(off[0][1]), esc(host(off[0][1])))) if off else "—"))
-    soon = [e for e in ctx["events"] if e.get("k") == "claim" and not any(logo_key(e.get("n", "")) == logo_key(p["n"]) for p in claim)]
+    soon = [e for e in ctx["events"] if e.get("k") == "claim" and not any(logo_key(e.get("n", "")) == logo_key(p["n"]) for p in claim + wait)]
     main = (crumbs(("Airdrops", "../airdrops/"), ("Claim now", "")) + "<h1>Airdrops to claim now</h1>\n"
             '<p class="intro">Airdrops with an open claim or an action to take before a deadline. Only claim from the official site, '
             'never from a link in a DM or a reply: fake claim pages are the most common airdrop scam.</p>\n' + hub_links(ctx, "claim")
             + ('<div class="scroll"><table class="tbl"><thead><tr><th>Program</th><th>What to do</th><th>Deadline</th><th>Official site</th></tr></thead>'
                '<tbody>%s</tbody></table></div>\n' % "".join(rows) if rows else '<p class="note">Nothing to claim right now.</p>\n')
-            + ("<h2>Claims coming up</h2>\n<ul>%s</ul>\n" % "".join("<li><b>%s</b> · %s: %s</li>" % (esc(day(e["d"])), esc(e["n"]), esc(t(e.get("t", ""))))
-                                                                for e in soon) if soon else "")
+            + ("<h2>Other dates to keep in mind</h2>\n<ul>%s</ul>\n" % "".join("<li><b>%s</b> · %s: %s</li>" % (
+                esc(day(e["d"])), ('<a href="../%s/">%s</a>' % (esc(e["p"]), esc(t(e["n"])))) if e.get("p") in ids else esc(t(e["n"])), esc(t(e.get("t", "")))) for e in soon) if soon else "")
+            + ("<h2>Announced, claim not open yet</h2>\n<p>The reward is announced, but there is nothing to claim yet: until the official account opens the claim, "
+               "treat any claim page for these as a scam.</p>\n<ul>%s</ul>\n" % "".join('<li><a href="../%s/"><b>%s</b></a> · %s</li>' % (
+                   esc(p["id"]), esc(t(p["n"])), esc(t(p.get("dueTxt") or p.get("st", "")))) for p in wait) if wait else "")
             + '<p class="note">Before you sign anything: check the address of the site letter by letter, use a fresh wallet when you can, and never share your seed phrase.</p>\n')
     return title, desc, main, [ld_item(2, "Airdrops", ctx["site"] + "airdrops/"), ld_item(3, "Claim now", ctx["site"] + "claim/")]
 
@@ -657,7 +665,7 @@ def hub_notoken(ctx):
         site = ('<a href="https://%s" target="_blank" rel="nofollow noopener noreferrer">%s</a>' % (esc(r[6]), esc(r[6]))) if r[6] and re.fullmatch(r"[a-z0-9.-]+\.[a-z]{2,}(/[\w./-]*)?", str(r[6])) else ""
         xh = ('<a href="https://x.com/%s" target="_blank" rel="nofollow noopener noreferrer">@%s</a>' % (esc(r[5]), esc(r[5]))) if r[5] and re.fullmatch(r"\w{1,15}", str(r[5])) else ""
         rows.append('<tr><td class="num hide-s">%d</td><td><div class="pn"><span>%s<span class="sub">%s</span></span></div></td><td class="hide-s">%s<span class="sub">%s</span></td><td class="num">%s</td><td class="hide-s">%s</td></tr>' % (
-            i + 1, esc(r[1]), " · ".join(x for x in (site, xh) if x), esc(r[2]), esc(str(r[4]).replace("/", ", ")), esc(money((r[3] or 0) * 1e6)), esc(r[8] if len(r) > 8 and r[8] else "—")))
+            i + 1, esc(ctx["t"](r[1])), " · ".join(x for x in (site, xh) if x), esc(r[2]), esc(str(r[4]).replace("/", ", ")), esc(money((r[3] or 0) * 1e6)), esc(r[8] if len(r) > 8 and r[8] else "—")))
     title = fit_title("Protocols Without a Token (%s): %d Potential Airdrops by TVL" % (m, len(db)),
                 "Protocols Without a Token: %d Potential Airdrops (%s)" % (len(db), month_s(ctx)), "Protocols Without a Token (%s)" % month_s(ctx))
     desc = clip("%d DeFi protocols with real deposits and no token yet, ranked by TVL from DefiLlama data: where the next airdrops often come from. "
@@ -696,18 +704,39 @@ def answer(p, ctx):
     return re.sub(r"\.\.", ".", re.sub(r"\s+", " ", s)).strip()
 
 
+def guide_html(p, ctx):
+    """Guide détaillé de la fiche (data/guides.json) : étapes, routine de la semaine, conseils et pièges. Le même que sur l'accueil,
+    où il n'apparaît qu'au clic : ici, les lecteurs venus d'un moteur de recherche le trouvent aussi. Seulement s'il est écrit pour ce programme."""
+    t, name, g = ctx["t"], esc(ctx["t"](p["n"])), ctx["guides"].get(p["id"]) or {}
+    lis = lambda xs: "".join("<li>%s</li>" % esc(t(x)) for x in xs)
+    out = ""
+    if g.get("steps"):
+        meta = " · ".join(x for x in ("About %d minutes a week" % g["min"] if g.get("min") else "", t(g["day"]) if g.get("day") else "") if x)
+        out += "<h2>%s</h2>\n%s<ol>%s</ol>\n" % (("What to do now on %s" if is_over(p) else "How to farm %s, step by step") % name,
+                                                ('<p class="note">%s</p>' % esc(meta)) if meta else "", lis(g["steps"]))
+    cols = [(h, g[k]) for h, k in (("Weekly routine", "week"), ("Tips", "alpha"), ("Traps to avoid", "traps")) if g.get(k)]
+    if cols:
+        out += '<div class="cols">%s</div>\n' % "".join("<section><h2>%s</h2><ul>%s</ul></section>" % (h, lis(xs)) for h, xs in cols)
+    if claim_open(p) and ctx["claim_steps"]:
+        out += "<h2>Claim safely</h2>\n<ol>%s</ol>\n" % lis(ctx["claim_steps"])
+    return out
+
+
 def fiche_html(p, ctx):
     t, cfg, site = ctx["t"], ctx["cfg"], ctx["site"]
     sc, tier = score(p)
     name, st = t(p["n"]), t(p.get("st", ""))
-    claim = sc is None
+    claim, soon = sc is None, sc is None and not claim_open(p)
     tk = p.get("tk") if p.get("tk") and p["tk"] != "—" and "?" not in p["tk"] else ""
     ver = day(p["ver"]).split(" ")[0] + " " + str(p["ver"])[:4] if p.get("ver") else month(ctx)
     nm = name + (" (%s)" % tk if tk and tk.lower() not in name.lower() else "")
-    if claim:
+    if soon:  # récompense annoncée, claim pas encore ouvert : le titre ne promet pas une échéance
+        title = fit_title("%s Airdrop: Claim Date & What to Expect (%s)" % (nm, ver), "%s Airdrop: Claim Date & Status (%s)" % (nm, ver),
+                    "%s Airdrop: Claim Date & Status (%s)" % (name, ver), "%s Airdrop: Claim Date (%s)" % (name, ver))
+    elif claim:
         title = fit_title("%s Airdrop Claim: Deadline & How to Claim Safely (%s)" % (nm, ver), "%s Airdrop Claim: Deadline & How to Claim (%s)" % (nm, ver),
                     "%s Airdrop Claim: Deadline & How to Claim" % name, "%s Airdrop Claim (%s)" % (name, ver))
-    elif ENDED.search(str(p.get("st", ""))):  # farming fini (points terminés, fermeture, démenti…) : le titre parle de la suite
+    elif is_over(p):  # farming fini (points terminés, fermeture, démenti…) : le titre parle de la suite
         title = fit_title("%s Airdrop: Status, Score & What's Next (%s)" % (nm, ver), "%s Airdrop: Status & What's Next (%s)" % (nm, ver),
                     "%s Airdrop: Status & What's Next (%s)" % (name, ver), "%s Airdrop Status (%s)" % (name, ver))
     else:
@@ -716,7 +745,7 @@ def fiche_html(p, ctx):
     desc = clip("%s %s." % (t(p.get("sum", "")), st if claim else "%s · score %s/100, tier %s" % (st, sc, tier)), 158)
     img = site + "og/" + p["id"] + ".png" if ctx["images"] else ""
     mk = ctx["market"].get(p["id"])
-    col = TIER_COL.get(tier, "#646c7e")
+    col = SOON if soon else TIER_COL.get(tier, "#646c7e")
     facts = [("Allocation", p.get("allocTxt")), ("Raise and investors", p.get("fundTxt")), ("Valuation", p.get("valoTxt")),
              ("Points", p.get("pts")), ("Deadline", p.get("dueTxt")), ("Cost", p.get("cost"))]
     if p.get("due"):
@@ -724,7 +753,12 @@ def fiche_html(p, ctx):
     li = lambda xs: "".join("<li>%s</li>" % esc(t(x)) for x in xs or [])
     links = "".join('<li><a href="%s" target="_blank" rel="noopener noreferrer">%s</a> <span class="note">%s</span></li>' % (esc(l[1]), esc(t(l[0])), esc(host(l[1])))
                     for l in p.get("links") or [] if len(l) > 1)
-    src = "".join('<li><a href="%s" target="_blank" rel="noopener noreferrer">%s</a></li>' % (esc(l[1]), esc(t(l[0]))) for l in p.get("src") or [] if len(l) > 1)
+    seen, srcs = set(), []
+    for l in (p.get("src") or []) + ((ctx["guides"].get(p["id"]) or {}).get("src") or []):
+        if len(l) > 1 and l[1] not in seen:
+            seen.add(l[1])
+            srcs.append(l)
+    src = "".join('<li><a href="%s" target="_blank" rel="noopener noreferrer">%s</a></li>' % (esc(l[1]), esc(t(l[0]))) for l in srcs)
     r = ctx["refs"].get(p["id"])
     ref = ""
     if r and ref_ok(p, r):
@@ -752,12 +786,14 @@ def fiche_html(p, ctx):
                 esc(" · ".join(x for x in (t(p.get("cat", "")), t(p.get("ch", ""))) if x and x != "—")), esc(name),
                 (' <span class="tk">%s</span>' % esc(p["tk"])) if p.get("tk") and p["tk"] != "—" else "", col, esc(st),
                 ("<b style=\"color:%s\">%s</b><span>out of 100 · tier %s</span>" % (col, sc, tier)) if not claim else
-                ('<b style="color:%s;font-size:26px">Action needed</b><span>%s</span>' % (col, esc(when(p["due"]) if p.get("due") else t(p.get("dueS", ""))))))
+                ('<b style="color:%s;font-size:26px">%s</b><span>%s</span>' % (col, "Claim not open yet" if soon else "Action needed", esc(when(p["due"]) if p.get("due") else t(p.get("dueS", ""))))))
             + '<p class="sum">%s</p>\n%s%s' % (esc(t(p.get("sum", ""))), mkt, ref)
             + '<h2>Is there a %s airdrop?</h2>\n<p>%s</p>\n' % (esc(name), esc(answer(p, ctx)))
             + '<div class="grid">%s</div>\n' % "".join('<div class="card fact"><b>%s</b>%s</div>' % (k, esc(t(v) if v else "—")) for k, v in facts)
-            + '<div class="cols"><section><h2>How to qualify for the %s airdrop</h2><ol>%s</ol></section><section><h2>%s airdrop risks</h2><ul>%s</ul></section></div>\n' % (
-                esc(name), li(p.get("todo")), esc(name), li(p.get("risks")))
+            + '<div class="cols"><section><h2>%s</h2><ol>%s</ol></section><section><h2>%s airdrop risks</h2><ul>%s</ul></section></div>\n' % (
+                ("Before the %s claim opens" if soon else "How to claim the %s airdrop" if claim else "%s checklist" if is_over(p) else "How to qualify for the %s airdrop") % esc(name),
+                li(p.get("todo")), esc(name), li(p.get("risks")))
+            + guide_html(p, ctx)
             + ('<p class="note">Score %s/100, tier %s. ' % (sc, tier) if not claim else '<p class="note">') + 'How we score: 3 × token certainty + 2 × expected generosity + '
             '2 × expected value + 1.5 × timing + 1.5 × cost and risk, each out of 10. <a href="../methodology/">Full method</a></p>\n'
             + '<div class="cols"><section><h2>Official links</h2><ul>%s</ul><p class="note">Always check the address before you connect a wallet.</p></section>'
@@ -982,7 +1018,7 @@ def build(cfg, tm, dist, analytics="", favicon="", favicon_svg=""):
     now = parse_ts(meta.get("updatedAt")) or dt.datetime.now(dt.timezone.utc)
     ctx = {"t": t, "cfg": cfg, "site": site, "images": images, "farms": farms, "market": load("market", {}) or {}, "refs": load("refs", {}) or {},
            "analytics": analytics, "favicon": favicon, "dist": dist, "logos": set(), "now": now, "events": load("events", []) or [],
-           "testnets": load("testnets", []) or [], "tn_note": load("testnets_note", ""), "db": load("db", []) or [], "hash": ""}
+           "guides": load("guides", {}) or {}, "claim_steps": load("guide_claim_steps", []) or [], "testnets": load("testnets", []) or [], "tn_note": load("testnets_note", ""), "db": load("db", []) or [], "hash": ""}
     marks = mark_paths(favicon_svg) if images else []
     if images:
         os.makedirs(os.path.join(dist, "og"), exist_ok=True)

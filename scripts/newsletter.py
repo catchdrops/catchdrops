@@ -13,7 +13,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import i18n  # noqa: E402
-from common import config, load, path, score  # noqa: E402
+from common import config, is_over, load, path, score  # noqa: E402
 import seo  # noqa: E402
 
 BG, CARD, LINE, INK, MUTE, MINT, PINK, AMBER = "#06070b", "#0f1219", "#1d222c", "#f4f6fa", "#8e97ab", "#3dffb0", "#ff5c7a", "#ffc65c"
@@ -59,7 +59,7 @@ def card(inner, border=LINE):
 
 def btn(label, url, primary=True, sponsored=False):
     """sponsored : lien de parrainage, marqué rel="sponsored" (consigne de Google pour les liens rémunérés ; sans effet dans un e-mail)."""
-    return ('<a href="%s"%s style="display:inline-block;padding:10px 16px;border-radius:10px;font:600 14px %s;text-decoration:none;%s">%s</a>'
+    return ('<a href="%s"%s style="display:inline-block;margin:0 0 8px;padding:10px 16px;border-radius:10px;font:600 14px %s;text-decoration:none;%s">%s</a>'
             % (esc(url), ' rel="sponsored noopener"' if sponsored else "", FONT,
                "background:%s;color:%s" % (MINT, BG) if primary else "border:1px solid #2a303c;color:%s" % INK, esc(label)))
 
@@ -82,7 +82,7 @@ def build(cfg=None, tm=None, dist=None):
     refs = load("refs", {}) or {}
     page = lambda p: utm(site + p["id"] + "/", camp)
 
-    claims = sorted((p for p in farms if seo.is_claim(p)), key=lambda p: p.get("due") or "9999")
+    claims, _ = seo.claims_of(farms)  # seulement ce qui est ouvert : un claim annoncé n'a rien à faire dans « Claim now »
     upcoming = []
     for e in events:
         d = days_until(e.get("d"), now)
@@ -93,7 +93,7 @@ def build(cfg=None, tm=None, dist=None):
         if d is not None and -0.5 <= d <= 14 and not any(seo.logo_key(n) == seo.logo_key(p["n"]) and dd == p["due"][:10] for dd, n, *_ in upcoming):
             upcoming.append((p["due"][:10], p["n"], "Deadline", t(p.get("dueTxt", "")) or t(p.get("st", "")), d))
     upcoming.sort()
-    top = [p for p in seo.ranked(farms) if score(p)[0] is not None][:5]
+    top = [p for p in seo.ranked(farms) if score(p)[0] is not None and not is_over(p)][:5]
     movers = sorted((v for v in market.values() if isinstance(v.get("ch"), (int, float))), key=lambda v: -abs(v["ch"]))
     fresh = [c for c in changes if (days_until(c.get("at"), now) or 0) >= -7]
 
@@ -162,8 +162,8 @@ def build(cfg=None, tm=None, dist=None):
 
     if movers:
         rows.append(h2("Market pulse", "Tokens from airdrops we track, refreshed hourly on the site."))
-        cells = "".join('<td width="33%%" style="padding:6px"><table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background:%s;border:1px solid %s;border-radius:12px">'
-                        '<tr><td style="padding:12px 14px"><div style="font:600 13px %s;color:%s">%s</div><div style="font:700 18px %s;color:%s;margin:2px 0">%s</div>'
+        cells = "".join('<td width="33%%" style="padding:4px"><table role="presentation" width="100%%" cellpadding="0" cellspacing="0" style="background:%s;border:1px solid %s;border-radius:12px">'
+                        '<tr><td style="padding:12px 8px"><div style="font:600 13px %s;color:%s">%s</div><div style="font:700 17px %s;color:%s;margin:2px 0">%s</div>'
                         '<div style="font:600 13px %s;color:%s">%s</div><div style="font:400 12px %s;color:%s;margin-top:4px">FDV %s</div></td></tr></table></td>' % (
                             CARD, LINE, MONO, MUTE, esc(m["sym"]), FONT, INK, esc(seo.money(m["p"])), MONO, MINT if m["ch"] >= 0 else PINK,
                             esc(seo.pct(m["ch"])), FONT, MUTE, esc(seo.money(m.get("fdv"))))

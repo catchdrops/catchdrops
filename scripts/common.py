@@ -75,9 +75,32 @@ def now():
 
 
 def score(p):
-    """Même calcul que le site : 3·C + 2·G + 2·V + 1,5·D + 1,5·R ; sans critères = programme à réclamer."""
+    """Même calcul que le site : 3·C + 2·G + 2·V + 1,5·D + 1,5·R, plafonné par « cap » (30 quand l'équipe dit qu'il n'y aura pas de token) ;
+    sans critères = programme à réclamer."""
     s = p.get("sub")
     if not s:
         return None, "claim"
     v = round(3 * s[0] + 2 * s[1] + 2 * s[2] + 1.5 * s[3] + 1.5 * s[4] + 1e-9)
+    if p.get("cap"):
+        v = min(v, round(p["cap"]))
     return v, "S" if v >= 80 else "A" if v >= 65 else "B" if v >= 50 else "C"
+
+
+def is_claim(p):
+    """Programme hors classement : un claim ouvert, ou une récompense annoncée dont le claim n'est pas encore ouvert."""
+    return p.get("ring") == 0 or bool(p.get("claim"))
+
+
+def claim_open(p):
+    """Il y a quelque chose à faire maintenant (anneau 0). Un claim sur un autre anneau est annoncé, mais pas encore ouvert."""
+    return p.get("ring") == 0
+
+
+ENDED = re.compile(r"terminé|fermeture|fermé|démenti|pas de saison|\bclos\b|annulé", re.I)
+
+
+def is_over(p):
+    """Farming fini : le statut de la fiche le dit (en français, dans data/farms.json), ou la première phrase de ses points
+    (« Vagues de rewards terminées : … »). Jamais pour un claim. Le titre de la page ne promet alors plus « How to Farm »,
+    et la fiche ne sort plus dans « à la une », la lettre ni l'airdrop du jour."""
+    return not is_claim(p) and bool(ENDED.search(str(p.get("st", ""))) or ENDED.search(re.split(r"[;:.]", str(p.get("pts") or ""))[0]))

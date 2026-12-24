@@ -101,5 +101,6 @@ DRY_RUN=true python scripts/posts.py publish
 python tests/test_xapi.py              # vérifie la signature des requêtes X
 python tests/test_i18n.py              # traduction : page anglaise complète
 python tests/test_posts_en.py          # posts générés en anglais
+python tests/test_accueil.py           # parcours de l'accueil construit dans un vrai navigateur (Playwright)
 # test_radar.py, test_news.py, test_market.py et test_seo.py écrivent dans data/ ou config.json : lance-les sur une copie du dossier
 ```

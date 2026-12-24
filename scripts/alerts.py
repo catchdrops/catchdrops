@@ -18,7 +18,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import i18n  # noqa: E402
-from common import config, load, path, save, score  # noqa: E402
+from common import claim_open, config, load, path, save, score  # noqa: E402
 import seo  # noqa: E402
 
 WINDOW_H = 48
@@ -43,7 +43,7 @@ def collect(now, t, site):
     for p in farms:
         h = hours_until(p.get("due"), now)
         if h is not None and 0 <= h <= WINDOW_H:
-            kind = "Claim closes" if seo.is_claim(p) else "Deadline"
+            kind = "Claim closes" if claim_open(p) else "Deadline"
             out.append(("due:%s:%s" % (p["id"], p["due"]), "⏰ <b>%s in %dh: %s</b>\n%s\n%s · %s" % (
                 kind, max(1, round(h)), H.escape(t(p["n"])), H.escape(t(p.get("dueTxt") or p.get("st", ""))), H.escape(seo.when(p["due"])), link(p))))
     for e in load("events", []) or []:

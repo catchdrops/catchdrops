@@ -103,11 +103,15 @@ def main():
             pg.goto("file://" + pg_path, wait_until="load")
             pg.wait_for_timeout(1200)
             cards = pg.evaluate("() => document.querySelectorAll('#cards .pc').length")
-            rows = pg.evaluate("() => document.querySelectorAll('#baseTbl tbody tr').length")
+            # l'annuaire, « mon espace » et le guide sont construits à leur première ouverture : on les ouvre tous
+            count = lambda page, sel: pg.evaluate("([p, s]) => { window.mimRoute(p); return document.querySelectorAll(s).length; }", [page, sel])
+            rows = count("annuaire", "#baseTbl tbody tr")
+            past, mine, guides = count("archives", "#hTbl tbody tr"), count("espace", "#meList .mrow"), count("guides", "#gdList .gcard")
             pg.close()
-            if errs or cards != want or rows < 10:
+            if errs or cards != want or rows < 10 or past < 10 or mine < 1 or guides < 5:
                 b.close()
-                sys.exit("Test navigateur en échec (%s) : erreurs=%s cartes=%s/%s lignes annuaire=%s" % (pg_path, errs[:3], cards, want, rows))
+                sys.exit("Test navigateur en échec (%s) : erreurs=%s cartes=%s/%s lignes annuaire=%s archives=%s mon espace=%s guides=%s" % (
+                    pg_path, errs[:3], cards, want, rows, past, mine, guides))
         b.close()
     print("Test navigateur : OK (%d programmes, %d lignes d'annuaire affichées)" % (cards, rows))
 

@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fonts  # noqa: E402
 import i18n  # noqa: E402
 import seo  # noqa: E402
-from common import CONSTS, LOGO_ALIASES, OBJ_DEFAULT, config, load, path  # noqa: E402
+from common import CONSTS, LOGO_ALIASES, OBJ_DEFAULT, config, is_over, load, path  # noqa: E402
 
 
 PRO_RE = re.compile(r"<!--PRO:START-->.*?<!--PRO:END-->|/\*PRO:START\*/.*?/\*PRO:END\*/", re.S)
@@ -99,7 +99,8 @@ def assemble(site_url="", inline_logos=False):
             with open(f, "rb") as src, open(path("dist", "logos", k + ".webp"), "wb") as dst:
                 dst.write(src.read())
             css.append(".lg-%s{background-image:url(logos/%s.webp)}" % (k, k))
-    data += "const LOGOK = new Set(%s);\nconst LOGOAL = %s;\n" % (json.dumps(keys), json.dumps(LOGO_ALIASES))
+    data += "const LOGOK = new Set(%s);\nconst LOGOAL = %s;\nconst LOGODIR = %s;\n" % (json.dumps(keys), json.dumps(LOGO_ALIASES), js("" if inline_logos else "logos/"))
+    data += "const OVER = new Set(%s);\n" % js([p["id"] for p in load("farms", []) if is_over(p)])  # programmes dont le farming est fini
     data += "const SITEURL = %s;\n" % js(site_url.rstrip("/") + "/" if site_url else "")
     html = tpl.replace("/*__MIM_LOGOS__*/\n", "\n".join(css) + "\n").replace("/*__MIM_DATA__*/\n", data)
     return html, len(keys)
