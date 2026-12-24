@@ -143,12 +143,16 @@
   "fiche-bulk-20261224": {
    "tweet": "dry-79506ef8e6",
    "at": "2026-12-24T12:05:49Z"
+  },
+  "fiche-lighter-20261224": {
+   "tweet": "dry-01e1d1d942",
+   "at": "2026-12-24T20:02:21Z"
   }
  },
  "fiche_last": {
   "variational": "2026-12-23",
   "bulk": "2026-12-24",
-  "lighter": "2026-12-10",
+  "lighter": "2026-12-24",
   "pacifica": "2026-12-11",
   "reya": "2026-12-12",
   "polymarket": "2026-12-12",
