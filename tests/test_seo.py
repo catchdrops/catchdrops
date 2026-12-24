@@ -63,6 +63,14 @@ try:
         txt = text_of(page)
         leftovers = [m.group(0) for m in FR_WORDS.finditer(txt)]
         assert not leftovers, (h, leftovers[:5])
+    # articles : mêmes adresses et mêmes noms dans seo.EXTRA et articles.ARTICLES, titres courts, données « Article », sources, image d'aperçu
+    import articles
+    assert [(a["slug"], a["nav"]) for a in articles.ARTICLES] == [x for x in seo.EXTRA if x[0] not in ("past-airdrops", "methodology")]
+    for a in articles.ARTICLES:
+        page = open(os.path.join(ROOT, "dist", a["slug"], "index.html"), encoding="utf-8").read()
+        assert len(a["title"]) <= 60 and 70 <= len(a["desc"]) <= 160 and '"@type": "Article"' in page and a["updated"] in page and "%s" not in text_of(page), a["slug"]
+        assert all(u in page for _, u in a["src"]) and Image.open(os.path.join(ROOT, "dist", "og", a["slug"] + ".png")).size == (1200, 630)
+    assert "What a point ended up being worth" in open(os.path.join(ROOT, "dist", "perp-dex-airdrops", "index.html"), encoding="utf-8").read()
     air = open(os.path.join(ROOT, "dist", "airdrops", "index.html"), encoding="utf-8").read()
     assert all('href="../%s/"' % p["id"] in air for p in farms)
     assert os.path.exists(os.path.join(ROOT, "dist", "llms.txt")) and "## Airdrop guides" in open(os.path.join(ROOT, "dist", "llms.txt"), encoding="utf-8").read()
@@ -90,6 +98,20 @@ try:
     payload = json.loads(out.split("payload=", 1)[1])
     assert payload["key"] == key and payload["keyLocation"] == site + key + ".txt" and site in payload["urlList"] and len(payload["urlList"]) == sm.count("<url>")
     assert run() == "payload="
+    # sitemap : la date d'une page ne bouge que si son contenu change
+    sg = json.load(open(st, encoding="utf-8"))
+    u = site + "methodology/"
+    sg[u][1] = "2026-12-18"
+    sg[site + "privacy-old/"] = "ancien format"
+    open(st, "w", encoding="utf-8").write(json.dumps(sg))
+    subprocess.check_call(BUILD, stdout=subprocess.DEVNULL)
+    sm2 = open(os.path.join(ROOT, "dist", "sitemap.xml"), encoding="utf-8").read()
+    assert "<loc>%s</loc><lastmod>2026-12-18</lastmod>" % u in sm2
+    sg[u][0] = "autre empreinte"
+    open(st, "w", encoding="utf-8").write(json.dumps(sg))
+    subprocess.check_call(BUILD, stdout=subprocess.DEVNULL)
+    assert "<loc>%s</loc><lastmod>2026-12-18</lastmod>" % u not in open(os.path.join(ROOT, "dist", "sitemap.xml"), encoding="utf-8").read()
+    assert u in json.loads(run().split("payload=", 1)[1])["urlList"]
     assert "const SITEURL = " in idx
     assert ("cloud.umami.is" in idx) == bool((json.loads(cfg0).get("analytics") or {}).get("umami_website_id"))  # script seulement si configuré
     # 5. Mesure d'audience : ajoutée seulement avec un identifiant valide, limitée au vrai domaine

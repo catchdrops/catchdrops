@@ -46,6 +46,7 @@ Tout le reste ne dépend pas de Claude et continue de tourner : le site, les rob
   - `privacy/`, `newsletter/` ;
   - `sitemap.xml`, `robots.txt`, `llms.txt` ;
   - deux pages de fond, `methodology/` (méthode de notation et de vérification) et `past-airdrops/` (airdrops passés comparés) ;
+  - `guides/` (sommaire), les articles `how-to-farm-airdrops/` et `fake-airdrop-claims/`, et le comparatif ajouté à `perp-dex-airdrops/` : textes en anglais dans `scripts/articles.py` ;
   - `404.html` (adresses absolues, jamais référencée) et `fonts/` (polices servies par le site).
 - **Scripts** :
   - `update_data.py` : DefiLlama, logos manquants, cours CoinGecko vers `data/market.json` ;
@@ -95,6 +96,8 @@ Tout le reste ne dépend pas de Claude et continue de tourner : le site, les rob
 - **Commits** : messages en français, terminés par les lignes d'attribution que ta session indique.
 - **Polices** : elles sont servies par le site. Ne remets pas de lien vers Google Fonts : sa feuille de style bloquait l'affichage de chaque page (environ 0,8 s sur mobile).
 - **Titres des pages** : `seo.fit_title` les garde sous 60 caractères (Google coupe au-delà). Quand le statut d'une fiche dit que le farming est fini (« terminé », « fermeture », « démenti », « pas de saison »…), le titre annonce « What's Next » au lieu de « How to Farm ».
+- **Articles** (`scripts/articles.py`) : chaque fait vient d'une source citée en bas de page. Les chiffres qui bougent sont lus dans `data/`, jamais écrits en dur. Si tu changes le texte d'un article, mets à jour sa date `updated`. Pour en ajouter un : `ARTICLES`, `BODY`, puis `seo.EXTRA` et `seo.RESERVED` (un test vérifie qu'ils concordent). Peu d'articles, mais utiles : Google pénalise les pages produites en série.
+- **Dates du sitemap** : `data/indexnow.json` garde, pour chaque adresse, son empreinte et la date du dernier vrai changement. `lastmod` vient de là : ne remets pas la date du jour partout, Google ignore les dates fausses.
 - **Performance de l'accueil** : les cartes et les sections du bas sont rendues à la demande (`content-visibility`). Mesuré le 18 décembre 2026 : découper le démarrage en petites tâches ou retarder l'animation du haut de page faisait baisser le score Lighthouse ; ne pas réessayer sans mesurer. Ce qui marche (24 décembre 2026) : faire moins de travail.
   - Formats de nombres et de dates gardés en mémoire (`numF`, `dateF`) : ne rappelle pas `toLocaleString` ni `toLocaleDateString` dans un rendu.
   - Aucune lecture de taille (`offsetHeight`, `scrollWidth`…) pendant le démarrage : passe par un `ResizeObserver` ou `requestAnimationFrame`.

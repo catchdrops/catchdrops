@@ -4,6 +4,7 @@
   dist/og/<id>.png       image d'aperçu 1200 × 630 de la fiche (X, Telegram, Discord…)
   dist/og.png            image d'aperçu du site
   dist/airdrops/, claim/, calendar/, testnets/, no-token-protocols/, <catégorie>-airdrops/   pages thématiques
+  dist/guides/, how-to-farm-airdrops/, fake-airdrop-claims/   articles (textes dans articles.py)
   dist/sitemap.xml, dist/robots.txt, dist/llms.txt, dist/logo.png
 Les textes des fiches sont traduits avec i18n/en.json, comme le site ; les libellés des pages sont écrits en anglais ici."""
 import base64
@@ -28,7 +29,7 @@ SOON = "#ffc65c"  # récompense annoncée, claim pas encore ouvert
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 FONTS = fonts.head(("Geist", "Geist Mono"))  # servies par le site (dist/fonts/), plus par Google Fonts
 SOCIAL = re.compile(r"^(x|twitter)\.com$")
-RESERVED = {"fr", "og", "logos", "assets", "fonts", "methodology", "past-airdrops"}
+RESERVED = {"fr", "og", "logos", "assets", "fonts", "methodology", "past-airdrops", "guides", "how-to-farm-airdrops", "fake-airdrop-claims"}
 
 
 def pages_of(farms):
@@ -297,6 +298,24 @@ def og_fiche(p, t, marks, cfg, mk, out):
     im.save(out, "PNG", optimize=True)
 
 
+def og_article(title, text, marks, cfg, out):
+    im, dr = canvas(MINT)
+    brand(dr, marks, cfg)
+    y = 190
+    for ln in wrap(dr, title, font("Bold", 62), 1060, 3):
+        dr.text((64, y), ln, font=font("Bold", 62), fill=INK)
+        y += 74
+    y += 18
+    for ln in wrap(dr, text, font("Medium", 28), 1000, 2):
+        dr.text((66, y), ln, font=font("Medium", 28), fill=MUTE)
+        y += 40
+    dr.line([64, 520, 1136, 520], fill=(30, 34, 44), width=2)
+    dr.text((64, 548), "Free guide, checked on official sources", font=font("SemiBold", 27), fill=INK)
+    u = cfg.get("domain", "catchdrops.xyz") + "/guides"
+    dr.text((1136 - dr.textlength(u, font=font("Medium", 25)), 551), u, font=font("Medium", 25), fill=MUTE)
+    im.save(out, "PNG", optimize=True)
+
+
 def og_site(farms, t, marks, cfg, out):
     im, dr = canvas(MINT)
     draw_mark(dr, marks, 64, 64, 9)
@@ -400,6 +419,8 @@ ul,ol{padding-left:20px;margin:0}li{margin:5px 0}
 .tbl td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}.tbl tr:hover td{background:rgba(255,255,255,.02)}
 .tbl .pn{display:flex;align-items:center;gap:10px;font-weight:600}.tbl .pn img{width:26px;height:26px;border-radius:8px;flex:none}.tbl .pn a{color:var(--ink);text-decoration:none}.tbl .pn a:hover{color:var(--mint)}
 .tbl .num{font:600 15px "Geist Mono",monospace;white-space:nowrap}.tbl .sub{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.art{max-width:760px}.art p,.art li{font-size:17px;line-height:1.65}.art p{margin:12px 0}.art .note,.art .by,.art .src li{font-size:14px}.art h2{margin-top:40px}.art h3{margin:22px 0 0}
+.by{margin:12px 0 0;color:var(--mute);font-size:14px}.box{margin:22px 0;border-color:rgba(61,255,176,.28)}.box ul{margin-top:8px}
 .scroll{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:16px;background:var(--card)}
 .tn{margin:14px 0}.tn .meta{margin-bottom:6px}.tn dl{display:grid;grid-template-columns:120px 1fr;gap:4px 14px;margin:12px 0}.tn dt{color:var(--mute);font-size:14px}.tn dd{margin:0}
 .hubs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.hubs a{padding:7px 12px;border:1px solid var(--line2);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px}.hubs a:hover{border-color:var(--mint)}
@@ -418,9 +439,10 @@ RING_ANSWER = {
     4: "Unconfirmed: there is no official points program or token, or the team has denied one. Activity could be rewarded later, with no guarantee. {st}.",
 }
 KIND = {"snap": "Snapshot", "claim": "Claim", "tge": "TGE", "warn": "Warning"}
-HUBS = [("airdrops", "All airdrops"), ("claim", "Claim now"), ("calendar", "Calendar"), ("testnets", "Testnets"), ("no-token-protocols", "No-token protocols")]
+HUBS = [("airdrops", "All airdrops"), ("claim", "Claim now"), ("calendar", "Calendar"), ("testnets", "Testnets"), ("no-token-protocols", "No-token protocols"), ("guides", "Guides")]
 # pages de fond : liées depuis le pied de page, l'accueil et les pastilles des pages thématiques, mais pas depuis le menu du haut
-EXTRA = [("past-airdrops", "Past airdrops"), ("methodology", "How we score")]
+# (articles : mêmes adresses et mêmes noms que dans articles.ARTICLES)
+EXTRA = [("past-airdrops", "Past airdrops"), ("methodology", "How we score"), ("how-to-farm-airdrops", "Farm airdrops safely"), ("fake-airdrop-claims", "Spot fake claim sites")]
 HIST_ASOF = "Nov 24, 2026"  # date des montants de data/hist.json (même date que la colonne de l'accueil, site/template.html) : à changer ensemble
 
 
@@ -474,13 +496,13 @@ def ranked(ps):
     return sorted(ps, key=lambda p: (score(p)[0] is not None, -(score(p)[0] or 0), p.get("n", "")))
 
 
-def page(ctx, slug, title, desc, main, img="", kind="website", ld=None, active="", robots=""):
+def page(ctx, slug, title, desc, main, img="", kind="website", ld=None, active="", robots="", data=()):
     """robots : « noindex » pour une page à ne pas référencer (elle n'a alors pas d'adresse canonique)."""
     cfg, site = ctx["cfg"], ctx["site"]
     url = site + slug + "/"
     name = cfg.get("site_name", "catchdrops")
     lds = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": name, "item": site}] + (ld or [])}]
+        {"@type": "ListItem", "position": 1, "name": name, "item": site}] + (ld or [])}] + list(data)
     nav = "".join('<a href="../%s/"%s>%s</a>' % (s, ' aria-current="page"' if s == active else "", esc(l)) for s, l in HUBS)
     idx = " ".join('<a href="../%s/">%s</a>' % (esc(p["id"]), esc(ctx["t"](p["n"]))) for p in sorted(ctx["farms"], key=lambda p: ctx["t"](p["n"]).lower()))
     hubs = " ".join('<a href="../%s/">%s</a>' % (s, esc(l)) for s, l in HUBS + [(s, c + " airdrops") for s, c, _ in cats(ctx)] + EXTRA[:1])
@@ -600,7 +622,8 @@ def hub_claim(ctx):
             + ("<h2>Announced, claim not open yet</h2>\n<p>The reward is announced, but there is nothing to claim yet: until the official account opens the claim, "
                "treat any claim page for these as a scam.</p>\n<ul>%s</ul>\n" % "".join('<li><a href="../%s/"><b>%s</b></a> · %s</li>' % (
                    esc(p["id"]), esc(t(p["n"])), esc(t(p.get("dueTxt") or p.get("st", "")))) for p in wait) if wait else "")
-            + '<p class="note">Before you sign anything: check the address of the site letter by letter, use a fresh wallet when you can, and never share your seed phrase.</p>\n')
+            + '<p class="note">Before you sign anything: check the address of the site letter by letter, use a fresh wallet when you can, and never share your seed phrase. '
+              'Our guide shows <a href="../fake-airdrop-claims/">how to spot a fake claim site</a>, step by step.</p>\n')
     return title, desc, main, [ld_item(2, "Airdrops", ctx["site"] + "airdrops/"), ld_item(3, "Claim now", ctx["site"] + "claim/")]
 
 
@@ -680,6 +703,7 @@ def hub_notoken(ctx):
 
 
 def hub_cat(ctx, slug, cat, ps):
+    import articles  # articles.py utilise ce module
     m = month(ctx)
     title = fit_title("%s Airdrops %s: %d Programs Ranked by Score" % (cat, m, len(ps)), "%s Airdrops (%s): %d Programs Ranked by Score" % (cat, month_s(ctx), len(ps)),
                 "%s Airdrops %s: %d Programs Ranked" % (cat, m, len(ps)))
@@ -688,7 +712,7 @@ def hub_cat(ctx, slug, cat, ps):
     main = (crumbs(("Airdrops", "../airdrops/"), (cat, "")) + "<h1>%s airdrops</h1>\n" % esc(cat)
             + '<p class="intro">The %d %s programs we track, from the ones to claim now to the best ones to farm. Updated %s.</p>\n' % (
                 len(ps), esc(cat), day(ctx["now"].isoformat()))
-            + hub_links(ctx, slug) + fiche_table(ctx, ranked(ps)) + METHOD)
+            + hub_links(ctx, slug) + fiche_table(ctx, ranked(ps)) + METHOD + (articles.perp_extra(ctx, ps) if slug == "perp-dex-airdrops" else ""))
     return title, desc, main, [ld_item(2, "Airdrops", ctx["site"] + "airdrops/"), ld_item(3, cat + " airdrops", ctx["site"] + slug + "/")]
 
 
@@ -719,6 +743,8 @@ def guide_html(p, ctx):
         out += '<div class="cols">%s</div>\n' % "".join("<section><h2>%s</h2><ul>%s</ul></section>" % (h, lis(xs)) for h, xs in cols)
     if claim_open(p) and ctx["claim_steps"]:
         out += "<h2>Claim safely</h2>\n<ol>%s</ol>\n" % lis(ctx["claim_steps"])
+    out += '<p class="note">%s</p>\n' % ('Not sure about a claim page? Read <a href="../fake-airdrop-claims/">how to spot a fake claim site</a>.' if is_claim(p) else
+                                         'New to this? Read <a href="../how-to-farm-airdrops/">how to farm crypto airdrops safely</a>.')
     return out
 
 
@@ -996,15 +1022,19 @@ def notfound_page(ctx):
     return "Page Not Found · %s" % ctx["cfg"].get("site_name", "catchdrops"), "This page does not exist on catchdrops.", main
 
 def signatures(ctx, pages):
-    """Empreinte du contenu utile de chaque adresse (sans les cours ni les heures) : sert à ne signaler aux moteurs que les pages qui changent."""
+    """{adresse: [empreinte, date du dernier changement]}. L'empreinte porte sur le contenu utile (sans les cours ni les heures) : elle sert à ne
+    signaler aux moteurs que les pages qui changent, et à donner la vraie date de modification dans le sitemap (Google ignore les dates fausses).
+    La date vient de data/indexnow.json, tenu à jour par indexnow.py : si l'empreinte n'a pas changé, l'ancienne date reste."""
     import hashlib
     keys = ("n", "st", "sum", "ring", "sub", "due", "dueTxt", "dueS", "ver", "todo", "risks", "links", "src", "allocTxt", "fundTxt", "valoTxt", "pts", "tk", "cost", "cat", "ch")
     fp = lambda o: hashlib.sha256(json.dumps(o, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
-    byid = {p["id"]: fp({k: p.get(k) for k in keys} | {"ref": ctx["refs"].get(p["id"])}) for p in ctx["farms"]}
+    byid = {p["id"]: fp({k: p.get(k) for k in keys} | {"ref": ctx["refs"].get(p["id"]), "guide": ctx["guides"].get(p["id"])}) for p in ctx["farms"]}
     sig = {ctx["site"]: fp(sorted(byid.items()))}
     for slug, members in pages.items():
         sig[ctx["site"] + slug + "/"] = byid.get(slug) or fp(members)
-    return sig
+    old, today = load("indexnow", {}) or {}, ctx["now"].strftime("%Y-%m-%d")
+    known = lambda u, s: isinstance(old.get(u), list) and len(old[u]) == 2 and old[u][0] == s
+    return {u: old[u] if known(u, s) else [s, today] for u, s in sig.items()}
 
 
 def build(cfg, tm, dist, analytics="", favicon="", favicon_svg=""):
@@ -1052,6 +1082,19 @@ def build(cfg, tm, dist, analytics="", favicon="", favicon_svg=""):
         os.makedirs(os.path.join(dist, slug), exist_ok=True)
         open(os.path.join(dist, slug, "index.html"), "w", encoding="utf-8").write(page(ctx, slug, title, desc, main, ld=ld))
         members[slug] = main
+    import articles
+    title, desc, main, ld, sg = articles.guides_page(ctx)
+    os.makedirs(os.path.join(dist, "guides"), exist_ok=True)
+    open(os.path.join(dist, "guides", "index.html"), "w", encoding="utf-8").write(page(ctx, "guides", title, desc, main, ld=ld, active="guides"))
+    members["guides"] = sg
+    for a in articles.ARTICLES:
+        title, desc, main, ld, data, sg = articles.article(ctx, a)
+        os.makedirs(os.path.join(dist, a["slug"]), exist_ok=True)
+        open(os.path.join(dist, a["slug"], "index.html"), "w", encoding="utf-8").write(
+            page(ctx, a["slug"], title, desc, main, site + "og/" + a["slug"] + ".png" if images else "", "article", ld, "guides", data=[data]))
+        members[a["slug"]] = sg
+        if images:
+            og_article(a["h1"], a["sum"], marks, cfg, os.path.join(dist, "og", a["slug"] + ".png"))
     # page 404 de GitHub Pages : servie à n'importe quelle profondeur, donc adresses absolues ; jamais référencée
     title, desc, main = notfound_page(ctx)
     nf = page(ctx, "404", title, desc, main, robots="noindex")
@@ -1064,9 +1107,10 @@ def build(cfg, tm, dist, analytics="", favicon="", favicon_svg=""):
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(ctx, slug, title, desc, main, ld=ld, active=slug))
         members[slug] = [(p["id"], p.get("st"), p.get("sub")) for p in ps]
     ctx["hash"] = ""
-    today = now.strftime("%Y-%m-%d")
-    urls = [(site, today, "hourly", "1.0")] + [(site + s + "/", today, "daily", "0.9") for s in members if s not in {p["id"] for p in farms}] + [
-        (site + p["id"] + "/", (p.get("ver") or today)[:10], "daily", "0.8") for p in farms]
+    sigs, ids = signatures(ctx, members), {p["id"] for p in farms}
+    when_ = lambda s: sigs[site + s][1]
+    urls = [(site, when_(""), "hourly", "1.0")] + [(site + s + "/", when_(s + "/"), "daily", "0.9") for s in members if s not in ids] + [
+        (site + p["id"] + "/", when_(p["id"] + "/"), "daily", "0.8") for p in farms]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         "<url><loc>%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq><priority>%s</priority></url>\n" % (esc(u), m, c, pr) for u, m, c, pr in urls) + "</urlset>\n"
     open(os.path.join(dist, "sitemap.xml"), "w", encoding="utf-8").write(sm)
@@ -1078,9 +1122,12 @@ def build(cfg, tm, dist, analytics="", favicon="", favicon_svg=""):
               "calendar": "Airdrop calendar: snapshots, claims and TGEs", "testnets": "Testnet airdrops worth farming",
               "no-token-protocols": "DeFi protocols without a token, ranked by TVL",
               "past-airdrops": "Past crypto airdrops compared: value at launch, at peak and today",
+              "guides": "Airdrop guides, with step-by-step instructions program by program",
+              "how-to-farm-airdrops": "How to farm crypto airdrops safely: setup, real costs, deadlines and claims",
+              "fake-airdrop-claims": "How to spot a fake airdrop claim site, and what to do if you already signed",
               "methodology": "How catchdrops scores and checks airdrops (method and sources)"}
     llms += ["- [%s](%s%s/)" % (titles.get(s, s), site, s) for s in members if s in titles]
     llms += ["- [%s airdrops](%s%s/)" % (c, site, s) for s, c, _ in cats(ctx)]
     llms += ["", "## Airdrop guides", ""] + ["- [%s airdrop](%s%s/): %s" % (t(p["n"]), site, p["id"], clip(t(p.get("sum", "")), 140)) for p in ranked(farms)]
     open(os.path.join(dist, "llms.txt"), "w", encoding="utf-8").write("\n".join(llms) + "\n")
-    return len(farms), images, signatures(ctx, members)
+    return len(farms), images, sigs
