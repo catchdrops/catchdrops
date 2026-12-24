@@ -30,6 +30,7 @@ ARTICLES = [
              ("MetaMask: scammers, rug pulls and airdrop scams", "https://support.metamask.com/stay-safe/safety-in-web3/scammers-and-phishers-rugpulls-and-airdrop-scams"),
              ("MetaMask: what is a token approval", "https://support.metamask.com/stay-safe/safety-in-web3/what-is-a-token-approval/"),
              ("Ethereum: EIP-2612, permit signatures", "https://eips.ethereum.org/EIPS/eip-2612"),
+             ("Sablier: fees for withdrawals and airdrop claims", "https://docs.sablier.com/concepts/fees"),
              ("Revoke.cash: you have been scammed, now what?", "https://revoke.cash/learn/security/what-to-do-when-scammed")]},
 ]
 
@@ -149,7 +150,7 @@ def farm_body(ctx):
 
         + "<h2>6. Claim without getting robbed</h2>\n"
         "<p>The claim is the riskiest moment, because you expect to sign something. Go through the project's own site, read every wallet request, "
-        "and never pay a “release fee”: a real claim costs gas and nothing else. We wrote a separate guide on this: %s.</p>\n" % link("fake-airdrop-claims", "how to spot a fake claim site")
+        "and never pay a “release fee”: a real claim costs gas, and at most a small fee shown in the official app. We wrote a separate guide on this: %s.</p>\n" % link("fake-airdrop-claims", "how to spot a fake claim site")
 
         + "<h2>7. Decide what happens after the claim</h2>\n"
         "<p>Nothing says the token will hold its price. Of the %d %s with both figures, %d were worth less on %s than at launch. "
@@ -186,7 +187,7 @@ def fake_body(ctx):
         "That is 83% less than in 2024, and still about 290 people a day.</p>\n"
         '<div class="card box"><b>In short</b>' + ul([
             "Reach the claim page from the project's own site or docs, never from a DM, a reply, an ad or an email.",
-            "A real claim costs gas and nothing else.",
+            "A real claim costs gas, and at most a small fee shown in the official app (Sablier charges about $1 to $2). Never a deposit.",
             "Never type your recovery phrase, anywhere.",
             "If your wallet asks for a token approval or a “permit” during a claim, stop.",
             "If you have already signed, revoke the permission first and ask questions later."]) + "</div>\n"
