@@ -1,0 +1,9 @@
+# Fichiers écrits par le robot : jamais de fusion ligne à ligne. En cas de conflit, un fichier entier est gardé
+# (le plus récent, choisi par « git pull --rebase -X theirs » dans .github/workflows/site.yml).
+data/meta.json -merge
+data/market.json -merge
+data/db.json -merge
+data/db_seen.json -merge
+data/curtvl.json -merge
+data/changes.json -merge
+data/indexnow.json -merge
