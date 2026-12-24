@@ -1,5 +1,4 @@
 [
-{"d": "2026-12-17T00:00:00Z", "n": "Perpl", "t": "Fin du trading et des dépôts", "x": "Ordres annulés et positions soldées au dernier prix mark : retire tes fonds avant la fermeture de l'app, le 3 janv. 2027", "p": "perpl", "k": "warn", "dateOnly": 1},
 {"d": "2026-12-21T23:59:00Z", "n": "Arcus", "t": "Fin de la compétition RWA", "x": "15 gagnants se partagent 20 000 $ en USDG et 20 000 points ; au moins 100 000 $ de volume taker sur les perps RWA ; versement prévu le 30 déc.", "p": "arcus", "k": "snap"},
 {"d": "2026-12-25T00:00:00Z", "n": "BULK", "t": "Fin de BULKmas et versement des 100 000 USDC", "x": "Au prorata des AURA de trading gagnés depuis le 5 déc. ; au moins 100 000 $ de volume", "p": "bulk", "k": "snap", "dateOnly": 1},
 {"d": "2026-12-27T00:00:00Z", "n": "Lighter", "t": "Fin estimée du blocage des LIT de l'équipe et des investisseurs", "x": "Date selon Tokenomist (30 déc. selon Arkham ; Lighter n'a pas publié de date exacte) : 50 % de l'offre, débloqués ensuite sur 3 ans", "p": "lighter", "k": "warn", "dateOnly": 1},
