@@ -119,7 +119,7 @@ Tout le reste ne dépend pas de Claude et continue de tourner : le site, les rob
 | Google Search Console | Propriété vérifiée (balise meta dans `config.json`). Sitemap envoyé, puis renvoyé le 24 décembre 2026. |
 | Bing Webmaster Tools | À faire (import depuis Search Console). |
 | IndexNow | Actif. Clé publique dans `config.json`. |
-| Umami Cloud (offre gratuite Hobby) | Actif. L'identifiant du site est dans `config.json`. Événements suivis : ref-click, out-click, share-x, link-copy, fiche-open, csv-export, newsletter-signup. |
+| Umami Cloud (offre gratuite Hobby) | Actif. L'identifiant du site est dans `config.json`. Événements suivis : ref-click, out-click, share-x, link-copy, fiche-open, csv-export, newsletter-signup, claim-check (jamais l'adresse vérifiée). |
 | Brevo (offre gratuite, 300 e-mails par jour) | Liste « Newsletter catchdrops » (id 2) et formulaire dont l'URL est dans `config.json`. Double opt-in avec le modèle n°3, en anglais. Après confirmation, l'abonné revient sur `/?subscribed=1`. Le domaine n'est pas encore authentifié : DKIM et DMARC restent à ajouter chez OVH. |
 | CoinGecko | API gratuite. Le secret `COINGECKO_API_KEY` est optionnel. |
 | Tâche planifiée Claude | « Veille catchdrops : mise à jour des fiches », tous les jours à 7 h 47 (heure de Paris). Consigne exacte : `docs/veille-quotidienne.md`. |
@@ -156,7 +156,7 @@ Tout le reste ne dépend pas de Claude et continue de tourner : le site, les rob
    - ensuite, avec la clé API, écrire l'envoi automatique du lundi.
 5. Liens de parrainage manquants : TxFlow, Ekiden, 42.space… (plus la peine pour Perpl, qui ferme).
 6. Bing Webmaster Tools.
-7. Offre Pro : prix, paiement et lancement. Idée retenue comme base : la vérification d'une adresse reste gratuite, la surveillance de plusieurs adresses avec alertes serait dans l'offre Pro (il faut un petit serveur, un paiement et un statut pour facturer).
+7. Offre Pro : prix, paiement et lancement. Décision du propriétaire (décembre 2026) : le vérificateur de récompenses est publié gratuitement, la partie payante viendra plus tard. Piste proposée : vérification d'une adresse gratuite, surveillance de plusieurs adresses avec alertes dans l'offre Pro (il faut un petit serveur, un paiement et un statut pour facturer).
 8. Dérouler le plan de lancement.
 9. Piste pour l'accueil : sur mobile, la page est très longue (39 cartes l'une sous l'autre). N'en montrer qu'une douzaine avec un bouton « Tout afficher », si le propriétaire est d'accord.
 
