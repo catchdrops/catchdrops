@@ -107,12 +107,13 @@
   function card(n, r, a) {
     var rows = r.rows.slice().sort(function (x, y) { return (y.val || 0) - (x.val || 0); }), top = rows.slice(0, 5), rest = rows.slice(5), h;
     h = '<section class="ckc"><div class="ckh"><div><b>' + n + "</b><span>" + INFO[n] + "</span></div><b>" + (sum(rows) > 0 ? "≈ " + usd(sum(rows)) : "—") + "</b></div>";
-    h += top.map(function (x) {
+    var line = function (x) {
       return '<div class="ckr"><div><b>' + esc(x.sym) + "</b><span>" + esc([x.chain, x.note].filter(Boolean).join(" · ")) + "</span></div>"
         + '<div class="ckv"><b>' + (x.val == null ? "—" : usd(x.val)) + "</b><span>" + (x.amt == null ? "amount not read" : esc(amount(x.amt)) + " " + esc(x.sym)) + "</span></div>"
         + (x.url ? '<a class="btn" href="' + esc(x.url) + '" ' + ext + ">Open on Sablier</a>" : "") + "</div>";
-    }).join("");
-    if (rest.length) h += '<p class="note">And ' + rest.length + " more, worth about " + usd(sum(rest)) + ".</p>";
+    };
+    h += top.map(line).join("");
+    if (rest.length) h += '<details class="ckd"><summary>Show ' + rest.length + " more" + (sum(rest) > 0 ? ", worth about " + usd(sum(rest)) : "") + "</summary>" + rest.map(line).join("") + "</details>";
     if (n === "Merkl") h += '<a class="mkb" href="https://app.merkl.xyz/users/' + a + '" ' + ext + '><img src="https://merkl.xyz/brand/logo-dark.svg" alt="" width="28" height="28" onerror="this.remove()">Claim on Merkl</a>'
       + '<a class="mkp" href="https://app.merkl.xyz/" ' + ext + '><img src="https://merkl.xyz/brand/powered-by-condensed-right-dark.svg" alt="Powered by Merkl" width="140" height="24" onerror="this.replaceWith(this.alt)"></a>';
     if (n === "Hyperliquid") h += '<a class="btn ckw" href="https://app.hyperliquid.xyz/referrals" ' + ext + ">Claim on Hyperliquid</a>";

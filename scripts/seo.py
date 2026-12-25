@@ -298,7 +298,7 @@ def og_fiche(p, t, marks, cfg, mk, out):
     im.save(out, "PNG", optimize=True)
 
 
-def og_article(title, text, marks, cfg, out):
+def og_article(title, text, marks, cfg, out, foot="Free guide, checked on official sources", sub="guides"):
     im, dr = canvas(MINT)
     brand(dr, marks, cfg)
     y = 190
@@ -310,8 +310,8 @@ def og_article(title, text, marks, cfg, out):
         dr.text((66, y), ln, font=font("Medium", 28), fill=MUTE)
         y += 40
     dr.line([64, 520, 1136, 520], fill=(30, 34, 44), width=2)
-    dr.text((64, 548), "Free guide, checked on official sources", font=font("SemiBold", 27), fill=INK)
-    u = cfg.get("domain", "catchdrops.xyz") + "/guides"
+    dr.text((64, 548), foot, font=font("SemiBold", 27), fill=INK)
+    u = cfg.get("domain", "catchdrops.xyz") + "/" + sub
     dr.text((1136 - dr.textlength(u, font=font("Medium", 25)), 551), u, font=font("Medium", 25), fill=MUTE)
     im.save(out, "PNG", optimize=True)
 
@@ -1134,7 +1134,7 @@ def build(cfg, tm, dist, analytics="", favicon="", favicon_svg=""):
     open(os.path.join(dist, checker.SLUG, "index.html"), "w", encoding="utf-8").write(
         page(ctx, checker.SLUG, title, desc, main, site + "og/" + checker.SLUG + ".png" if images else "", ld=ld, active=checker.SLUG, data=[data]))
     if images:
-        og_article(checker.H1, checker.SUM, marks, cfg, os.path.join(dist, "og", checker.SLUG + ".png"))
+        og_article(checker.H1, checker.SUM, marks, cfg, os.path.join(dist, "og", checker.SLUG + ".png"), "Free tool, nothing to sign", checker.SLUG)
     # page 404 de GitHub Pages : servie à n'importe quelle profondeur, donc adresses absolues ; jamais référencée
     title, desc, main = notfound_page(ctx)
     nf = page(ctx, "404", title, desc, main, robots="noindex")

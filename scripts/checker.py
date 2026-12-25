@@ -24,6 +24,7 @@ CSS = """.ck{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 10px}
 .ckc{break-inside:avoid;margin:0 0 12px;padding:16px 18px;border:1px solid var(--line2);border-radius:18px;background:var(--card)}
 .ckh{display:flex;justify-content:space-between;gap:12px;padding-bottom:12px}.ckh b{font-size:18px;line-height:1.3}.ckh span,.ckr span{display:block;color:var(--mute);font-size:13px;line-height:1.4}
 .ckr{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.ckr>div:first-child{flex:1;min-width:0;overflow-wrap:anywhere}.ckv{text-align:right}.ckr .btn{min-height:40px;padding:0 12px;font-size:13px}
+.ckd summary{display:flex;align-items:center;min-height:44px;border-top:1px solid var(--line);color:var(--mute);font-size:14px;cursor:pointer}.ckd summary:hover{color:var(--ink)}
 .mkb{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:44px;margin:12px 0 8px;padding:8px 12px;border-radius:30px;background:#7653ff;color:#fff;font-size:16px;font-weight:600;text-decoration:none}
 .mkp{display:flex;justify-content:center}.mkp img{display:block;width:auto;height:24px}.ckw{width:100%;margin-top:12px}
 .ckx a{white-space:nowrap}.only-s{display:none}

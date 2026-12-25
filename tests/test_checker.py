@@ -26,6 +26,7 @@ SABLIER = {"data": {"LockupStream": [
     {"alias": "LK3-8453-9", "chainId": "8453", "tokenId": "9", "contract": C, "intactAmount": W(6000000), "endTime": "1700000000", "canceled": False,
      "asset": {"symbol": "MEME", "decimals": "18", "address": "0x" + "ee" * 20}},
     {"alias": "javascript:alert(1)", "chainId": "1", "tokenId": "1", "contract": C, "intactAmount": "1", "endTime": "1", "canceled": False, "asset": USDC}]}}
+MANY = {"data": {"LockupStream": [{"alias": "LK3-1-%d" % i, "chainId": "1", "tokenId": str(i), "contract": C, "intactAmount": str(i * 10 ** 6), "endTime": "1700000000", "canceled": False, "asset": USDC} for i in range(1, 9)]}}
 PRICES = {"coins": {"ethereum:" + USDC["address"]: {"price": 1.0, "confidence": 0.99, "symbol": "USDC", "decimals": 6}}}
 
 
@@ -41,7 +42,7 @@ def answers(mode):
         if "api.merkl.xyz" in u:
             return ok(MERKL if mode in ("found", "half") else [])
         if "hyperindex" in u:
-            return ok(SABLIER if mode in ("found", "half") else {"data": {"LockupStream": []}})
+            return ok(SABLIER if mode in ("found", "half") else MANY if mode == "many" else {"data": {"LockupStream": []}})
         if "publicnode" in u:
             return ok([{"jsonrpc": "2.0", "id": x["id"], "result": "0x" + format(1250 * 10 ** 6, "064x")} for x in json.loads(route.request.post_data)])
         if "llama.fi" in u:
@@ -108,6 +109,9 @@ def main():
         assert "Merkl did not answer" in r["txt"] and "≈ $1,750.00" in r["txt"], r["txt"]
         r = visit("down", A)
         assert "None of the services answered" in r["txt"] and not r["errs"], (r["txt"], r["errs"])
+        # au-delà de cinq lignes : les autres se déplient, avec leur lien
+        r = visit("many", A)
+        assert "Show 3 more, worth about $6.00" in r["txt"] and "≈ $36.00" in r["txt"] and len([u for u in r["links"] if "app.sablier.com" in u]) == 8, (r["txt"], r["links"])
         # 3. Clé privée ou phrase secrète : champ vidé, aucune requête
         for bad in ("0x" + "9f" * 32, "9f" * 32, "word " * 12, "5" * 88):
             r = visit("found", bad)
