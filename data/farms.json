@@ -61,7 +61,7 @@
     "https://x.com/predictdotfun/status/2115089547528950108"
    ]
   ],
-  "ver": "2026-12-23"
+  "ver": "2026-12-25"
  },
  {
   "id": "extended",
@@ -138,7 +138,7 @@
    ]
   ],
   "preset": "extended",
-  "ver": "2026-12-24"
+  "ver": "2026-12-25"
  },
  {
   "id": "standx",
@@ -257,7 +257,7 @@
     "https://www.bitrue.com/blog/best-airdrop-october"
    ]
   ],
-  "ver": "2026-12-24"
+  "ver": "2026-12-25"
  },
  {
   "id": "variational",
@@ -355,7 +355,7 @@
    ]
   ],
   "preset": "variational",
-  "ver": "2026-12-24"
+  "ver": "2026-12-25"
  },
  {
   "id": "ethena",
@@ -575,7 +575,7 @@
     "https://mpost.io/reya-labs-raises-10m-in-funding-to-enhance-development-of-trading-optimized-layer-2-reya-network"
    ]
   ],
-  "ver": "2026-12-24"
+  "ver": "2026-12-25"
  },
  {
   "id": "arc",
@@ -650,7 +650,7 @@
     "https://www.kucoin.com/news/flash/circle-releases-arc-white-paper-10-billion-initial-supply-60-allocated-to-ecosystem-mainnet-expected-in-summer-2026"
    ]
   ],
-  "ver": "2026-12-24"
+  "ver": "2026-12-25"
  },
  {
   "id": "opensea",
@@ -716,7 +716,7 @@
     "https://www.datawallet.com/crypto/top-crypto-airdrops"
    ]
   ],
-  "ver": "2026-12-24"
+  "ver": "2026-12-25"
  },
  {
   "id": "ink",
@@ -810,7 +810,7 @@
     "https://tr.tradingview.com/news/the_block:646d7f883094b:0-kraken-incubated-ethereum-l2-ink-rolls-out-tydro-a-white-label-instance-of-aave-v3-that-supports-the-ink-token"
    ]
   ],
-  "ver": "2026-12-24"
+  "ver": "2026-12-25"
  },
  {
   "id": "apyx",
@@ -878,7 +878,7 @@
     "https://cryptorank.io/drophunting/apyx-activity1111"
    ]
   ],
-  "ver": "2026-12-24"
+  "ver": "2026-12-25"
  },
  {
   "id": "edgex",
@@ -1019,7 +1019,7 @@
     "https://www.coingecko.com/en/coins/paradex"
    ]
   ],
-  "ver": "2026-12-24"
+  "ver": "2026-12-25"
  },
  {
   "id": "pacifica",
@@ -1093,7 +1093,7 @@
     "https://defillama.com/protocol/pacifica"
    ]
   ],
-  "ver": "2026-12-24"
+  "ver": "2026-12-25"
  },
  {
   "id": "ostium",
@@ -1183,7 +1183,7 @@
    ]
   ],
   "preset": "ostium",
-  "ver": "2026-12-24"
+  "ver": "2026-12-25"
  },
  {
   "id": "symbiotic",
@@ -1241,7 +1241,7 @@
     "https://docs.symbiotic.fi/points-season2"
    ]
   ],
-  "ver": "2026-12-24"
+  "ver": "2026-12-25"
  },
  {
   "id": "hyperevm",
@@ -1389,7 +1389,7 @@
     "https://cointelegraph.com/news/polymarket-raise-delay-concerns-mount-report"
    ]
   ],
-  "ver": "2026-12-23"
+  "ver": "2026-12-25"
  },
  {
   "id": "base",
@@ -1512,7 +1512,7 @@
     "https://blockvar.com/en/opportunities/metamask-rewards/"
    ]
   ],
-  "ver": "2026-12-24"
+  "ver": "2026-12-25"
  },
  {
   "id": "risex",
@@ -1590,7 +1590,7 @@
  },
  {
   "id": "arcus",
-  "ver": "2026-12-24",
+  "ver": "2026-12-25",
   "n": "Arcus",
   "tk": "—",
   "cat": "Perp DEX",
@@ -1775,7 +1775,7 @@
  },
  {
   "id": "decibel",
-  "ver": "2026-12-24",
+  "ver": "2026-12-25",
   "n": "Decibel",
   "tk": "—",
   "cat": "Perp DEX",
@@ -1864,7 +1864,7 @@
  },
  {
   "id": "nado",
-  "ver": "2026-12-24",
+  "ver": "2026-12-25",
   "n": "Nado",
   "tk": "INK",
   "cat": "Perp DEX",
@@ -1959,7 +1959,7 @@
  },
  {
   "id": "xstocks",
-  "ver": "2026-12-23",
+  "ver": "2026-12-25",
   "n": "xStocks",
   "tk": "—",
   "cat": "RWA",
@@ -2138,7 +2138,7 @@
  },
  {
   "id": "phygitals",
-  "ver": "2026-12-24",
+  "ver": "2026-12-25",
   "n": "Phygitals",
   "tk": "—",
   "cat": "RWA",
@@ -2300,7 +2300,7 @@
  },
  {
   "id": "bulk",
-  "ver": "2026-12-24",
+  "ver": "2026-12-25",
   "n": "BULK",
   "tk": "BULK",
   "cat": "Perp DEX",
@@ -2653,7 +2653,7 @@
  },
  {
   "id": "ekiden",
-  "ver": "2026-12-24",
+  "ver": "2026-12-25",
   "n": "Ekiden",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2785,7 +2785,7 @@
     "https://www.rootdata.com/projects/detail/inteltrade?k=MjYxNzI%3D"
    ]
   ],
-  "ver": "2026-12-24"
+  "ver": "2026-12-25"
  },
  {
   "id": "42space",
@@ -2863,7 +2863,7 @@
  },
  {
   "id": "dexari",
-  "ver": "2026-12-24",
+  "ver": "2026-12-25",
   "n": "Dexari",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2937,7 +2937,7 @@
  },
  {
   "id": "jumper",
-  "ver": "2026-12-24",
+  "ver": "2026-12-25",
   "n": "Jumper",
   "tk": "JUMP",
   "cat": "DEX spot",
