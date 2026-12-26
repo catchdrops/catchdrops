@@ -1,0 +1,22 @@
+[
+ {
+  "id": "fiche-reya-20261226",
+  "type": "fiche",
+  "cat": "auto",
+  "farm": "reya",
+  "text": "📌 Airdrop of the day: Reya Network\n\nFormerly Voltz: an order-book perps DEX on Reya Network, its own chain. Its “based” rollup design is not live yet.\n\nCatchdrops score: 63/100 · tier B\nToken confirmed\n\nAllocation, funding, valuation and farming plan 👇\nhttps://catchdrops.xyz/reya/",
+  "slot": "11:30",
+  "status": "ready",
+  "img": "queue/img/fiche-reya-20261226.png"
+ },
+ {
+  "id": "review-2026-12-26-variational-tge-20-janv",
+  "type": "review",
+  "cat": "review",
+  "text": "🗓️ Variational sets its VAR launch: distribution on Arc, Circle's chain, on Jan 20, 2027.\n\n• Last points drop: Jan 15, 00:00 UTC\n• Sign up and accept the airdrop terms in Omni by Jan 7, 00:00 UTC to get VAR at TGE (later: paid Mar 1)\n\nDetails 👇\nhttps://catchdrops.xyz/variational/",
+  "img": null,
+  "slot": null,
+  "status": "review_open",
+  "issue": 6
+ }
+]
