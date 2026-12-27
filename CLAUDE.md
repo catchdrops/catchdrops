@@ -160,7 +160,7 @@ Tout le reste ne dépend pas de Claude et continue de tourner : le site, les rob
 8. Dérouler le plan de lancement.
 9. Piste pour l'accueil : sur mobile, la page est très longue (39 cartes l'une sous l'autre). N'en montrer qu'une douzaine avec un bouton « Tout afficher », si le propriétaire est d'accord.
 
-Candidats repérés mais pas ajoutés, faute de source officielle : Opinion (saison 2), Space, Limitless. Dexari a été ajouté le 19 décembre 2026 et Jumper le 21.
+Candidats repérés mais pas ajoutés, faute de source officielle : Opinion (saison 2), Space, Limitless. EVEDEX attend aussi : evedex.com annonce 6 % d'airdrop rétroactif « based on badges and activity » et un TGE 6 à 18 mois après le mainnet, mais son aide ne relie pas l'XP à l'airdrop et la date du mainnet reste à trouver. Dexari a été ajouté le 19 décembre 2026, Jumper le 21 et USD.AI le 27.
 
 ## Budget (prix vérifiés en décembre 2026)
 

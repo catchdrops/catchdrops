@@ -61,7 +61,7 @@
     "https://x.com/predictdotfun/status/2115089547528950108"
    ]
   ],
-  "ver": "2026-12-25"
+  "ver": "2026-12-27"
  },
  {
   "id": "extended",
@@ -138,7 +138,7 @@
    ]
   ],
   "preset": "extended",
-  "ver": "2026-12-26"
+  "ver": "2026-12-27"
  },
  {
   "id": "standx",
@@ -204,7 +204,7 @@
     "https://coinranking.com/news/standx-opens-dusd-airdrop-claims-until-december-31-cancels"
    ]
   ],
-  "ver": "2026-12-26"
+  "ver": "2026-12-27"
  },
  {
   "id": "grass",
@@ -257,7 +257,7 @@
     "https://www.bitrue.com/blog/best-airdrop-october"
    ]
   ],
-  "ver": "2026-12-26"
+  "ver": "2026-12-27"
  },
  {
   "id": "variational",
@@ -370,7 +370,7 @@
    ]
   ],
   "preset": "variational",
-  "ver": "2026-12-26"
+  "ver": "2026-12-27"
  },
  {
   "id": "ethena",
@@ -523,7 +523,7 @@
     "https://x.com/arkham/status/2044349118148149422"
    ]
   ],
-  "ver": "2026-12-26"
+  "ver": "2026-12-27"
  },
  {
   "id": "reya",
@@ -591,7 +591,7 @@
     "https://mpost.io/reya-labs-raises-10m-in-funding-to-enhance-development-of-trading-optimized-layer-2-reya-network"
    ]
   ],
-  "ver": "2026-12-25"
+  "ver": "2026-12-27"
  },
  {
   "id": "arc",
@@ -666,7 +666,7 @@
     "https://www.kucoin.com/news/flash/circle-releases-arc-white-paper-10-billion-initial-supply-60-allocated-to-ecosystem-mainnet-expected-in-summer-2026"
    ]
   ],
-  "ver": "2026-12-25"
+  "ver": "2026-12-27"
  },
  {
   "id": "opensea",
@@ -732,7 +732,7 @@
     "https://www.datawallet.com/crypto/top-crypto-airdrops"
    ]
   ],
-  "ver": "2026-12-25"
+  "ver": "2026-12-27"
  },
  {
   "id": "ink",
@@ -826,7 +826,7 @@
     "https://tr.tradingview.com/news/the_block:646d7f883094b:0-kraken-incubated-ethereum-l2-ink-rolls-out-tydro-a-white-label-instance-of-aave-v3-that-supports-the-ink-token"
    ]
   ],
-  "ver": "2026-12-25"
+  "ver": "2026-12-27"
  },
  {
   "id": "apyx",
@@ -927,7 +927,7 @@
   "todo": [
    "Ne viser que les campagnes ponctuelles annoncées",
    "Copy trading on-chain du 16 déc. 2026 au 6 janv. 2027, 03:00 UTC, sur inscription : 30 % de remise sur les frais de copy trading, pertes nettes remboursées jusqu'à 100 USDC pour les 100 premiers nouveaux copieurs, et 3 000 à 10 000 USDC pour le top 10 en PnL selon le volume total, versés sous 7 jours ouvrés après la fin",
-   "Traders d'edgeX entre le TGE et le 31 oct. 2026 : package Thanksgiving de 4 000 à 1 000 000 EDGE, débloqué par 3 à 5 % des frais de tes propres trades, plus 3 % d'APR réclamable chaque jour ; aucune date de fin écrite, mais le compte à rebours de la page officielle indiquait ≈ 5 jours et 9 heures restants le 24 déc. 2026 vers 7 h UTC, soit une fin vers le 29 déc."
+   "Traders d'edgeX entre le TGE et le 31 oct. 2026 : package Thanksgiving de 4 000 à 1 000 000 EDGE, débloqué par 3 à 5 % des frais de tes propres trades, plus 3 % d'APR réclamable chaque jour ; aucune date de fin écrite, mais le compte à rebours de la page officielle indiquait ≈ 2 jours et 19 heures restants le 26 déc. 2026 vers 20 h 30 UTC, soit une fin vers le 29 déc., 16 h UTC"
   ],
   "risks": [
    "Controverse sur la distribution en avril 2026",
@@ -969,7 +969,7 @@
     "https://thedefiant.io/news/defi/amber-group-backed-perp-dex-edgex-to-launch-token-on-march-31"
    ]
   ],
-  "ver": "2026-12-26"
+  "ver": "2026-12-27"
  },
  {
   "id": "paradex",
@@ -1035,7 +1035,7 @@
     "https://www.coingecko.com/en/coins/paradex"
    ]
   ],
-  "ver": "2026-12-25"
+  "ver": "2026-12-27"
  },
  {
   "id": "pacifica",
@@ -1070,8 +1070,7 @@
    "Préférer la constance au volume artificiel : auto-trading et sybils exclus",
    "Le parrainage se débloque après 10 000 $ de volume cumulé : 10 % des points de tes filleuls te reviennent, et eux gagnent 5 % de points en plus",
    "Suivre le snapshot hebdomadaire du jeudi",
-   "Calendrier de l'Avent jusqu'au 25 déc. : une récompense par jour en restant actif sur les perps, le spot, Print et Neptune",
-   "Campagne « Pacifica Milestones » jusqu'au 17 janv. 2027 : des points en atteignant des objectifs de volume sur les perps ou de primes sur Print ; tes trades on-chain passés peuvent t'y qualifier"
+   "Campagne « Pacifica Milestones » jusqu'au 17 janv. 2027 : des points en atteignant des objectifs de volume sur les perps ou de primes sur Print ; tes trades on-chain passés peuvent t'y qualifier. Il faut un wallet EVM éligible et être parrainé par un trader de Pacifica ; chaque volet s'arrête plus tôt si son enveloppe est épuisée (10 M de points pour les perps, 5 M pour Print), et les points arrivent avec la distribution hebdomadaire"
   ],
   "risks": [
    "Aucun token annoncé",
@@ -1093,8 +1092,12 @@
     "https://pacifica.gitbook.io/docs/referral-and-affiliate-program"
    ],
    [
-    "Pacifica — événements (calendrier de l'Avent, Milestones)",
+    "Pacifica — événements (Milestones jusqu'au 17 janv. 2027)",
     "https://app.pacifica.fi/events"
+   ],
+   [
+    "Docs Pacifica — Pacifica Milestones : éligibilité et fin anticipée",
+    "https://docs.pacifica.fi/pacifica-milestones"
    ],
    [
     "Datawallet — top airdrops (28 oct. 2026)",
@@ -1109,7 +1112,7 @@
     "https://defillama.com/protocol/pacifica"
    ]
   ],
-  "ver": "2026-12-25"
+  "ver": "2026-12-27"
  },
  {
   "id": "ostium",
@@ -1199,7 +1202,7 @@
    ]
   ],
   "preset": "ostium",
-  "ver": "2026-12-26"
+  "ver": "2026-12-27"
  },
  {
   "id": "symbiotic",
@@ -1257,7 +1260,7 @@
     "https://docs.symbiotic.fi/points-season2"
    ]
   ],
-  "ver": "2026-12-25"
+  "ver": "2026-12-27"
  },
  {
   "id": "hyperevm",
@@ -1329,7 +1332,7 @@
     "https://x.com/0xMadaba/status/2127038509034663969"
    ]
   ],
-  "ver": "2026-12-23"
+  "ver": "2026-12-27"
  },
  {
   "id": "polymarket",
@@ -1405,7 +1408,7 @@
     "https://cointelegraph.com/news/polymarket-raise-delay-concerns-mount-report"
    ]
   ],
-  "ver": "2026-12-25"
+  "ver": "2026-12-27"
  },
  {
   "id": "base",
@@ -1528,7 +1531,7 @@
     "https://blockvar.com/en/opportunities/metamask-rewards/"
    ]
   ],
-  "ver": "2026-12-25"
+  "ver": "2026-12-27"
  },
  {
   "id": "risex",
@@ -1606,7 +1609,7 @@
  },
  {
   "id": "arcus",
-  "ver": "2026-12-25",
+  "ver": "2026-12-27",
   "n": "Arcus",
   "tk": "—",
   "cat": "Perp DEX",
@@ -1705,7 +1708,7 @@
  },
  {
   "id": "metric",
-  "ver": "2026-12-24",
+  "ver": "2026-12-27",
   "n": "Metric",
   "tk": "—",
   "cat": "DEX spot",
@@ -1791,7 +1794,7 @@
  },
  {
   "id": "decibel",
-  "ver": "2026-12-26",
+  "ver": "2026-12-27",
   "n": "Decibel",
   "tk": "—",
   "cat": "Perp DEX",
@@ -1880,7 +1883,7 @@
  },
  {
   "id": "nado",
-  "ver": "2026-12-25",
+  "ver": "2026-12-27",
   "n": "Nado",
   "tk": "INK",
   "cat": "Perp DEX",
@@ -1975,7 +1978,7 @@
  },
  {
   "id": "xstocks",
-  "ver": "2026-12-25",
+  "ver": "2026-12-27",
   "n": "xStocks",
   "tk": "—",
   "cat": "RWA",
@@ -2154,7 +2157,7 @@
  },
  {
   "id": "phygitals",
-  "ver": "2026-12-25",
+  "ver": "2026-12-27",
   "n": "Phygitals",
   "tk": "—",
   "cat": "RWA",
@@ -2241,7 +2244,7 @@
  },
  {
   "id": "ondoperps",
-  "ver": "2026-12-26",
+  "ver": "2026-12-27",
   "n": "Ondo Perps",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2291,6 +2294,10 @@
    [
     "Blog Ondo Foundation — fin de la saison 1 le 30 nov., claim de trois semaines",
     "https://blog.ondo.foundation/ondo-perps-points-season-1-ends-november-30/"
+   ],
+   [
+    "Cointelegraph (X) — claim jusqu'au 28 déc., notes OpenAI versées le 7 janv. 2027",
+    "https://x.com/Cointelegraph/status/2129999794844172351"
    ],
    [
     "Blog Ondo Foundation — mention légale : Ondo Perps proposé par Ondo Global (Panama) Inc.",
@@ -2669,7 +2676,7 @@
  },
  {
   "id": "ekiden",
-  "ver": "2026-12-25",
+  "ver": "2026-12-27",
   "n": "Ekiden",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2801,7 +2808,7 @@
     "https://www.rootdata.com/projects/detail/inteltrade?k=MjYxNzI%3D"
    ]
   ],
-  "ver": "2026-12-25"
+  "ver": "2026-12-27"
  },
  {
   "id": "42space",
@@ -2879,7 +2886,7 @@
  },
  {
   "id": "dexari",
-  "ver": "2026-12-25",
+  "ver": "2026-12-27",
   "n": "Dexari",
   "tk": "—",
   "cat": "Perp DEX",
@@ -2953,7 +2960,7 @@
  },
  {
   "id": "jumper",
-  "ver": "2026-12-26",
+  "ver": "2026-12-27",
   "n": "Jumper",
   "tk": "JUMP",
   "cat": "DEX spot",
@@ -3018,5 +3025,82 @@
     "https://cryptoticker.io/en/crypto-airdrops-week-51-2026-jumper-standx-deadlines/"
    ]
   ]
+ },
+ {
+  "id": "usdai",
+  "n": "USD.AI",
+  "tk": "CHIP",
+  "cat": "Rendement",
+  "ch": "Arbitrum",
+  "ring": 0,
+  "claim": 1,
+  "st": "Claim saison 2 ouvert · saison 3 en cours",
+  "dueS": "31 janv. 2027",
+  "fund": 13,
+  "fundTxt": "≈ 13 M$ en série A (août 2025), menée par Framework Ventures, avec Dragonfly, Arbitrum et d'autres ; USD.AI est développé par Permian Labs.",
+  "alloc": "2,25 % à la saison 2",
+  "allocTxt": "10 Md CHIP · 225 M (2,25 %) pour la saison 2, partagés entre tous ses points (enveloppe qui couvre aussi les CHIP des partenaires d'intégration) et à réclamer depuis le 20 oct. 2026 sur Arbitrum, sans blocage ni vesting · la saison 3 a sa propre enveloppe de CHIP, de taille non annoncée.",
+  "valo": "FDV ≈ 196 M$",
+  "valoTxt": "CHIP ≈ 0,0196 $ le 27 déc. 2026 selon CoinGecko, soit une FDV de ≈ 196 M$ (10 Md de tokens) et ≈ 39 M$ de capitalisation (2 Md en circulation). ≈ 62 M$ de TVL (DefiLlama, 26 déc. 2026).",
+  "pts": "Saison 3 (« Metropolitan ») du 15 oct. 2026 au 14 avr. 2027 : des points par dollar d'USDai ou de sUSDai placé dans une position éligible (wallet, collatéral de prêt, Pendle, Exponent, pools de liquidité, y compris ceux du CHIP), avec un multiplicateur de x1 à x15 selon la position, sans minimum ni plafond. Les CHIP et sCHIP bloqués ne rapportent rien, et le parrainage ne donne plus de points. Les points repartent de zéro et se partagent une enveloppe de CHIP distincte, de taille non annoncée.",
+  "ppt": null,
+  "due": "2027-01-31T00:00:00Z",
+  "dueTxt": "Claim de la saison 2 jusqu'au 31 janv. 2027 · saison 3 de points jusqu'au 14 avr. 2027",
+  "cost": "Capital en USDai ou sUSDai",
+  "sum": "Dollar numérique USDai, adossé 1:1 au PYUSD, et sa version à rendement sUSDai, qui finance des prêts garantis par des GPU. Le CHIP est déjà lancé : les CHIP de la saison 2 se réclament jusqu'au 31 janv. 2027, et la saison 3 de points tourne jusqu'au 14 avr. 2027.",
+  "todo": [
+   "Saison 2 : réclamer tes CHIP sur app.usd.ai, sur Arbitrum, avant le 31 janv. 2027 : ensuite, ils sont perdus",
+   "Saison 3 : garder de l'USDai ou du sUSDai dans une position éligible (liste de la page Opportunities de l'app) : le multiplicateur va de x1 à x15 selon la position",
+   "Avant de déposer, prévoir la sortie : un retrait du sUSDai passe par une file de rachat traitée par cycles fixes de 30 jours, selon la liquidité disponible"
+  ],
+  "risks": [
+   "CHIP de la saison 2 non réclamés au 31 janv. 2027 perdus",
+   "Enveloppe de CHIP de la saison 3 non annoncée",
+   "Le rendement du sUSDai vient surtout de prêts garantis par des GPU : un emprunteur peut faire défaut, et le rendement peut être plus faible, nul ou négatif",
+   "Retrait du sUSDai lent : file de rachat par cycles de 30 jours, sans garantie de liquidité",
+   "USD.AI précise que ses annonces ne s'adressent pas aux résidents des États-Unis, du Royaume-Uni et des pays où la distribution peut être restreinte",
+   "Faux sites de claim : ne réclamer que sur app.usd.ai"
+  ],
+  "links": [
+   [
+    "Site officiel",
+    "https://usd.ai"
+   ],
+   [
+    "App",
+    "https://app.usd.ai"
+   ],
+   [
+    "X : @USDai_Official",
+    "https://x.com/USDai_Official"
+   ]
+  ],
+  "src": [
+   [
+    "USD.AI — fin de la saison 2, saison 3 jusqu'au 14 avr. 2027 et claim jusqu'au 31 janv. 2027",
+    "https://usd.ai/blog/allo-game-flatiron-ends-metropolitan-begins"
+   ],
+   [
+    "Docs USD.AI — USDai et sUSDai : adossement, rendement et file de rachat de 30 jours",
+    "https://docs.usd.ai/depositor/faq/usdai-and-susdai-101"
+   ],
+   [
+    "USD.AI — livre blanc MiCA du CHIP : offre de 10 Md",
+    "https://usd.ai/mica"
+   ],
+   [
+    "USD.AI — série A de 13 M$ menée par Framework Ventures (août 2025)",
+    "https://usd.ai/stories/usdai-raises-13M-to-scale-ai-infra"
+   ],
+   [
+    "CoinGecko — cours du CHIP",
+    "https://www.coingecko.com/en/coins/chip-2"
+   ],
+   [
+    "DefiLlama — USD AI",
+    "https://defillama.com/protocol/usd-ai"
+   ]
+  ],
+  "ver": "2026-12-27"
  }
 ]
