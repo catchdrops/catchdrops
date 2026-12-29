@@ -7,6 +7,7 @@ for when in ["2026-12-28T09:00:00Z", "2026-12-30T12:00:00Z"]:   # un lundi (tier
     os.environ["MIM_NOW"] = when
     import common, posts
     importlib.reload(common); importlib.reload(posts)
+    posts.state = lambda: {"posted": {}, "fiche_last": {}}   # sans l'historique réel (queue/posted.json) : un post déjà publié ce jour-là ne doit pas faire échouer le test
     for i in posts.candidates(common.now(), common.config()):
         if i["cat"] != "auto":
             continue
