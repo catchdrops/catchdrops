@@ -7,5 +7,6 @@
 {"type": "new_protocol", "id": "o2-exchange", "n": "O2 Exchange", "cat": "Dexs", "tvl": 4.1, "ch": "Fuel", "at": "2026-12-24T13:13:10Z"},
 {"type": "new_protocol", "id": "narausd", "n": "NaraUSD", "cat": "RWA", "tvl": 6.2, "ch": "Ethereum", "at": "2026-12-28T15:00:27Z"},
 {"type": "new_protocol", "id": "exceed-finance", "n": "Exceed Finance", "cat": "RWA", "tvl": 3.0, "ch": "Solana", "at": "2026-12-29T15:59:06Z"},
-{"type": "new_protocol", "id": "alpend", "n": "Alpend", "cat": "Lending", "tvl": 3.0, "ch": "Canton", "at": "2026-12-30T14:10:38Z"}
+{"type": "new_protocol", "id": "alpend", "n": "Alpend", "cat": "Lending", "tvl": 3.0, "ch": "Canton", "at": "2026-12-30T14:10:38Z"},
+{"type": "new_protocol", "id": "pareto", "n": "Pareto Credit", "cat": "Uncollateralized Lending", "tvl": 14.3, "ch": "Base/Ethereum/Polygon/Optimism/Arbitrum/Polygon zkEVM", "at": "2026-12-30T17:54:16Z"}
 ]
