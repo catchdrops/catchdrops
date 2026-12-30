@@ -5,8 +5,9 @@
   "cat": "auto",
   "text": "⏰ Tomorrow: End of the DUSD claim (StandX)\n\nUnclaimed amounts are lost\n\nFull details on catchdrops 👇\nhttps://catchdrops.xyz/standx/",
   "slot": "11:30",
-  "status": "ready",
-  "img": "queue/img/cd-2026-12-31-standx.png"
+  "status": "posted",
+  "img": "queue/img/cd-2026-12-31-standx.png",
+  "tweet": "dry-783903219a"
  },
  {
   "id": "fiche-base-20261230",
@@ -17,5 +18,14 @@
   "slot": "16:30",
   "status": "ready",
   "img": "queue/img/fiche-base-20261230.png"
+ },
+ {
+  "id": "cd-2026-12-31-extended",
+  "type": "countdown",
+  "cat": "auto",
+  "text": "⏰ Tomorrow: End of terms signing (Extended)\n\nAfter the TGE, XTEN is sent as signatures come in\n\nFull details on catchdrops 👇\nhttps://catchdrops.xyz/extended/",
+  "slot": "19:30",
+  "status": "ready",
+  "img": "queue/img/cd-2026-12-31-extended.png"
  }
 ]
