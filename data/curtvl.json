@@ -1,12 +1,12 @@
 {
-"polymarket": 372.9,
-"symbiotic": 190.9,
-"extended": 73.2,
-"arcus": 47.2,
+"polymarket": 372.8,
+"symbiotic": 190.5,
+"extended": 73.1,
+"arcus": 47.1,
 "nado": 37.3,
-"metric": 36.7,
+"metric": 36.8,
 "decibel": 19.3,
-"risex": 19.2,
+"risex": 19.0,
 "reya": 9.8,
 "predict": 9.5,
 "ondoperps": 0.0,
@@ -15,5 +15,5 @@
 "perpl": 0.5,
 "txflow": 0.0,
 "jumper": 0.0,
-"usdai": 68.4
+"usdai": 66.2
 }
