@@ -1,10 +1,10 @@
 {
-"edgex": {"cg": "edgex", "sym": "EDGE", "p": 0.217366, "ch": -8.03, "mc": 76078137, "fdv": 217366107, "at": "2027-01-02T04:56:49.000Z", "src": "CoinGecko"},
-"ethena": {"cg": "ethena", "sym": "ENA", "p": 0.117772, "ch": -2.65, "mc": 1600963273, "fdv": 1766580164, "at": "2027-01-02T04:56:49.000Z", "src": "CoinGecko"},
-"extended": {"cg": "extended-2", "sym": "XTEN", "p": 0.155678, "ch": -0.11, "mc": 46703283, "fdv": 153312695, "at": "2027-01-02T04:56:49.000Z", "src": "CoinGecko"},
-"hyperevm": {"cg": "hyperliquid", "sym": "HYPE", "p": 68.48, "ch": -2.48, "mc": 16063875457, "fdv": 64894964204, "at": "2027-01-02T04:56:49.000Z", "src": "CoinGecko"},
-"lighter": {"cg": "lighter", "sym": "LIT", "p": 2.3, "ch": -4.03, "mc": 574662011, "fdv": 2244003453, "at": "2027-01-02T04:56:49.000Z", "src": "CoinGecko"},
-"paradex": {"cg": "paradex", "sym": "DIME", "p": 0.01510867, "ch": 5.41, "mc": 2766997, "fdv": 15108674, "at": "2027-01-02T04:56:49.000Z", "src": "CoinGecko"},
-"predict": {"cg": "predict-fun", "sym": "PREDICT", "p": 0.702001, "ch": 1.88, "mc": 112320090, "fdv": 702000561, "at": "2027-01-02T04:56:49.000Z", "src": "CoinGecko"},
-"usdai": {"cg": "chip-2", "sym": "CHIP", "p": 0.0199925, "ch": -10.48, "mc": 39984994, "fdv": 199924970, "at": "2027-01-02T04:56:49.000Z", "src": "CoinGecko"}
+"edgex": {"cg": "edgex", "sym": "EDGE", "p": 0.216467, "ch": -9.26, "mc": 75763325, "fdv": 216466644, "at": "2027-01-02T05:51:52.000Z", "src": "CoinGecko"},
+"ethena": {"cg": "ethena", "sym": "ENA", "p": 0.117077, "ch": -2.73, "mc": 1591513168, "fdv": 1756152461, "at": "2027-01-02T05:51:52.000Z", "src": "CoinGecko"},
+"extended": {"cg": "extended-2", "sym": "XTEN", "p": 0.155044, "ch": -0.74, "mc": 46513270, "fdv": 152688939, "at": "2027-01-02T05:51:52.000Z", "src": "CoinGecko"},
+"hyperevm": {"cg": "hyperliquid", "sym": "HYPE", "p": 68.14, "ch": -2.89, "mc": 15984224686, "fdv": 64573328494, "at": "2027-01-02T05:51:52.000Z", "src": "CoinGecko"},
+"lighter": {"cg": "lighter", "sym": "LIT", "p": 2.27, "ch": -4.77, "mc": 568268729, "fdv": 2219038262, "at": "2027-01-02T05:51:52.000Z", "src": "CoinGecko"},
+"paradex": {"cg": "paradex", "sym": "DIME", "p": 0.01507549, "ch": 5.94, "mc": 2760919, "fdv": 15075487, "at": "2027-01-02T05:51:52.000Z", "src": "CoinGecko"},
+"predict": {"cg": "predict-fun", "sym": "PREDICT", "p": 0.706883, "ch": 2.36, "mc": 113101214, "fdv": 706882586, "at": "2027-01-02T05:51:52.000Z", "src": "CoinGecko"},
+"usdai": {"cg": "chip-2", "sym": "CHIP", "p": 0.01989192, "ch": -12.11, "mc": 39783840, "fdv": 198919201, "at": "2027-01-02T05:51:52.000Z", "src": "CoinGecko"}
 }
